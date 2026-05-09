@@ -76,30 +76,30 @@ export function formatPositionStatus(
 export function resolveMarketStatusClasses(status: PredictionMarketStatus) {
   switch (status) {
     case "open":
-      return "border-emerald-300/30 bg-emerald-400/15 text-emerald-50";
+      return "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)]";
     case "locked":
-      return "border-amber-300/30 bg-amber-400/15 text-amber-50";
+      return "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-feedback-warning-text)]";
     case "resolved":
-      return "border-cyan-300/30 bg-cyan-400/15 text-cyan-50";
+      return "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)]";
     case "cancelled":
-      return "border-rose-300/30 bg-rose-400/15 text-rose-50";
+      return "border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)] text-[var(--retro-feedback-danger-text)]";
     default:
-      return "border-white/15 bg-white/8 text-slate-100";
+      return "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]";
   }
 }
 
 export function resolvePositionStatusClasses(status: PredictionPositionStatus) {
   switch (status) {
     case "sold":
-      return "border-amber-200 bg-amber-50 text-amber-900";
+      return "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-feedback-warning-text)]";
     case "won":
-      return "border-emerald-200 bg-emerald-50 text-emerald-900";
+      return "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)]";
     case "lost":
-      return "border-rose-200 bg-rose-50 text-rose-900";
+      return "border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)] text-[var(--retro-feedback-danger-text)]";
     case "refunded":
-      return "border-slate-200 bg-slate-100 text-slate-900";
+      return "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]";
     default:
-      return "border-cyan-200 bg-cyan-50 text-cyan-900";
+      return "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)]";
   }
 }
 
@@ -108,12 +108,12 @@ export function resolvePortfolioStatusClasses(
 ) {
   switch (status) {
     case "open":
-      return "border-emerald-300/30 bg-emerald-400/15 text-emerald-50";
+      return "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)]";
     case "resolved":
-      return "border-cyan-300/30 bg-cyan-400/15 text-cyan-50";
+      return "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)]";
     case "refunded":
-      return "border-slate-300/30 bg-slate-200/15 text-slate-50";
+      return "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]";
     default:
-      return "border-white/15 bg-white/8 text-slate-100";
+      return "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]";
   }
 }

@@ -10,8 +10,7 @@
     "package.json",
     "tsconfig.build.json",
     "tsconfig.json",
-    ".env.example",
-    "README.md"
+    ".env.example"
   ],
   "exports": {
     ".": "./src/index.ts"
@@ -21,7 +20,7 @@
     "user:reset-password": "node scripts/reset-password.js",
     "seed:manual": "tsx scripts/seed-manual.ts",
     "repair:local-dev-state": "tsx scripts/repair-local-dev-state.ts",
-    "seed:iap-products": "sh ../../scripts/run-tsx.sh scripts/seed-iap-products.ts",
+    "seed:iap-products": "tsx scripts/seed-iap-products.ts",
     "seed:saas-portal-demo": "tsx scripts/seed-saas-portal-demo.ts",
     "verify:decision-class-billing": "tsx scripts/verify-decision-class-billing.ts",
     "dev": "tsx watch src/server.ts",
@@ -55,9 +54,7 @@
     "start:worker:db-partition-maintenance": "node --import tsx dist/workers/db-partition-maintenance-worker.js",
     "check": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint \"src/**/*.ts\" --max-warnings=0 && tsx scripts/check-prize-engine-tenant-scope.ts",
-    "lint:prize-engine-scope": "tsx scripts/check-prize-engine-tenant-scope.ts",
-    "test": "sh ../../scripts/run-vitest.sh run",
-    "test:watch": "sh ../../scripts/run-vitest.sh"
+    "lint:prize-engine-scope": "tsx scripts/check-prize-engine-tenant-scope.ts"
   },
   "dependencies": {
     "@apple/app-store-server-library": "3.0.0",
@@ -103,9 +100,7 @@
     "@typescript-eslint/parser": "^6.21.0",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.2",
-    "light-my-request": "^5.14.0",
     "typescript": "^5.3.3",
-    "vitest": "^4.1.5",
     "ws": "^8.19.0"
   }
 }

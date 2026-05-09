@@ -90,12 +90,14 @@ function ProfileQuickActionLink({ href, icon: Icon, title }: QuickAction) {
   return (
     <Link
       href={href}
-      className="group flex flex-col items-center justify-center gap-3 rounded-[1.35rem] border-2 border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.04)] px-4 py-4 text-center transition hover:border-[var(--retro-gold)] hover:bg-[rgba(255,213,61,0.08)]"
+      className="retro-panel-dark-soft group flex flex-col items-center justify-center gap-3 rounded-[1.35rem] border-none px-4 py-4 text-center transition hover:opacity-90"
     >
       <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-[rgba(255,213,61,0.26)] bg-[rgba(255,255,255,0.92)] text-[var(--retro-orange)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.24)] transition group-hover:translate-y-[-1px]">
         <Icon aria-hidden="true" className="h-6 w-6" />
       </span>
-      <span className="text-sm font-bold tracking-[-0.02em] text-white">{title}</span>
+      <span className="text-sm font-bold tracking-[-0.02em] text-[var(--user-shell-main-text)]">
+        {title}
+      </span>
     </Link>
   );
 }
@@ -286,10 +288,10 @@ export function UserDashboardProfilePage({
                 {c.profileWalletEyebrow}
               </Badge>
               <div className="space-y-2">
-                <h2 className="text-[2.6rem] font-black tracking-[-0.05em] text-white md:text-[3.4rem]">
+                <h2 className="text-[2.6rem] font-black tracking-[-0.05em] text-[var(--user-shell-main-text)] md:text-[3.4rem]">
                   {t('app.navProfile')}
                 </h2>
-                <p className="max-w-3xl text-sm leading-7 text-slate-300 md:text-base">
+                <p className="max-w-3xl text-sm leading-7 text-[var(--user-shell-main-muted)] md:text-base">
                   {c.profileWalletDescription}
                 </p>
               </div>
@@ -408,10 +410,10 @@ export function UserDashboardProfilePage({
                 {c.profileAccountEyebrow}
               </Badge>
               <div className="space-y-2">
-                <h2 className="text-[2.4rem] font-black tracking-[-0.05em] text-white md:text-[3rem]">
+                <h2 className="text-[2.4rem] font-black tracking-[-0.05em] text-[var(--user-shell-main-text)] md:text-[3rem]">
                   {t('app.navProfile')}
                 </h2>
-                <p className="max-w-3xl text-sm leading-7 text-slate-300 md:text-base">
+                <p className="max-w-3xl text-sm leading-7 text-[var(--user-shell-main-muted)] md:text-base">
                   {c.profileAccountDescription}
                 </p>
               </div>

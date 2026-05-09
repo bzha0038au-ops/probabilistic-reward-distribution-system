@@ -48,7 +48,7 @@ export function UserDashboardActivitySection({
                 <CardTitle className="text-[1.9rem] text-[var(--retro-ink)]">
                   {c.sessionsTitle}
                 </CardTitle>
-                <CardDescription className="text-[rgba(15,17,31,0.68)]">
+                <CardDescription className="user-shell-muted-text">
                   {c.sessionsDescription}
                 </CardDescription>
               </div>
@@ -104,7 +104,7 @@ export function UserDashboardActivitySection({
             />
 
             {controller.sessions.length === 0 ? (
-              <p className="text-sm text-[rgba(15,17,31,0.56)]">{c.noSessions}</p>
+              <p className="user-shell-muted-text text-sm">{c.noSessions}</p>
             ) : (
               controller.sessions.map((entry) => (
                 <SecuritySessionCard

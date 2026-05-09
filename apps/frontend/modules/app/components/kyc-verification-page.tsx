@@ -392,8 +392,7 @@ const statusPresentation = (
     return {
       label: c.statusPending,
       badgeClassName: 'retro-badge retro-badge-gold border-none',
-      panelClassName:
-        'border-[var(--retro-gold)] bg-[#fff6d8] text-[var(--retro-ink)]',
+      panelClassName: 'retro-feedback-warning',
     };
   }
 
@@ -401,7 +400,7 @@ const statusPresentation = (
     return {
       label: c.statusRejected,
       badgeClassName: 'retro-badge retro-badge-red border-none',
-      panelClassName: 'border-red-300 bg-red-50 text-red-900',
+      panelClassName: 'retro-feedback-danger',
     };
   }
 
@@ -409,16 +408,14 @@ const statusPresentation = (
     return {
       label: c.statusMoreInfo,
       badgeClassName: 'retro-badge retro-badge-violet border-none',
-      panelClassName:
-        'border-[var(--retro-violet)] bg-[rgba(97,88,255,0.1)] text-[var(--retro-ink)]',
+      panelClassName: 'retro-feedback-info',
     };
   }
 
   return {
     label: c.statusNotStarted,
     badgeClassName: 'retro-badge retro-badge-ink border-none',
-    panelClassName:
-      'border-[rgba(15,17,31,0.14)] bg-white/82 text-[var(--retro-ink)]',
+    panelClassName: 'retro-feedback-neutral',
   };
 };
 
@@ -634,7 +631,6 @@ export function KycVerificationPage() {
       <Card className="retro-panel-featured overflow-hidden rounded-[1.95rem] border-none">
         <CardContent className="retro-ivory-surface relative overflow-hidden px-6 py-7 md:px-8 md:py-8">
           <div className="absolute inset-0 retro-dot-overlay opacity-25" />
-          <div className="absolute inset-y-0 right-0 hidden w-40 bg-gradient-to-r from-transparent via-[rgba(255,213,61,0.08)] to-[rgba(97,88,255,0.16)] xl:block" />
 
           <div className="relative space-y-6">
             <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
@@ -646,14 +642,14 @@ export function KycVerificationPage() {
                   <CardTitle className="text-[clamp(2.8rem,6vw,5rem)] font-black tracking-[-0.06em] text-[var(--retro-orange)]">
                     {c.title}
                   </CardTitle>
-                  <CardDescription className="max-w-3xl text-base leading-8 text-[rgba(15,17,31,0.72)]">
+                  <CardDescription className="user-shell-muted-text max-w-3xl text-base leading-8">
                     {c.description}
                   </CardDescription>
                 </div>
               </div>
 
-              <div className="rounded-[1.5rem] border-2 border-[var(--retro-ink)] bg-white/82 px-5 py-4 shadow-[6px_6px_0px_0px_rgba(15,17,31,0.94)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card-strong rounded-[1.5rem] px-5 py-4">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.status}
                 </p>
                 <div className="mt-3">
@@ -663,32 +659,32 @@ export function KycVerificationPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.currentTier}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-ink)]">
                   {tierLabel(locale, profile?.currentTier)}
                 </p>
               </div>
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.requestedTier}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-violet)]">
                   {requestedTierLabel}
                 </p>
               </div>
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.docsCount}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-orange)]">
                   {liveDocumentCount}
                 </p>
               </div>
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.submissionVersion}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-ink)]">
@@ -711,10 +707,10 @@ export function KycVerificationPage() {
       {profile?.rejectionReason ? (
         <div
           className={cn(
-            'rounded-[1.5rem] border-2 px-5 py-4 text-sm leading-7 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.1)]',
+            'rounded-[1.5rem] px-5 py-4 text-sm leading-7',
             profile.status === 'more_info_required'
-              ? 'border-[var(--retro-violet)] bg-[rgba(97,88,255,0.1)] text-[var(--retro-ink)]'
-              : 'border-red-300 bg-red-50 text-red-900',
+              ? 'retro-feedback-info'
+              : 'retro-feedback-danger',
           )}
         >
           <p className="text-[0.75rem] font-black uppercase tracking-[0.22em]">
@@ -734,7 +730,7 @@ export function KycVerificationPage() {
                 <CardTitle className="text-[2rem] tracking-[-0.04em] text-[var(--retro-ink)]">
                   {c.formTitle}
                 </CardTitle>
-                <CardDescription className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                <CardDescription className="user-shell-muted-text max-w-2xl text-sm leading-7">
                   {c.formDescription}
                 </CardDescription>
               </div>
@@ -891,7 +887,7 @@ export function KycVerificationPage() {
                 ].map((field) => (
                   <div
                     key={field.id}
-                    className="rounded-[1.45rem] border border-[rgba(15,17,31,0.12)] bg-white/82 p-4 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]"
+                    className="user-shell-soft-panel rounded-[1.45rem] p-4"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-base font-semibold text-[var(--retro-ink)]">
@@ -913,14 +909,14 @@ export function KycVerificationPage() {
                           void handleFileChange(event, field.setter, field.kind)
                         }
                       />
-                      <div className="rounded-[1rem] border border-dashed border-[rgba(15,17,31,0.16)] bg-[rgba(255,255,255,0.65)] px-3 py-3 text-sm text-[rgba(15,17,31,0.68)]">
-                        <p className="text-[0.7rem] font-black uppercase tracking-[0.18em] text-[rgba(15,17,31,0.52)]">
+                      <div className="user-shell-dashed-panel rounded-[1rem] px-3 py-3 text-sm">
+                        <p className="user-shell-muted-text text-[0.7rem] font-black uppercase tracking-[0.18em]">
                           {c.selectedFile}
                         </p>
                         <p className="mt-2 font-medium text-[var(--retro-ink)]">
                           {field.file?.fileName ?? c.noFileSelected}
                         </p>
-                        <p className="mt-1 text-xs text-[rgba(15,17,31,0.56)]">
+                        <p className="user-shell-muted-text mt-1 text-xs">
                           {field.file ? formatFileSize(field.file.sizeBytes) : '--'}
                         </p>
                       </div>
@@ -929,8 +925,8 @@ export function KycVerificationPage() {
                 ))}
               </div>
 
-              <div className="flex flex-col gap-4 rounded-[1.4rem] border border-[rgba(15,17,31,0.12)] bg-[rgba(255,255,255,0.72)] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.66)]">
+              <div className="user-shell-soft-panel flex flex-col gap-4 rounded-[1.4rem] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="user-shell-muted-text max-w-2xl text-sm leading-7">
                   {c.fileHint}
                 </p>
                 <Button
@@ -947,17 +943,16 @@ export function KycVerificationPage() {
         </Card>
 
         <div className="space-y-6">
-          <Card
-            className="retro-panel-dark relative overflow-hidden rounded-[1.85rem] border-none"
-            data-testid="kyc-tier-ladder"
-          >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,213,61,0.18),transparent_22%),radial-gradient(circle_at_bottom_left,rgba(97,88,255,0.22),transparent_28%)]" />
-            <CardContent className="relative space-y-5 p-6">
+        <Card
+          className="retro-panel-dark-soft rounded-[1.85rem] border-none"
+          data-testid="kyc-tier-ladder"
+        >
+            <CardContent className="space-y-5 p-6">
               <div className="space-y-2">
-                <p className="text-[1.9rem] font-black tracking-[-0.03em] text-white">
+                <p className="text-[1.9rem] font-black tracking-[-0.03em] text-[var(--retro-panel-dark-soft-text)]">
                   {c.tierLadderTitle}
                 </p>
-                <p className="max-w-xl text-sm leading-7 text-slate-300">
+                <p className="retro-panel-dark-soft-copy max-w-xl text-sm leading-7">
                   {c.tierLadderDescription}
                 </p>
               </div>
@@ -977,20 +972,20 @@ export function KycVerificationPage() {
                     <div
                       key={stage.tier}
                       className={cn(
-                        'rounded-[1.2rem] border-2 px-4 py-4',
+                        'rounded-[1.2rem] px-4 py-4',
                         currentRank >= stageRank
-                          ? 'border-[rgba(255,213,61,0.35)] bg-[rgba(255,213,61,0.08)]'
+                          ? 'retro-feedback-warning'
                           : profile?.requestedTier === stage.tier
-                            ? 'border-[rgba(97,88,255,0.45)] bg-[rgba(97,88,255,0.1)]'
-                            : 'border-[#202745] bg-[rgba(255,255,255,0.04)]',
+                            ? 'retro-feedback-info'
+                            : 'retro-panel-dark-soft',
                       )}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <p className="text-lg font-semibold text-white">
+                          <p className="text-lg font-semibold text-[var(--retro-panel-dark-soft-text)]">
                             {tierLabel(locale, stage.tier)}
                           </p>
-                          <p className="text-sm leading-6 text-slate-300">
+                          <p className="retro-panel-dark-soft-copy text-sm leading-6">
                             {stage.body}
                           </p>
                         </div>
@@ -1021,23 +1016,23 @@ export function KycVerificationPage() {
               <CardTitle className="text-[1.9rem] tracking-[-0.03em] text-[var(--retro-ink)]">
                 {c.reviewDeskTitle}
               </CardTitle>
-              <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+              <CardDescription className="user-shell-muted-text text-sm leading-7">
                 {c.reviewDeskDescription}
               </CardDescription>
             </CardHeader>
 
             <CardContent className="space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/78 px-4 py-3">
-                  <p className="text-[0.7rem] font-black uppercase tracking-[0.18em] text-[rgba(15,17,31,0.52)]">
+                <div className="user-shell-summary-card rounded-[1.2rem] px-4 py-3">
+                  <p className="user-shell-muted-text text-[0.7rem] font-black uppercase tracking-[0.18em]">
                     {c.submissionVersion}
                   </p>
                   <p className="mt-2 text-xl font-black tracking-[-0.04em] text-[var(--retro-ink)]">
                     {profile?.submissionVersion ?? 0}
                   </p>
                 </div>
-                <div className="rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/78 px-4 py-3">
-                  <p className="text-[0.7rem] font-black uppercase tracking-[0.18em] text-[rgba(15,17,31,0.52)]">
+                <div className="user-shell-summary-card rounded-[1.2rem] px-4 py-3">
+                  <p className="user-shell-muted-text text-[0.7rem] font-black uppercase tracking-[0.18em]">
                     {c.status}
                   </p>
                   <div className="mt-2">
@@ -1046,8 +1041,8 @@ export function KycVerificationPage() {
                 </div>
               </div>
 
-              <div className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/78 p-4">
-                <div className="grid gap-3 text-sm text-[rgba(15,17,31,0.68)]">
+              <div className="user-shell-soft-panel rounded-[1.35rem] p-4">
+                <div className="grid gap-3 text-sm text-[var(--user-shell-main-muted)]">
                   <p>
                     <span className="font-semibold text-[var(--retro-ink)]">
                       {c.submittedAt}:
@@ -1069,7 +1064,7 @@ export function KycVerificationPage() {
                 </div>
               </div>
 
-              <div className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/78 p-4">
+              <div className="user-shell-soft-panel rounded-[1.35rem] p-4">
                 <div className="space-y-2">
                   <p className="text-base font-semibold text-[var(--retro-ink)]">
                     {c.riskFlagsTitle}
@@ -1086,26 +1081,26 @@ export function KycVerificationPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+                    <p className="user-shell-muted-text text-sm leading-7">
                       {c.noRiskFlags}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/78 p-4">
+              <div className="user-shell-soft-panel rounded-[1.35rem] p-4">
                 <div className="space-y-2">
                   <p className="text-base font-semibold text-[var(--retro-ink)]">
                     {c.checkpointTitle}
                   </p>
-                  <p className="text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+                  <p className="user-shell-muted-text text-sm leading-7">
                     {c.checkpointDescription}
                   </p>
                   <div className="space-y-2 pt-1">
                     {packetChecks.map((check) => (
                       <div
                         key={check.label}
-                        className="flex items-center justify-between gap-3 rounded-[1rem] border border-[rgba(15,17,31,0.1)] bg-white/72 px-3 py-3"
+                        className="user-shell-soft-panel flex items-center justify-between gap-3 rounded-[1rem] px-3 py-3 shadow-none"
                       >
                         <span className="text-sm text-[var(--retro-ink)]">
                           {check.label}
@@ -1138,17 +1133,17 @@ export function KycVerificationPage() {
             <CardTitle className="text-[1.9rem] tracking-[-0.03em] text-[var(--retro-ink)]">
               {c.docsTitle}
             </CardTitle>
-            <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+            <CardDescription className="user-shell-muted-text text-sm leading-7">
               {c.docsDescription}
             </CardDescription>
           </CardHeader>
 
           <CardContent className="space-y-4">
-            <div className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/76 px-4 py-4">
+            <div className="user-shell-soft-panel rounded-[1.35rem] px-4 py-4">
               <p className="text-base font-semibold text-[var(--retro-ink)]">
                 {c.activePacketTitle}
               </p>
-              <p className="mt-2 text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+              <p className="user-shell-muted-text mt-2 text-sm leading-7">
                 {c.activePacketDescription}
               </p>
             </div>
@@ -1157,14 +1152,14 @@ export function KycVerificationPage() {
               profile.documents.map((document) => (
                 <div
                   key={document.id}
-                  className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/78 px-4 py-4 text-sm text-[rgba(15,17,31,0.72)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]"
+                  className="user-shell-soft-panel rounded-[1.35rem] px-4 py-4 text-sm text-[var(--user-shell-main-muted)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1">
                       <p className="font-semibold text-[var(--retro-ink)]">
                         {document.fileName}
                       </p>
-                      <p className="text-xs uppercase tracking-[0.18em] text-[rgba(15,17,31,0.5)]">
+                      <p className="user-shell-muted-text text-xs uppercase tracking-[0.18em]">
                         {documentKindLabel(locale, document.kind)}
                       </p>
                     </div>
@@ -1173,7 +1168,7 @@ export function KycVerificationPage() {
                     </Badge>
                   </div>
 
-                  <div className="mt-3 grid gap-2 text-xs text-[rgba(15,17,31,0.58)]">
+                  <div className="user-shell-muted-text mt-3 grid gap-2 text-xs">
                     <p>
                       {c.documentType}: {documentTypeLabel(locale, profile.documentType ?? 'national_id')}
                     </p>
@@ -1195,7 +1190,7 @@ export function KycVerificationPage() {
                 </div>
               ))
             ) : (
-              <div className="rounded-[1.35rem] border border-dashed border-[rgba(15,17,31,0.16)] bg-white/74 px-4 py-5 text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+              <div className="user-shell-dashed-panel rounded-[1.35rem] px-4 py-5 text-sm leading-7">
                 {c.noDocs}
               </div>
             )}
@@ -1210,7 +1205,7 @@ export function KycVerificationPage() {
             <CardTitle className="text-[1.9rem] tracking-[-0.03em] text-[var(--retro-ink)]">
               {c.historyTitle}
             </CardTitle>
-            <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+            <CardDescription className="user-shell-muted-text text-sm leading-7">
               {c.historyDescription}
             </CardDescription>
           </CardHeader>
@@ -1220,13 +1215,13 @@ export function KycVerificationPage() {
               profile.reviewEvents.map((event) => (
                 <div
                   key={event.id}
-                  className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/78 px-4 py-4 text-sm text-[rgba(15,17,31,0.72)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]"
+                  className="user-shell-soft-panel rounded-[1.35rem] px-4 py-4 text-sm text-[var(--user-shell-main-muted)]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <Badge className={statusPresentation(locale, event.toStatus).badgeClassName}>
                       {reviewActionLabel(locale, event.action)}
                     </Badge>
-                    <span className="text-xs uppercase tracking-[0.16em] text-[rgba(15,17,31,0.52)]">
+                    <span className="user-shell-muted-text text-xs uppercase tracking-[0.16em]">
                       {formatDateTime(locale, c.unknown, event.createdAt)}
                     </span>
                   </div>
@@ -1235,7 +1230,7 @@ export function KycVerificationPage() {
                     <p className="font-semibold text-[var(--retro-ink)]">
                       {event.targetTier ? tierLabel(locale, event.targetTier) : c.noneRequested}
                     </p>
-                    <p className="text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+                    <p className="user-shell-muted-text text-sm leading-7">
                       {statusPresentation(locale, event.fromStatus).label} →{' '}
                       {statusPresentation(locale, event.toStatus).label}
                       {event.reason ? ` · ${event.reason}` : ''}
@@ -1244,7 +1239,7 @@ export function KycVerificationPage() {
                 </div>
               ))
             ) : (
-              <div className="rounded-[1.35rem] border border-dashed border-[rgba(15,17,31,0.16)] bg-white/74 px-4 py-5 text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+              <div className="user-shell-dashed-panel rounded-[1.35rem] px-4 py-5 text-sm leading-7">
                 {c.noHistory}
               </div>
             )}

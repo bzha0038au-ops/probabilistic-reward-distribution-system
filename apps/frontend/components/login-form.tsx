@@ -87,7 +87,7 @@ export function LoginForm({
     >
       <input type="hidden" name="redirectTo" value={redirectTo} />
       <div className="space-y-2">
-        <Label htmlFor="email" className="text-[var(--retro-ink)]">
+        <Label htmlFor="email" className="text-[var(--retro-ink)] home-overview-text">
           {emailLabel}
         </Label>
         <Input
@@ -101,7 +101,7 @@ export function LoginForm({
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="password" className="text-[var(--retro-ink)]">
+        <Label htmlFor="password" className="text-[var(--retro-ink)] home-overview-text">
           {passwordLabel}
         </Label>
         <Input
@@ -114,12 +114,12 @@ export function LoginForm({
         />
       </div>
       {noticeMessage && (
-        <p className="rounded-[1rem] border-2 border-[var(--retro-green)] bg-[#e7fff1] px-4 py-3 text-sm text-[var(--retro-ink)]">
+        <p className="retro-feedback-success rounded-[1rem] px-4 py-3 text-sm">
           {noticeMessage}
         </p>
       )}
       {errorMessage && (
-        <p className="rounded-[1rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-3 text-sm text-[var(--retro-ink)]">
+        <p className="retro-feedback-danger rounded-[1rem] px-4 py-3 text-sm">
           {errorMessage}
         </p>
       )}

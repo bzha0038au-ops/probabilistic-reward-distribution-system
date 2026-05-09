@@ -3,6 +3,7 @@ import './globals.css';
 import type { CSSProperties, ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
+import Script from 'next/script';
 import { webRootCssVariables, webThemeColor } from '@reward/design-tokens';
 
 import { I18nProvider } from '@/components/i18n-provider';
@@ -10,6 +11,7 @@ import { ObservabilityBootstrap } from '@/components/observability-bootstrap';
 import { ToastProvider } from '@/components/ui/toast-provider';
 import { WebviewBridge } from '@/components/webview-bridge';
 import { getServerLocale, getServerMessages } from '@/lib/i18n/server';
+import { userThemeInitScript } from '@/lib/theme/user-theme';
 
 const title = 'Prize Pool & Probability Engine System';
 const description =
@@ -36,7 +38,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: webThemeColor,
-  colorScheme: 'light',
+  colorScheme: 'light dark',
 };
 
 const rootTokenStyle = webRootCssVariables as CSSProperties;
@@ -48,8 +50,13 @@ export default async function RootLayout({
   const messages = await getServerMessages(locale);
 
   return (
-    <html lang={locale} style={rootTokenStyle}>
+    <html lang={locale} style={rootTokenStyle} suppressHydrationWarning>
       <body className={`${GeistSans.variable} app-root`}>
+        <Script
+          id="user-theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: userThemeInitScript }}
+        />
         <ObservabilityBootstrap />
         <WebviewBridge />
         <I18nProvider locale={locale} messages={messages}>

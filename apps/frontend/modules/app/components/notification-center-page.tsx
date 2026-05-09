@@ -112,15 +112,15 @@ const getNotificationIcon = (kind: NotificationKind): IconType => {
 
 const getCategoryToneClass = (category: NotificationCategory) => {
   if (category === "market") {
-    return "border-[rgba(108,118,255,0.24)] bg-[rgba(108,118,255,0.12)] text-[var(--retro-violet)]";
+    return "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-violet)]";
   }
   if (category === "games") {
-    return "border-[rgba(68,151,103,0.28)] bg-[rgba(68,151,103,0.14)] text-[var(--retro-green)]";
+    return "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-green)]";
   }
   if (category === "security") {
-    return "border-[rgba(214,93,47,0.28)] bg-[rgba(214,93,47,0.12)] text-[var(--retro-orange)]";
+    return "border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)] text-[var(--retro-orange)]";
   }
-  return "border-[rgba(240,179,53,0.28)] bg-[rgba(240,179,53,0.14)] text-[var(--retro-gold)]";
+  return "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-gold)]";
 };
 
 const getRowAccentClass = (kind: NotificationKind) => {
@@ -253,7 +253,7 @@ export function NotificationCenterPage() {
               <CardTitle className="text-[2rem] font-black uppercase tracking-[-0.04em] text-[var(--retro-gold)] md:text-[2.35rem]">
                 {t("app.notificationsTitle")}
               </CardTitle>
-              <CardDescription className="max-w-2xl text-sm leading-6 text-slate-300">
+              <CardDescription className="max-w-2xl text-sm leading-6 text-[var(--user-shell-main-muted)]">
                 {t("app.notificationsDescription")}
               </CardDescription>
             </div>
@@ -293,13 +293,13 @@ export function NotificationCenterPage() {
                   className={cn(
                     "rounded-[1rem] border-2 px-4 py-2.5 text-sm font-bold tracking-[-0.02em] transition",
                     active
-                      ? "border-[var(--retro-gold)] bg-[rgba(217,127,47,0.92)] text-[var(--retro-ivory)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.42)]"
-                      : "border-[rgba(255,255,255,0.12)] bg-[rgba(255,255,255,0.04)] text-slate-200 hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]",
+                      ? "border-[var(--retro-gold)] bg-[var(--retro-gold)] text-[var(--retro-ink)] shadow-[3px_3px_0px_0px_var(--retro-hard-shadow-color)]"
+                      : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)] hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]",
                   )}
                 >
                   <span>{option.label}</span>
                   {option.category === "all" && unreadCount > 0 ? (
-                    <span className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-[var(--retro-red)] px-1.5 py-0.5 text-[0.68rem] font-black leading-none text-white">
+                    <span className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-[var(--user-shell-control-badge-bg)] px-1.5 py-0.5 text-[0.68rem] font-black leading-none text-[var(--user-shell-control-badge-text)]">
                       {unreadCount}
                     </span>
                   ) : null}
@@ -311,15 +311,15 @@ export function NotificationCenterPage() {
       </Card>
 
       {error ? (
-        <div className="rounded-[1.35rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-4 text-sm text-[var(--retro-ink)]">
+        <div className="retro-feedback-danger rounded-[1.35rem] px-4 py-4 text-sm">
           {error}
         </div>
       ) : null}
 
       {filteredItems && filteredItems.length === 0 ? (
         <Card className="retro-panel rounded-[1.8rem] border-none">
-          <CardContent className="space-y-2 p-5 text-sm text-[rgba(15,17,31,0.62)]">
-            <p className="font-semibold text-[var(--retro-ink)]">
+          <CardContent className="space-y-2 p-5 text-sm text-[var(--user-shell-main-muted)]">
+            <p className="font-semibold text-[var(--user-shell-main-text)]">
               {items && items.length > 0
                 ? t("app.notificationsEmptyFiltered")
                 : t("app.notificationsEmpty")}
@@ -331,7 +331,7 @@ export function NotificationCenterPage() {
       <Card className="retro-panel overflow-hidden rounded-[1.95rem] border-none">
         <CardContent className="px-0 py-0">
           {loading && !items ? (
-            <div className="px-5 py-6 text-sm text-[rgba(15,17,31,0.62)]">
+            <div className="px-5 py-6 text-sm text-[var(--user-shell-main-muted)]">
               {t("app.notificationsRefresh")}
             </div>
           ) : null}
@@ -352,14 +352,14 @@ export function NotificationCenterPage() {
                   }
                 }}
                 className={cn(
-                  "flex w-full items-start gap-4 px-5 py-4 text-left transition hover:bg-[rgba(15,17,31,0.03)]",
-                  unread ? "bg-[rgba(255,248,231,0.42)]" : "bg-transparent",
-                  index !== 0 ? "border-t border-[rgba(15,17,31,0.08)]" : "",
+                  "flex w-full items-start gap-4 px-5 py-4 text-left transition hover:bg-[var(--retro-feedback-neutral-bg)]",
+                  unread ? "bg-[var(--retro-feedback-warning-bg)]" : "bg-transparent",
+                  index !== 0 ? "border-t border-[var(--retro-feedback-neutral-border)]" : "",
                 )}
               >
                 <span
                   className={cn(
-                    "mt-0.5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)]",
+                    "mt-0.5 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 shadow-[3px_3px_0px_0px_var(--retro-soft-shadow-color)]",
                     getRowAccentClass(item.kind),
                   )}
                 >
@@ -369,15 +369,15 @@ export function NotificationCenterPage() {
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1">
-                      <p className="truncate text-base font-bold tracking-[-0.02em] text-[var(--retro-ink)]">
+                      <p className="truncate text-base font-bold tracking-[-0.02em] text-[var(--user-shell-main-text)]">
                         {item.title}
                       </p>
-                      <p className="line-clamp-2 text-sm leading-6 text-[rgba(15,17,31,0.72)]">
+                      <p className="line-clamp-2 text-sm leading-6 text-[var(--user-shell-main-muted)]">
                         {item.body}
                       </p>
                     </div>
                     <div className="shrink-0 space-y-2 text-right">
-                      <p className="text-xs text-[rgba(15,17,31,0.5)]">
+                      <p className="text-xs text-[var(--user-shell-main-muted)]">
                         {formatRelativeDate(locale, item.createdAt)}
                       </p>
                       <Badge
@@ -403,7 +403,7 @@ export function NotificationCenterPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs text-[rgba(15,17,31,0.5)]">
+                  <div className="flex items-center gap-3 text-xs text-[var(--user-shell-main-muted)]">
                     <span>{new Date(item.createdAt).toLocaleString(locale)}</span>
                     {unread ? (
                       <span className="inline-flex items-center gap-1 font-semibold text-[var(--retro-orange)]">

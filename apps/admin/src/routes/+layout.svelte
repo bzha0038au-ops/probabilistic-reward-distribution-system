@@ -6,7 +6,7 @@
   import { setContext } from "svelte"
   import { createTranslator, type Messages, type Locale } from "$lib/i18n"
   interface Props {
-    children?: import("svelte").Snippet
+    children: import("svelte").Snippet
     data?: { locale?: Locale; messages?: Messages }
   }
 
@@ -32,4 +32,4 @@
     in:slide={{ delay: 100, duration: 12000, axis: "x", easing: expoOut }}
   ></div>
 {/if}
-{@render children?.()}
+{@render children()}

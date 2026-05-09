@@ -38,14 +38,14 @@ const fallbackDealerText = (event: DealerEvent) => {
 
 const dealerBubbleTone = (event: DealerEvent) => {
   if (event.kind === "message") {
-    return "border-cyan-300/30 bg-cyan-300/10 text-cyan-50";
+    return "retro-feedback-info";
   }
 
   if (event.kind === "pace_hint") {
-    return "border-amber-300/25 bg-amber-300/10 text-amber-50";
+    return "retro-feedback-warning";
   }
 
-  return "border-white/10 bg-black/20 text-slate-100";
+  return "retro-feedback-neutral";
 };
 
 export function DealerFeed(props: {
@@ -64,30 +64,32 @@ export function DealerFeed(props: {
   return (
     <div
       className={cn(
-        "rounded-3xl border border-white/10 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.16),_transparent_38%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.92))] p-5",
+        "retro-panel-dark-soft rounded-3xl p-5",
         props.className,
       )}
     >
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] border border-cyan-300/30 bg-cyan-300/10 text-sm font-semibold uppercase tracking-[0.28em] text-cyan-100 shadow-[0_16px_32px_rgba(8,145,178,0.18)]">
+        <div className="retro-feedback-info flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.4rem] text-sm font-semibold uppercase tracking-[0.28em] shadow-[0_16px_32px_var(--retro-soft-shadow-color)]">
           AI
         </div>
         <div className="min-w-0 flex-1 space-y-3">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-100/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--user-shell-main-muted)]">
                 {props.title}
               </p>
-              <p className="text-sm font-semibold text-white">{props.dealerLabel}</p>
+              <p className="text-sm font-semibold text-[var(--retro-panel-dark-soft-text)]">
+                {props.dealerLabel}
+              </p>
             </div>
             {props.events.length > 0 ? (
-              <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-slate-400">
+              <span className="retro-feedback-neutral rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.24em]">
                 {props.events.length}
               </span>
             ) : null}
           </div>
 
-          <div className="relative rounded-[1.6rem] border border-cyan-300/25 bg-cyan-300/10 px-4 py-4 text-cyan-50 shadow-[0_18px_40px_rgba(8,145,178,0.16)] before:absolute before:-left-2 before:top-5 before:h-4 before:w-4 before:rotate-45 before:border-b before:border-l before:border-cyan-300/25 before:bg-cyan-300/10 before:content-['']">
+          <div className="retro-feedback-info relative rounded-[1.6rem] px-4 py-4 shadow-[0_18px_40px_var(--retro-soft-shadow-color)] before:absolute before:-left-2 before:top-5 before:h-4 before:w-4 before:rotate-45 before:border-b-2 before:border-l-2 before:border-[var(--retro-feedback-info-border)] before:bg-[var(--retro-feedback-info-bg)] before:content-['']">
             {latestEvent ? (
               <>
                 <div className="flex items-center justify-between gap-3">
@@ -110,7 +112,7 @@ export function DealerFeed(props: {
                 </p>
               </>
             ) : (
-              <p className="text-sm leading-6 text-cyan-50/80">{props.emptyLabel}</p>
+              <p className="text-sm leading-6 opacity-80">{props.emptyLabel}</p>
             )}
           </div>
         </div>

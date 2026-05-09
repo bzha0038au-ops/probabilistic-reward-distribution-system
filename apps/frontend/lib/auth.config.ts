@@ -44,10 +44,16 @@ export const authConfig = {
   callbacks: {
     async authorized({ request }) {
       const { nextUrl } = request;
+      const isAppHomeRoute = nextUrl.pathname === '/app';
       const isAppRoute = nextUrl.pathname.startsWith('/app');
       const isAuthPage =
         nextUrl.pathname.startsWith('/login') ||
         nextUrl.pathname.startsWith('/register');
+
+      if (isAppHomeRoute) {
+        return Response.redirect(new URL('/', nextUrl));
+      }
+
       const backendToken = await getBackendAccessTokenFromRequest(request);
       const isLoggedIn = await hasValidBackendAccessToken(backendToken);
 
@@ -56,7 +62,7 @@ export const authConfig = {
       }
 
       if (isLoggedIn && isAuthPage) {
-        return Response.redirect(new URL('/app', nextUrl));
+        return Response.redirect(new URL('/', nextUrl));
       }
 
       return true;

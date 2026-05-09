@@ -111,6 +111,14 @@ export type AppConfig = {
   blackjackTimeoutWorkerBatchSize: number;
   webBaseUrl: string;
   adminBaseUrl: string;
+  tiktokAllowedOrigins: string;
+  tiktokClientKey: string;
+  tiktokClientSecret: string;
+  tiktokOauthTokenUrl: string;
+  tiktokUserInfoUrl: string;
+  tiktokJwtSecret: string;
+  tiktokJwtSecretPrevious: string;
+  tiktokTokenEncryptionSecret: string;
   port: number;
   redisUrl: string;
   rateLimitRedisPrefix: string;
@@ -771,6 +779,54 @@ const schema = {
     format: String,
     default: "http://localhost:5173",
     env: "ADMIN_BASE_URL",
+  },
+  tiktokAllowedOrigins: {
+    doc: "Comma-separated CORS origins allowed to call /tiktok/* from TikTok Mini surfaces",
+    format: String,
+    default: "http://localhost:3004",
+    env: "TIKTOK_ALLOWED_ORIGINS",
+  },
+  tiktokClientKey: {
+    doc: "TikTok Mini client key used to validate silent-login requests and exchange OAuth codes",
+    format: String,
+    default: "",
+    env: "TIKTOK_CLIENT_KEY",
+  },
+  tiktokClientSecret: {
+    doc: "TikTok Mini client secret used for server-side OAuth token exchange",
+    format: String,
+    default: "",
+    env: "TIKTOK_CLIENT_SECRET",
+  },
+  tiktokOauthTokenUrl: {
+    doc: "Optional override for the TikTok OAuth token endpoint, mainly for integration and e2e tests",
+    format: String,
+    default: "https://open.tiktokapis.com/v2/oauth/token/",
+    env: "TIKTOK_OAUTH_TOKEN_URL",
+  },
+  tiktokUserInfoUrl: {
+    doc: "Optional override for the TikTok user info endpoint, mainly for integration and e2e tests",
+    format: String,
+    default: "https://open.tiktokapis.com/v2/user/info/",
+    env: "TIKTOK_USER_INFO_URL",
+  },
+  tiktokJwtSecret: {
+    doc: "JWT signing secret for TikTok Mini app sessions",
+    format: String,
+    default: "",
+    env: "TIKTOK_JWT_SECRET",
+  },
+  tiktokJwtSecretPrevious: {
+    doc: "Optional previous JWT secret accepted during TikTok Mini session rotation",
+    format: String,
+    default: "",
+    env: "TIKTOK_JWT_SECRET_PREVIOUS",
+  },
+  tiktokTokenEncryptionSecret: {
+    doc: "Dedicated secret used to encrypt persisted TikTok OAuth access and refresh tokens",
+    format: String,
+    default: "",
+    env: "TIKTOK_TOKEN_ENCRYPTION_SECRET",
   },
   port: {
     doc: "Backend listening port",

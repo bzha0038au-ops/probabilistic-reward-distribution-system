@@ -1,16 +1,45 @@
 import Link from 'next/link';
-import { TbArrowRight, TbLogin2 } from 'react-icons/tb';
-
-import { AuthPageShell } from '@/components/auth-page-shell';
-import { LoginForm } from '@/components/login-form';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { getServerTranslations } from '@/lib/i18n/server';
+  TbArrowRight,
+  TbCards,
+  TbLogin2,
+  TbShieldCheck,
+  TbWallet,
+} from 'react-icons/tb';
+import type { CurrentUserSessionResponse } from '@reward/shared-types/auth';
+
+import { LoginForm } from '@/components/login-form';
+import { getServerLocale, getServerTranslations } from '@/lib/i18n/server';
+import { AppShellFrame } from '@/modules/app/components/app-shell-frame';
+import { buildAppShellProps } from '@/modules/app/server/app-shell-props';
+
+const loginPageCopy = {
+  en: {
+    stageEyebrow: 'Player access',
+    stageTitle: 'Return to the same wallet, tables, and reward feed from the front page.',
+    stageDescription:
+      'Sign in through the same landing experience and jump straight back into the live player hub.',
+    stats: [
+      { label: 'Wallet', value: 'Ledger-backed', icon: TbWallet },
+      { label: 'Fairness', value: 'Proof-first', icon: TbShieldCheck },
+      { label: 'Tables', value: "Hold'em + Blackjack", icon: TbCards },
+    ],
+    createAccountDescription: 'Create a new player account and unlock the full hub.',
+    recoverAccessDescription: 'Reset the password and restore access to the same account.',
+  },
+  'zh-CN': {
+    stageEyebrow: '玩家入口',
+    stageTitle: '从首页同一条路径回到你的钱包、牌桌和奖励动态。',
+    stageDescription: '登录后直接回到同一个玩家中心，账户、玩法和奖励上下文保持一致。',
+    stats: [
+      { label: '钱包', value: '账本驱动', icon: TbWallet },
+      { label: '公平性', value: '证明优先', icon: TbShieldCheck },
+      { label: '牌桌', value: '德州 + 二十一点', icon: TbCards },
+    ],
+    createAccountDescription: '创建新的玩家账号并进入完整的产品首页与账户中心。',
+    recoverAccessDescription: '重置密码，恢复同一账号下的钱包与玩法访问。',
+  },
+} as const;
 
 export default async function Login({
   searchParams,
@@ -24,7 +53,9 @@ export default async function Login({
   }>;
 }) {
   const resolvedSearchParams = await searchParams;
+  const locale = await getServerLocale();
   const t = await getServerTranslations();
+  const c = loginPageCopy[locale === 'zh-CN' ? 'zh-CN' : 'en'];
   const error = resolvedSearchParams?.error;
   const errorMessage =
     error === 'CredentialsSignin'
@@ -37,31 +68,106 @@ export default async function Login({
       ? t('auth.registrationSuccess')
       : resolvedSearchParams?.verified === '1'
         ? t('auth.verificationSuccess')
-        : resolvedSearchParams?.reset === '1'
+      : resolvedSearchParams?.reset === '1'
           ? t('auth.passwordResetSuccess')
           : null;
+  const guestSession: CurrentUserSessionResponse = {
+    user: {
+      id: 0,
+      email: 'guest@laststation.local',
+      role: 'user',
+      emailVerifiedAt: null,
+      phoneVerifiedAt: null,
+    },
+    session: {
+      sessionId: 'guest-login',
+      kind: 'user',
+      role: 'user',
+      ip: null,
+      userAgent: null,
+      createdAt: '2026-05-04T00:00:00.000Z',
+      lastSeenAt: '2026-05-04T00:00:00.000Z',
+      expiresAt: '2099-01-01T00:00:00.000Z',
+      current: false,
+    },
+    legal: {
+      requiresAcceptance: false,
+      items: [],
+    },
+  };
+  const shellProps = {
+    ...buildAppShellProps(t, guestSession, '/'),
+    railPrimary: [],
+    railSecondary: [],
+    mobileTabs: [],
+  };
 
   return (
-    <AuthPageShell>
-      <Card className="retro-panel-featured w-full max-w-xl overflow-hidden rounded-[1.95rem] border-none">
-        <CardContent className="retro-ivory-surface relative p-6 md:p-7">
-          <div className="pointer-events-none absolute inset-0 retro-dot-overlay opacity-15" />
-          <div className="relative space-y-6">
-            <CardHeader className="space-y-2 px-0 pt-0 text-center">
-              <div className="space-y-2">
-                <CardTitle className="inline-flex items-center justify-center gap-3 text-[2.25rem] tracking-[-0.04em] text-[var(--retro-ink)]">
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-[rgba(15,17,31,0.14)] bg-white/84 text-[var(--retro-orange)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)]">
-                    <TbLogin2 className="h-5 w-5" />
-                  </span>
-                  {t('auth.loginTitle')}
-                </CardTitle>
-                <CardDescription className="text-base leading-7 text-[rgba(15,17,31,0.68)]">
-                  {t('auth.loginDescription')}
-                </CardDescription>
+    <AppShellFrame
+      currentSession={guestSession}
+      forceOverviewHome
+      {...shellProps}
+    >
+      <section className="flex min-h-[calc(var(--app-height)-6rem)] items-center py-6 sm:py-8 lg:py-12">
+        <div className="grid w-full gap-4 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-6">
+          <div className="home-overview-panel relative hidden overflow-hidden rounded-[1.85rem] lg:block">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,213,61,0.18),transparent_24%),radial-gradient(circle_at_82%_18%,rgba(97,88,255,0.18),transparent_28%),linear-gradient(180deg,rgba(8,18,45,0.98),rgba(8,18,45,0.84))]" />
+            <div className="relative flex h-full min-h-[18rem] flex-col justify-between gap-8 p-6 text-[var(--retro-panel-dark-soft-text)] sm:p-7 lg:min-h-[33rem] lg:p-8">
+              <div className="max-w-[34rem]">
+                <p className="text-[0.72rem] font-black uppercase tracking-[0.22em] text-[var(--retro-gold)]">
+                  {c.stageEyebrow}
+                </p>
+                <h1 className="mt-4 max-w-[12ch] text-[2.4rem] font-black uppercase leading-[0.92] tracking-[-0.06em] sm:text-[2.85rem]">
+                  {c.stageTitle}
+                </h1>
+                <p className="retro-panel-dark-soft-copy mt-4 max-w-[32rem] text-sm leading-7 sm:text-base">
+                  {c.stageDescription}
+                </p>
               </div>
-            </CardHeader>
 
-            <CardContent className="space-y-5 px-0 pb-0">
+              <div className="grid gap-3 sm:grid-cols-3">
+                {c.stats.map((stat) => {
+                  const Icon = stat.icon;
+
+                  return (
+                    <div
+                      key={stat.label}
+                      className="retro-panel-dark-soft rounded-[1.3rem] px-4 py-4"
+                    >
+                      <span className="user-shell-glyph inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--retro-gold)]">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <p className="mt-4 text-[1.4rem] font-black leading-none tracking-[-0.05em]">
+                        {stat.value}
+                      </p>
+                      <p className="retro-panel-dark-soft-copy mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em]">
+                        {stat.label}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="home-overview-panel rounded-[1.85rem] p-5 sm:p-6 lg:p-7">
+            <div className="space-y-6">
+              <div className="space-y-3">
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-3 text-[var(--home-overview-text)]">
+                    <span className="home-overview-inner-surface inline-flex h-12 w-12 items-center justify-center rounded-full text-[var(--retro-gold)]">
+                      <TbLogin2 className="h-5 w-5" />
+                    </span>
+                    <h2 className="text-[2.1rem] font-black uppercase leading-none tracking-[-0.05em] sm:text-[2.3rem]">
+                      {t('auth.loginTitle')}
+                    </h2>
+                  </div>
+                  <p className="home-overview-muted max-w-[34rem] text-base leading-7">
+                    {t('auth.loginDescription')}
+                  </p>
+                </div>
+              </div>
+
               <LoginForm
                 emailLabel={t('common.email')}
                 passwordLabel={t('common.password')}
@@ -72,34 +178,58 @@ export default async function Login({
                 requestFailedMessage={t('auth.loginFailed')}
                 noticeMessage={noticeMessage}
                 initialErrorMessage={errorMessage}
-                redirectTo={resolvedSearchParams?.callbackUrl ?? '/app'}
+                redirectTo={resolvedSearchParams?.callbackUrl ?? '/'}
               />
 
-              <div className="flex flex-col gap-3 border-t border-[rgba(15,17,31,0.12)] pt-5 text-center text-sm text-[rgba(15,17,31,0.64)]">
-                <p>
-                  {t('auth.noAccount')}{' '}
-                  <Link
-                    href="/register"
-                    className="inline-flex items-center gap-1 font-semibold text-[var(--retro-orange)] transition hover:text-[var(--retro-violet)]"
-                  >
+              <div className="home-overview-inner-surface grid gap-[1px] overflow-hidden rounded-[1.25rem]">
+                <Link
+                  href="/register"
+                  className="home-overview-cell flex items-center justify-between gap-4 px-4 py-4 transition hover:text-[var(--retro-gold)]"
+                >
+                  <div>
+                    <p className="text-sm font-black uppercase tracking-[0.14em]">
+                      {t('common.signUp')}
+                    </p>
+                    <p className="home-overview-subtle mt-1 text-sm leading-6">
+                      {c.createAccountDescription}
+                    </p>
+                  </div>
+                  <span className="home-overview-inner-surface inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--home-overview-text)]">
                     <TbArrowRight className="h-4 w-4" />
-                    {t('common.signUp')}
-                  </Link>
-                </p>
-                <p>
-                  <Link
-                    href="/forgot-password"
-                    className="inline-flex items-center gap-1 font-semibold text-[var(--retro-ink)] transition hover:text-[var(--retro-orange)]"
-                  >
+                  </span>
+                </Link>
+
+                <Link
+                  href="/forgot-password"
+                  className="home-overview-cell flex items-center justify-between gap-4 px-4 py-4 transition hover:text-[var(--retro-gold)]"
+                >
+                  <div>
+                    <p className="text-sm font-black uppercase tracking-[0.14em]">
+                      {t('auth.forgotPassword')}
+                    </p>
+                    <p className="home-overview-subtle mt-1 text-sm leading-6">
+                      {c.recoverAccessDescription}
+                    </p>
+                  </div>
+                  <span className="home-overview-inner-surface inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--home-overview-text)]">
                     <TbArrowRight className="h-4 w-4" />
-                    {t('auth.forgotPassword')}
-                  </Link>
-                </p>
+                  </span>
+                </Link>
               </div>
-            </CardContent>
+
+              <p className="home-overview-subtle text-sm">
+                {t('auth.noAccount')} {' '}
+                <Link
+                  href="/register"
+                  className="font-semibold text-[var(--retro-orange)] transition hover:text-[var(--retro-violet)]"
+                >
+                  {t('common.signUp')}
+                </Link>
+              </p>
+            </div>
           </div>
-        </CardContent>
-      </Card>
-    </AuthPageShell>
+        </div>
+      </section>
+    </AppShellFrame>
   );
 }

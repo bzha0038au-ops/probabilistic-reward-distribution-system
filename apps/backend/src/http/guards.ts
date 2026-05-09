@@ -28,6 +28,7 @@ import {
   USER_SESSION_COOKIE,
   verifyUserSessionToken,
 } from "../shared/user-session";
+import { verifyTiktokSessionToken } from "../shared/tiktok-session";
 import { toDecimal, toMoneyString } from "../shared/money";
 import { sendError, sendErrorForException } from "./respond";
 import { isUserFrozen } from "../modules/risk/service";
@@ -51,7 +52,7 @@ import { toAmountString } from "./utils";
 
 const setActorContext = (payload: {
   userId: number;
-  role: "user" | "admin";
+  role: "user" | "admin" | "tiktok";
 }) => {
   const store = context().getStore();
   if (store) {
@@ -94,6 +95,19 @@ export const requireUser = async (request: FastifyRequest) => {
     setActorContext({ userId: user.userId, role: user.role });
   }
   return user;
+};
+
+export const requireTikTokPlayer = async (request: FastifyRequest) => {
+  const header = request.headers.authorization;
+  const bearer =
+    header && header.startsWith("Bearer ")
+      ? header.slice("Bearer ".length)
+      : null;
+  const player = await verifyTiktokSessionToken(bearer);
+  if (player) {
+    setActorContext({ userId: player.playerId, role: "tiktok" });
+  }
+  return player;
 };
 
 const readQueryStringValue = (query: unknown, key: string) => {
@@ -168,6 +182,18 @@ export const requireUserGuard = async (
     return sendError(reply, 423, "Account locked.");
   }
   request.user = user;
+};
+
+export const requireTikTokPlayerGuard = async (
+  request: FastifyRequest,
+  reply: FastifyReply,
+) => {
+  const player = await requireTikTokPlayer(request);
+  if (!player) {
+    return sendError(reply, 401, "Unauthorized");
+  }
+
+  request.tiktokPlayer = player;
 };
 
 export const requireUserFreezeScope = (scope: UserFreezeScope) => {

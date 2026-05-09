@@ -22,6 +22,32 @@ export interface RouterController {
 export function createRouterController(options: RouterControllerOptions): RouterController {
   let pendingHashSync: string | null = null;
 
+  const resetViewport = (): void => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    document.querySelector<HTMLElement>(".screen")?.scrollTo(0, 0);
+    document.querySelector<HTMLElement>(".landing-home")?.scrollTo(0, 0);
+    window.requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      document.querySelector<HTMLElement>(".screen")?.scrollTo(0, 0);
+      document.querySelector<HTMLElement>(".landing-home")?.scrollTo(0, 0);
+    });
+  };
+
+  const reconcileHashToCanonical = (): void => {
+    const canon = buildRouteHash(options.getCurrentRoute(), options.getFallbackStage());
+    if (window.location.hash === canon) {
+      return;
+    }
+    const nextUrl = new URL(window.location.href);
+    nextUrl.hash = canon;
+    window.history.replaceState(null, "", nextUrl);
+    pendingHashSync = null;
+  };
+
   const handleHashChange = (): void => {
     if (pendingHashSync && window.location.hash === pendingHashSync) {
       pendingHashSync = null;
@@ -32,6 +58,8 @@ export function createRouterController(options: RouterControllerOptions): Router
     const route = parseHashRoute(window.location.hash, options.getFallbackStage()) ?? options.getCurrentRoute();
     options.applyRoute(route);
     options.render();
+    reconcileHashToCanonical();
+    resetViewport();
   };
 
   const navigateToRoute = (route: AppRoute, navigateOptions: NavigateOptions = {}): void => {
@@ -41,6 +69,8 @@ export function createRouterController(options: RouterControllerOptions): Router
       pendingHashSync = null;
       options.applyRoute(route);
       options.render();
+      reconcileHashToCanonical();
+      resetViewport();
       return;
     }
 
@@ -52,12 +82,16 @@ export function createRouterController(options: RouterControllerOptions): Router
       window.history.replaceState(null, "", nextUrl);
       pendingHashSync = null;
       options.render();
+      reconcileHashToCanonical();
+      resetViewport();
       return;
     }
 
     pendingHashSync = nextHash;
     window.location.hash = nextHash;
     options.render();
+    reconcileHashToCanonical();
+    resetViewport();
   };
 
   return {

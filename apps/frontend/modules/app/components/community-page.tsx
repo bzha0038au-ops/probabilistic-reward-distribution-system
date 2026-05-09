@@ -288,8 +288,8 @@ function CommunityFilterChip({
       className={cn(
         'rounded-full border px-4 py-2 text-sm font-bold tracking-[-0.02em] transition',
         active
-          ? 'border-[rgba(255,213,61,0.72)] bg-[rgba(64,112,161,0.88)] text-[var(--retro-ivory)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.38)]'
-          : 'border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.04)] text-slate-200 hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]',
+          ? 'border-[var(--retro-gold)] bg-[var(--retro-gold)] text-[var(--retro-ink)] shadow-[3px_3px_0px_0px_var(--retro-hard-shadow-color)]'
+          : 'border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)] hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]',
       )}
     >
       {label}
@@ -358,13 +358,13 @@ function CommunityFeedCard({
       className={cn(
         'group w-full rounded-[1.8rem] border-2 p-4 text-left transition md:p-5',
         active
-          ? 'border-[var(--retro-ink)] bg-[linear-gradient(180deg,rgba(255,250,238,0.98),rgba(254,244,221,0.98))] shadow-[6px_6px_0px_0px_rgba(15,17,31,0.94)]'
-          : 'border-[rgba(15,17,31,0.12)] bg-white/96 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.12)] hover:border-[var(--retro-gold)] hover:bg-white',
+          ? 'border-[var(--retro-ink)] bg-[var(--retro-feedback-warning-bg)] shadow-[6px_6px_0px_0px_var(--retro-hard-shadow-color)]'
+          : 'border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-field-bg-color)] shadow-[4px_4px_0px_0px_var(--retro-soft-shadow-color)] hover:border-[var(--retro-gold)]',
       )}
     >
       <div className="space-y-4">
         <div className="flex items-start gap-3">
-          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[var(--retro-ink)] bg-[var(--retro-gold)] text-sm font-black text-[var(--retro-ink)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.18)]">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[var(--retro-ink)] bg-[var(--retro-gold)] text-sm font-black text-[var(--retro-ink)] shadow-[3px_3px_0px_0px_var(--retro-soft-shadow-color)]">
             {deriveCommunityMonogram(authorName)}
           </span>
           <div className="min-w-0 flex-1">
@@ -373,7 +373,7 @@ function CommunityFeedCard({
                 <p className="truncate text-lg font-black tracking-[-0.03em] text-[var(--retro-ink)]">
                   {authorName}
                 </p>
-                <p className="text-xs text-[rgba(15,17,31,0.54)]">
+                <p className="text-xs text-[var(--user-shell-main-muted)]">
                   {formatCommunityRelativeTime(locale, thread.lastPostAt)}
                 </p>
               </div>
@@ -388,7 +388,7 @@ function CommunityFeedCard({
           <h3 className="text-[1.8rem] font-black leading-[1.05] tracking-[-0.04em] text-[var(--retro-ink)] transition group-hover:text-[var(--retro-orange)]">
             {thread.title}
           </h3>
-          <p className="text-base leading-7 text-[rgba(15,17,31,0.68)]">
+          <p className="text-base leading-7 text-[var(--user-shell-main-muted)]">
             {preview}
           </p>
         </div>
@@ -399,7 +399,7 @@ function CommunityFeedCard({
           title={thread.title}
         />
 
-        <div className="flex items-center gap-5 text-sm text-[rgba(15,17,31,0.7)]">
+        <div className="flex items-center gap-5 text-sm text-[var(--user-shell-main-muted)]">
           <span className="inline-flex items-center gap-2">
             <TbHeartFilled aria-hidden="true" className="h-4 w-4 text-[var(--retro-orange)]" />
             {deriveReactionCount(thread)}
@@ -413,7 +413,7 @@ function CommunityFeedCard({
               {t('community.locked')}
             </Badge>
           ) : null}
-          <span className="ml-auto inline-flex items-center text-[rgba(15,17,31,0.46)]">
+          <span className="ml-auto inline-flex items-center text-[var(--user-shell-main-muted)]">
             <TbArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </span>
         </div>
@@ -864,7 +864,7 @@ export function CommunityPage() {
               <CardTitle className="text-[2rem] font-black uppercase tracking-[-0.04em] text-[var(--retro-gold)] md:text-[2.4rem]">
                 {t('community.title')}
               </CardTitle>
-              <CardDescription className="max-w-2xl text-sm leading-6 text-slate-300">
+              <CardDescription className="max-w-2xl text-sm leading-6 text-[var(--user-shell-main-muted)]">
                 {t('community.description')}
               </CardDescription>
             </div>
@@ -905,14 +905,14 @@ export function CommunityPage() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-4">
           {listError ? (
-            <div className="rounded-[1.4rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-4 text-sm text-[var(--retro-ink)]">
+            <div className="retro-feedback-danger rounded-[1.4rem] px-4 py-4 text-sm">
               {listError}
             </div>
           ) : null}
 
           {threadsLoading && threads.length === 0 ? (
             <Card className="retro-panel rounded-[1.6rem] border-none">
-              <CardContent className="p-5 text-sm text-[rgba(15,17,31,0.6)]">
+              <CardContent className="p-5 text-sm text-[var(--user-shell-main-muted)]">
                 {t('community.loadingThreads')}
               </CardContent>
             </Card>
@@ -920,8 +920,8 @@ export function CommunityPage() {
 
           {!threadsLoading && filteredThreads.length === 0 ? (
             <Card className="retro-panel rounded-[1.6rem] border-none">
-              <CardContent className="space-y-2 p-5 text-sm text-[rgba(15,17,31,0.6)]">
-                <p className="font-semibold text-[var(--retro-ink)]">
+              <CardContent className="space-y-2 p-5 text-sm text-[var(--user-shell-main-muted)]">
+                <p className="font-semibold text-[var(--user-shell-main-text)]">
                   {threads.length === 0
                     ? t('community.emptyTitle')
                     : t('community.noMatchesTitle')}
@@ -958,10 +958,10 @@ export function CommunityPage() {
             <CardHeader className="gap-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <CardTitle className="text-[1.5rem] font-black tracking-[-0.04em] text-[var(--retro-ink)]">
+                  <CardTitle className="text-[1.5rem] font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                     {t('community.detailTitle')}
                   </CardTitle>
-                  <CardDescription className="text-sm leading-6 text-[rgba(15,17,31,0.62)]">
+                  <CardDescription className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                     {selectedThread
                       ? t('community.detailDescription')
                       : t('community.emptyDetailDescription')}
@@ -981,20 +981,20 @@ export function CommunityPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               {detailError ? (
-                <div className="rounded-[1.2rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                <div className="retro-feedback-danger rounded-[1.2rem] px-4 py-3 text-sm">
                   {detailError}
                 </div>
               ) : null}
 
               {detailLoading && !selectedThread ? (
-                <div className="rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/72 px-4 py-6 text-sm text-[rgba(15,17,31,0.62)]">
+                <div className="rounded-[1.2rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-4 py-6 text-sm text-[var(--user-shell-main-muted)]">
                   {t('community.loadingThread')}
                 </div>
               ) : null}
 
               {!selectedThread && !detailLoading ? (
-                <div className="rounded-[1.2rem] border border-dashed border-[rgba(15,17,31,0.14)] bg-white/72 px-4 py-6 text-sm text-[rgba(15,17,31,0.62)]">
-                  <p className="font-semibold text-[var(--retro-ink)]">
+                <div className="rounded-[1.2rem] border border-dashed border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-4 py-6 text-sm text-[var(--user-shell-main-muted)]">
+                  <p className="font-semibold text-[var(--user-shell-main-text)]">
                     {t('community.emptyDetailTitle')}
                   </p>
                   <p className="mt-2">{t('community.emptyDetailDescription')}</p>
@@ -1003,7 +1003,7 @@ export function CommunityPage() {
 
               {selectedThread ? (
                 <>
-                  <div className="space-y-3 rounded-[1.35rem] border border-[rgba(15,17,31,0.1)] bg-white/90 p-4">
+                  <div className="space-y-3 rounded-[1.35rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-field-bg-color)] p-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge className="retro-badge retro-badge-ink border-none">
                         {getCategoryLabel(t, deriveThreadCategory(selectedThread))}
@@ -1014,10 +1014,10 @@ export function CommunityPage() {
                         </Badge>
                       ) : null}
                     </div>
-                    <h2 className="text-[1.7rem] font-black tracking-[-0.04em] text-[var(--retro-ink)]">
+                    <h2 className="text-[1.7rem] font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                       {selectedThread.title}
                     </h2>
-                    <p className="text-xs uppercase tracking-[0.18em] text-[rgba(15,17,31,0.48)]">
+                    <p className="text-xs uppercase tracking-[0.18em] text-[var(--user-shell-main-muted)]">
                       {t('community.authorLabel', {
                         id: selectedThread.authorUserId,
                       })}{' '}
@@ -1029,7 +1029,7 @@ export function CommunityPage() {
                     {threadDetail?.posts.items.map((post, index) => (
                       <article
                         key={post.id}
-                        className="rounded-[1.25rem] border border-[rgba(15,17,31,0.1)] bg-white/92 p-4"
+                        className="rounded-[1.25rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-field-bg-color)] p-4"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-2">
@@ -1038,15 +1038,15 @@ export function CommunityPage() {
                                 ? t('community.originalPost')
                                 : t('community.replyBadge')}
                             </Badge>
-                            <span className="text-xs text-[rgba(15,17,31,0.52)]">
+                            <span className="text-xs text-[var(--user-shell-main-muted)]">
                               {t('community.authorLabel', { id: post.authorUserId })}
                             </span>
                           </div>
-                          <span className="text-xs text-[rgba(15,17,31,0.48)]">
+                          <span className="text-xs text-[var(--user-shell-main-muted)]">
                             {formatCommunityDateTime(locale, post.createdAt)}
                           </span>
                         </div>
-                        <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-[var(--retro-ink)]">
+                        <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-7 text-[var(--user-shell-main-text)]">
                           {post.body}
                         </p>
                       </article>
@@ -1073,7 +1073,7 @@ export function CommunityPage() {
                     </div>
 
                     {turnstileEnabled ? (
-                      <div className="space-y-3 rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/72 p-4">
+                      <div className="space-y-3 rounded-[1.2rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-4">
                         <Label>{t('community.captchaLabel')}</Label>
                         <CommunityTurnstileWidget
                           ready={turnstileReady}
@@ -1081,7 +1081,7 @@ export function CommunityPage() {
                           siteKey={TURNSTILE_SITE_KEY}
                           onTokenChange={setReplyCaptchaToken}
                         />
-                        <p className="text-xs leading-5 text-[rgba(15,17,31,0.54)]">
+                        <p className="text-xs leading-5 text-[var(--user-shell-main-muted)]">
                           {turnstileReady
                             ? t('community.captchaPrompt')
                             : t('community.captchaLoading')}
@@ -1090,13 +1090,13 @@ export function CommunityPage() {
                     ) : null}
 
                     {replyError ? (
-                      <div className="rounded-[1.2rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                      <div className="retro-feedback-danger rounded-[1.2rem] px-4 py-3 text-sm">
                         {replyError}
                       </div>
                     ) : null}
 
                     {replyNotice ? (
-                      <div className="rounded-[1.2rem] border-2 border-[var(--retro-violet)] bg-[rgba(97,88,255,0.08)] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                      <div className="retro-feedback-info rounded-[1.2rem] px-4 py-3 text-sm">
                         {replyNotice}
                       </div>
                     ) : null}
@@ -1123,35 +1123,35 @@ export function CommunityPage() {
           <Card className="retro-panel-dark rounded-[1.85rem] border-none">
             <CardContent className="space-y-4 p-5">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-[1.2rem] border border-white/10 bg-white/[0.04] px-4 py-3">
+                <div className="retro-panel-dark-soft rounded-[1.2rem] border-none px-4 py-3">
                   <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                     {t('community.summaryThreads')}
                   </p>
-                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-white">
+                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                     {threads.length}
                   </p>
                 </div>
-                <div className="rounded-[1.2rem] border border-white/10 bg-white/[0.04] px-4 py-3">
+                <div className="retro-panel-dark-soft rounded-[1.2rem] border-none px-4 py-3">
                   <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                     {t('community.summaryPosts')}
                   </p>
-                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-white">
+                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                     {totalPosts}
                   </p>
                 </div>
-                <div className="rounded-[1.2rem] border border-white/10 bg-white/[0.04] px-4 py-3">
+                <div className="retro-panel-dark-soft rounded-[1.2rem] border-none px-4 py-3">
                   <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                     {t('community.summaryOpen')}
                   </p>
-                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-white">
+                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                     {threads.length - lockedThreadCount}
                   </p>
                 </div>
-                <div className="rounded-[1.2rem] border border-white/10 bg-white/[0.04] px-4 py-3">
+                <div className="retro-panel-dark-soft rounded-[1.2rem] border-none px-4 py-3">
                   <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                     {t('community.summaryLocked')}
                   </p>
-                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-white">
+                  <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                     {lockedThreadCount}
                   </p>
                 </div>
@@ -1172,10 +1172,10 @@ export function CommunityPage() {
             <CardHeader>
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <CardTitle className="text-[1.5rem] font-black tracking-[-0.03em] text-[var(--retro-ink)]">
+                  <CardTitle className="text-[1.5rem] font-black tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                     {t('community.createTitle')}
                   </CardTitle>
-                  <CardDescription className="text-sm leading-6 text-[rgba(15,17,31,0.62)]">
+                  <CardDescription className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                     {t('community.createDescription')}
                   </CardDescription>
                 </div>
@@ -1223,7 +1223,7 @@ export function CommunityPage() {
                   </div>
 
                   {turnstileEnabled ? (
-                    <div className="space-y-3 rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/72 p-4">
+                    <div className="space-y-3 rounded-[1.2rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-4">
                       <Label>{t('community.captchaLabel')}</Label>
                       <CommunityTurnstileWidget
                         ready={turnstileReady}
@@ -1231,7 +1231,7 @@ export function CommunityPage() {
                         siteKey={TURNSTILE_SITE_KEY}
                         onTokenChange={setCreateCaptchaToken}
                       />
-                      <p className="text-xs leading-5 text-[rgba(15,17,31,0.54)]">
+                      <p className="text-xs leading-5 text-[var(--user-shell-main-muted)]">
                         {turnstileReady
                           ? t('community.captchaPrompt')
                           : t('community.captchaLoading')}
@@ -1240,13 +1240,13 @@ export function CommunityPage() {
                   ) : null}
 
                   {createError ? (
-                    <div className="rounded-[1.2rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                    <div className="retro-feedback-danger rounded-[1.2rem] px-4 py-3 text-sm">
                       {createError}
                     </div>
                   ) : null}
 
                   {createNotice ? (
-                    <div className="rounded-[1.2rem] border-2 border-[var(--retro-violet)] bg-[rgba(97,88,255,0.08)] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                    <div className="retro-feedback-info rounded-[1.2rem] px-4 py-3 text-sm">
                       {createNotice}
                     </div>
                   ) : null}

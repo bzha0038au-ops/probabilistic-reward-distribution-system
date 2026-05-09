@@ -403,10 +403,10 @@ export function RewardCenter({
                   </p>
                   <div className="flex items-end justify-between gap-4">
                     <div>
-                      <p className="text-5xl font-semibold tracking-[-0.05em] text-white">
+                      <p className="text-5xl font-semibold tracking-[-0.05em] text-[var(--user-shell-main-text)]">
                         {center?.summary.streakDays ?? 0}
                       </p>
-                      <p className="mt-2 text-sm uppercase tracking-[0.22em] text-slate-300">
+                      <p className="mt-2 text-sm uppercase tracking-[0.22em] text-[var(--user-shell-main-muted)]">
                         {c.streakDays}
                       </p>
                     </div>
@@ -428,17 +428,14 @@ export function RewardCenter({
                   <GameMetricTile
                     label={c.availableBounty}
                     value={readyRewardTotal}
-                    className="border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.06)]"
                   />
                   <GameMetricTile
                     label={c.daily}
                     value={dailyMissionCount}
-                    className="border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.06)]"
                   />
                   <GameMetricTile
                     label={c.oneTime}
                     value={oneTimeMissionCount}
-                    className="border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.06)]"
                   />
                 </div>
               </GameSectionBlock>
@@ -452,10 +449,10 @@ export function RewardCenter({
           <CardContent className="space-y-5 p-6 md:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="space-y-2">
-                <h3 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-slate-50">
+                <h3 className="text-[1.55rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                   {c.missions}
                 </h3>
-                <p className="text-sm text-slate-300">{boardSummary}</p>
+                <p className="text-sm text-[var(--user-shell-main-muted)]">{boardSummary}</p>
               </div>
               {center?.summary.todayDailyClaimed ? (
                 <Badge
@@ -474,7 +471,7 @@ export function RewardCenter({
             {!loading && center && center.missions.length === 0 ? (
               <GameStatusNotice tone="neutral">
                 <p>{c.empty}</p>
-                <p className="mt-1 text-slate-400">{c.boardEmpty}</p>
+                <p className="mt-1 text-[var(--user-shell-main-muted)]">{c.boardEmpty}</p>
               </GameStatusNotice>
             ) : null}
 
@@ -658,7 +655,7 @@ export function RewardCenter({
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                     {c.recentClaims}
                   </p>
-                  <p className="text-sm text-slate-300">
+                  <p className="text-sm text-[var(--user-shell-main-muted)]">
                     {claimedMissions.length > 0 ? progressSummary : c.noClaims}
                   </p>
                 </div>
@@ -674,10 +671,10 @@ export function RewardCenter({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div>
-                            <p className="font-medium text-slate-50">
+                            <p className="font-medium text-[var(--user-shell-main-text)]">
                               {missionCopy.title}
                             </p>
-                            <p className="mt-1 text-sm text-slate-300">
+                            <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                               {claimedAt ? `${c.completedAt}: ${claimedAt}` : c.claimed}
                             </p>
                           </div>

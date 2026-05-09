@@ -646,7 +646,7 @@ const seedAuditAndRisk = async (params: {
   await ensureUserFreeze({
     userId: params.frozenId,
     reason: 'manual_admin',
-    scope: 'account',
+    scope: 'account_lock',
   });
 };
 

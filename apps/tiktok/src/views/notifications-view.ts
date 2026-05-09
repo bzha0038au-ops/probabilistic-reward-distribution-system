@@ -1,258 +1,165 @@
-import type { LiveDataState } from "../app-types";
-import { escapeHtml, formatTimestamp } from "../game-utils";
-import {
-  filterNotifications,
-  getNotificationCategory,
-  getNotificationChannelLabel,
-  getNotificationCounts,
-  getNotificationKindLabel,
-  groupNotificationPreferences,
-  notificationFilterOrder,
-} from "./notification-helpers";
+import type { AppLocale, StoryDayJournalEntry } from "../app-types";
+import { escapeHtml } from "../game-utils";
+import { interpolate, tr, type MessageKey } from "../i18n";
 
-interface NotificationsViewOptions {
-  live: LiveDataState;
+import heroInbox from "../assets/notifications-hero1.png";
+import heroJournal from "../assets/notifications-hero2.png";
+import heroBoard from "../assets/notifications-hero3.png";
+import hintArt from "../assets/notifications-hint.png";
+import iconInbox from "../assets/notifications-icon1.png";
+import iconJournal from "../assets/notifications-icon2.png";
+import iconSee from "../assets/notifications-icon3.png";
+import iconUpdate from "../assets/notifications-icon3-1.png";
+import iconOpportunity from "../assets/notifications-icon3-2.png";
+import iconRisk from "../assets/notifications-icon3-3.png";
+
+export interface NotificationsViewOptions {
+  locale: AppLocale;
+  storyDayJournal: StoryDayJournalEntry[];
 }
 
+interface FeedItem {
+  icon: string;
+  titleKey: MessageKey;
+  bodyKey: MessageKey;
+}
+
+const FEED_ITEMS: readonly FeedItem[] = [
+  {
+    icon: iconUpdate,
+    titleKey: "notificationsSeeItem1Title",
+    bodyKey: "notificationsSeeItem1Body",
+  },
+  {
+    icon: iconOpportunity,
+    titleKey: "notificationsSeeItem2Title",
+    bodyKey: "notificationsSeeItem2Body",
+  },
+  {
+    icon: iconRisk,
+    titleKey: "notificationsSeeItem3Title",
+    bodyKey: "notificationsSeeItem3Body",
+  },
+];
+
 export function renderNotificationsView(options: NotificationsViewOptions): string {
-  const live = options.live;
-  const counts = getNotificationCounts(live.notifications);
-  const unreadCount = live.notificationSummary?.unreadCount ?? live.notifications.filter((item) => !item.readAt).length;
-  const filtered = filterNotifications(
-    live.notifications,
-    live.notificationFilter,
-    live.notificationUnreadOnly,
-  );
-  const unreadQueue = live.notifications.filter((item) => !item.readAt).slice(0, 3);
-  const preferenceGroups = groupNotificationPreferences(live.notificationPreferences);
+  const { locale, storyDayJournal } = options;
 
   return `
-    <div class="view info-view">
-      <section class="runtime-card notification-hero">
-        <div class="runtime-card__head">
-          <div>
-            <div class="runtime-card__title">Command Center</div>
-            <p>Player-facing alerts, security calls, and settlement updates in one shared queue.</p>
+    <div class="view notifications-view">
+      <header class="notifications-view__header" aria-label="${escapeHtml(tr(locale, "notificationsHeaderTitle"))}">
+        <span class="notifications-view__line" aria-hidden="true"></span>
+        <span class="notifications-view__star" aria-hidden="true">✦</span>
+        <h1>${escapeHtml(tr(locale, "notificationsHeaderTitle"))}</h1>
+        <span class="notifications-view__star" aria-hidden="true">✦</span>
+        <span class="notifications-view__line" aria-hidden="true"></span>
+      </header>
+
+      <section class="notifications-card notifications-card--inbox">
+        <div class="notifications-card__stack">
+          <div class="notifications-card__titleRow notifications-card__titleRow--inbox">
+            <img class="notifications-card__sectionIcon" src="${iconInbox}" alt="" decoding="async" />
+            <div class="notifications-card__titleCopy">
+              <h2>${escapeHtml(tr(locale, "notificationsInboxTitle"))}</h2>
+              <p>${escapeHtml(tr(locale, "notificationsInboxBody"))}</p>
+            </div>
           </div>
-          <span class="meta-pill">${unreadCount} unread</span>
-        </div>
-        <div class="status-line">
-          <span class="status-pill status-pill--${live.notificationStatus}">${labelForStatus(live.notificationStatus)}</span>
-          <span class="meta-pill">${
-            live.notificationSummary?.latestCreatedAt
-              ? `latest ${escapeHtml(formatTimestamp(live.notificationSummary.latestCreatedAt))}`
-              : "feed quiet"
-          }</span>
-        </div>
-        <p>${escapeHtml(live.notificationMessage)}</p>
-        <div class="notification-summary-grid">
-          <article class="notification-summary-chip notification-summary-chip--security">
-            <span>Security</span>
-            <strong>${counts.security}</strong>
-          </article>
-          <article class="notification-summary-chip notification-summary-chip--market">
-            <span>Market</span>
-            <strong>${counts.market}</strong>
-          </article>
-          <article class="notification-summary-chip notification-summary-chip--games">
-            <span>Games</span>
-            <strong>${counts.games}</strong>
-          </article>
-          <article class="notification-summary-chip notification-summary-chip--rewards">
-            <span>Rewards</span>
-            <strong>${counts.rewards}</strong>
-          </article>
-        </div>
-        <div class="button-row">
-          <button class="secondary-cta secondary-cta--small" data-action="refresh-notifications"${
-            live.notificationMutating ? " disabled" : ""
-          }>${live.notificationMutating ? "SYNCING..." : "Refresh Feed"}</button>
-          <button class="secondary-cta secondary-cta--small" data-action="mark-all-notifications-read"${
-            live.notificationMutating || unreadCount === 0 ? " disabled" : ""
-          }>Mark All Read</button>
+          <div class="notifications-card__topRow notifications-card__topRow--inbox">
+            <div class="notifications-card__hero notifications-card__hero--mailbox">
+              <img src="${heroInbox}" alt="" decoding="async" />
+            </div>
+            <div class="notifications-card__main notifications-card__main--inbox">
+              <ul class="notifications-bulletList" aria-label="${escapeHtml(tr(locale, "notificationsInboxListAria"))}">
+                <li>${escapeHtml(tr(locale, "notificationsInboxItem1"))}</li>
+                <li>${escapeHtml(tr(locale, "notificationsInboxItem2"))}</li>
+                <li>${escapeHtml(tr(locale, "notificationsInboxItem3"))}</li>
+                <li>${escapeHtml(tr(locale, "notificationsInboxItem4"))}</li>
+              </ul>
+            </div>
+          </div>
+          <div class="notifications-callout">
+            <p>${escapeHtml(tr(locale, "notificationsInboxHintLine1"))}</p>
+            <p>${escapeHtml(tr(locale, "notificationsInboxHintLine2"))}</p>
+          </div>
         </div>
       </section>
-      <section class="runtime-card">
-        <div class="runtime-card__head">
-          <div>
-            <div class="runtime-card__title">Action Queue</div>
-            <p>Unread items that still need a player response.</p>
+
+      <section class="notifications-card notifications-card--journal">
+        <div class="notifications-card__main notifications-card__main--journal">
+          <div class="notifications-card__titleRow">
+            <img class="notifications-card__sectionIcon" src="${iconJournal}" alt="" decoding="async" />
+            <div class="notifications-card__titleCopy">
+              <h2>${escapeHtml(tr(locale, "notificationsJournalTitle"))}</h2>
+              <p>${escapeHtml(tr(locale, "notificationsJournalBody"))}</p>
+            </div>
           </div>
-          <span class="meta-pill">${unreadQueue.length} pending</span>
+          ${renderJournalBox(locale, storyDayJournal)}
         </div>
-        <div class="notification-queue-list">
-          ${
-            unreadQueue.length
-              ? unreadQueue
-                  .map(
-                    (item) => `
-                      <article class="notification-queue-item">
-                        <strong>${escapeHtml(item.title)}</strong>
-                        <span>${escapeHtml(getNotificationKindLabel(item.kind))}</span>
-                      </article>
-                    `,
-                  )
-                  .join("")
-              : "<p>All visible alerts are already handled.</p>"
-          }
+        <div class="notifications-card__hero notifications-card__hero--journal">
+          <img src="${heroJournal}" alt="" decoding="async" />
         </div>
       </section>
-      <section class="runtime-card">
-        <div class="runtime-card__head">
-          <div>
-            <div class="runtime-card__title">Alert Feed</div>
-            <p>Filter the feed by risk lane, then drill into the visible queue.</p>
+
+      <section class="notifications-card notifications-card--feed">
+        <div class="notifications-card__main notifications-card__main--feed">
+          <div class="notifications-card__titleRow">
+            <img class="notifications-card__sectionIcon" src="${iconSee}" alt="" decoding="async" />
+            <div class="notifications-card__titleCopy">
+              <h2>${escapeHtml(tr(locale, "notificationsSeeTitle"))}</h2>
+              <p>${escapeHtml(tr(locale, "notificationsSeeBody"))}</p>
+            </div>
           </div>
-          <span class="meta-pill">${filtered.length} visible</span>
-        </div>
-        <div class="notification-filter-row">
-          ${notificationFilterOrder
-            .map(
-              (filter) => `
-                <button
-                  class="notification-filter-chip${
-                    live.notificationFilter === filter ? " notification-filter-chip--active" : ""
-                  }"
-                  data-action="set-notification-filter"
-                  data-filter="${filter}"
-                >${escapeHtml(getFilterLabel(filter))} ${
-                  filter === "all" ? counts.all : counts[filter]
-                }</button>
-              `,
-            )
-            .join("")}
-          <button
-            class="notification-filter-chip${
-              live.notificationUnreadOnly ? " notification-filter-chip--active" : ""
-            }"
-            data-action="toggle-notification-unread-only"
-          >${live.notificationUnreadOnly ? "Unread Only On" : "Unread Only Off"}</button>
-        </div>
-        <div class="notification-list">
-          ${
-            filtered.length
-              ? filtered.map((item) => renderNotificationItem(item, live.notificationMutating)).join("")
-              : "<p>No notifications in this filter yet.</p>"
-          }
-        </div>
-      </section>
-      <section class="runtime-card">
-        <div class="runtime-card__head">
-          <div>
-            <div class="runtime-card__title">Delivery Rules</div>
-            <p>These toggles write back to the shared notification-preferences contract used by frontend.</p>
+          <div class="notifications-feedLayout">
+            <img class="notifications-feedLayout__board" src="${heroBoard}" alt="" decoding="async" />
+            <div class="notifications-feedList" aria-label="${escapeHtml(tr(locale, "notificationsSeeListAria"))}">
+              ${FEED_ITEMS.map((item) => renderFeedItem(locale, item)).join("")}
+            </div>
           </div>
-          <span class="meta-pill">${live.notificationPreferences.filter((entry) => entry.enabled).length} enabled</span>
-        </div>
-        <div class="status-line">
-          <span class="status-pill status-pill--${live.notificationStatus}">${labelForStatus(live.notificationStatus)}</span>
-          <span class="meta-pill">${live.notificationPreferences.length} rules</span>
-        </div>
-        <p>${escapeHtml(live.notificationMessage)}</p>
-        <div class="notification-preference-list">
-          ${
-            preferenceGroups.length
-              ? preferenceGroups
-                  .map((group) => renderNotificationPreferenceGroup(group.kind, group.items, live.notificationMutating))
-                  .join("")
-              : "<p>No notification preference rules returned yet.</p>"
-          }
         </div>
       </section>
     </div>
   `;
 }
 
-function labelForStatus(status: LiveDataState["notificationStatus"]): string {
-  switch (status) {
-    case "loading":
-      return "Syncing";
-    case "ready":
-      return "Ready";
-    case "error":
-      return "Error";
-    default:
-      return "Idle";
+function renderJournalBox(locale: AppLocale, storyDayJournal: readonly StoryDayJournalEntry[]): string {
+  if (!storyDayJournal.length) {
+    return `
+      <div class="notifications-journalBox notifications-journalBox--empty">
+        <img class="notifications-journalBox__hintArt" src="${hintArt}" alt="" decoding="async" />
+        <div class="notifications-journalBox__copy">
+          <p class="notifications-journalBox__title">${escapeHtml(tr(locale, "notificationsJournalEmptyTitle"))}</p>
+          <p>${escapeHtml(tr(locale, "notificationsJournalEmptyBody"))}</p>
+        </div>
+      </div>
+    `;
   }
-}
-
-function getFilterLabel(filter: LiveDataState["notificationFilter"]): string {
-  switch (filter) {
-    case "all":
-      return "All";
-    case "rewards":
-      return "Rewards";
-    case "games":
-      return "Games";
-    case "market":
-      return "Market";
-    case "security":
-      return "Security";
-  }
-}
-
-function renderNotificationItem(
-  item: LiveDataState["notifications"][number],
-  disabled: boolean,
-): string {
-  const category = getNotificationCategory(item.kind);
-  const unread = !item.readAt;
 
   return `
-    <article class="notification-item notification-item--${category}${unread ? " notification-item--unread" : ""}">
-      <div class="notification-item__top">
-        <div>
-          <strong>${escapeHtml(item.title)}</strong>
-          <span>${escapeHtml(getNotificationKindLabel(item.kind))}</span>
-        </div>
-        <span class="meta-pill">${unread ? "Unread" : "Read"}</span>
+    <div class="notifications-journalBox notifications-journalBox--filled">
+      <div class="notifications-journalLog" aria-label="${escapeHtml(tr(locale, "notificationsJournalLogAria"))}">
+        ${storyDayJournal
+          .slice(0, 2)
+          .map((entry) => {
+            const ribbon = interpolate(tr(locale, "journalDayRibbon"), { d: String(entry.endedDay) });
+            const body = interpolate(tr(locale, "journalSleepBeat"), { d: String(entry.endedDay) });
+            return `
+              <article class="notifications-journalLog__entry">
+                <span class="notifications-journalLog__ribbon">${escapeHtml(ribbon)}</span>
+                <p>${escapeHtml(body)}</p>
+              </article>
+            `;
+          })
+          .join("")}
       </div>
-      <p>${escapeHtml(item.body)}</p>
-      <div class="notification-item__meta">
-        <span>${escapeHtml(formatTimestamp(item.createdAt))}</span>
-        ${
-          unread
-            ? `<button class="secondary-cta secondary-cta--small" data-action="mark-notification-read" data-notification-id="${item.id}"${
-                disabled ? " disabled" : ""
-              }>Mark Read</button>`
-            : "<span>Handled</span>"
-        }
-      </div>
-    </article>
+    </div>
   `;
 }
 
-function renderNotificationPreferenceGroup(
-  kind: LiveDataState["notificationPreferences"][number]["kind"],
-  items: LiveDataState["notificationPreferences"],
-  disabled: boolean,
-): string {
+function renderFeedItem(locale: AppLocale, item: FeedItem): string {
   return `
-    <article class="notification-pref-group">
-      <div class="notification-pref-group__top">
-        <strong>${escapeHtml(getNotificationKindLabel(kind))}</strong>
-        <span>${items.filter((entry) => entry.enabled).length}/${items.length} channels on</span>
-      </div>
-      <div class="notification-toggle-grid">
-        ${items
-          .map(
-            (entry) => `
-              <button
-                class="notification-toggle${entry.enabled ? " notification-toggle--enabled" : ""}"
-                data-action="toggle-notification-preference"
-                data-kind="${escapeHtml(entry.kind)}"
-                data-channel="${escapeHtml(entry.channel)}"
-                data-enabled="${entry.enabled ? "true" : "false"}"${
-                  disabled ? " disabled" : ""
-                }
-              >
-                <span>${escapeHtml(getNotificationChannelLabel(entry.channel))}</span>
-                <strong>${entry.enabled ? "ON" : "OFF"}</strong>
-              </button>
-            `,
-          )
-          .join("")}
-      </div>
+    <article class="notifications-feedItem">
+      <img class="notifications-feedItem__icon" src="${item.icon}" alt="" decoding="async" />
+      <h3>${escapeHtml(tr(locale, item.titleKey))}</h3>
     </article>
   `;
 }

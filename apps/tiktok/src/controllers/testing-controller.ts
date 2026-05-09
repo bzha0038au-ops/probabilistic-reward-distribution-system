@@ -1,9 +1,13 @@
 import type { AppState } from "../app-types";
-import { getDisplayCash, getScratchableSlot } from "../state";
+import { getScratchableSlot, getShellDisplayBalance } from "../state";
+import { createMarketState } from "../state/market-state";
 
 interface TestingWindow extends Window {
   render_game_to_text?: () => string;
   advanceTime?: (ms: number) => void;
+  market?: {
+    rerollDay: () => string;
+  };
 }
 
 interface TestingControllerOptions {
@@ -21,37 +25,41 @@ export function syncTestingHooks(options: TestingControllerOptions): void {
       route: window.location.hash || options.getCurrentRouteHash(),
       activeTab: options.state.activeTab,
       stage: options.state.play.stage,
+      cash: options.state.cash,
+      storyDay: options.state.storyDay,
       scratchTotal: options.state.play.scratchTotal,
-      displayCash: getDisplayCash(options.state.play),
+      displayCash: getShellDisplayBalance(options.state),
+      pendingBuffs: options.state.play.pendingBuffs.map((buff) => buff.kind),
+      market: {
+        dealIds: options.state.market.deals.map((deal) => deal.id),
+        takenDealIds: options.state.market.takenDealIds,
+        lastResultDealId: options.state.market.lastResult?.dealId ?? null,
+      },
       scratchableSlot: getScratchableSlot(options.state.play)?.id ?? null,
       revealedSlots: options.state.play.slots.filter((slot) => slot.revealed).map((slot) => slot.id),
       runCount: options.state.runCount,
       live: {
         authStatus: options.state.live.authStatus,
-        dashboardStatus: options.state.live.dashboardStatus,
-        drawStatus: options.state.live.drawStatus,
-        hasSession: Boolean(options.state.live.session),
-        hasWallet: Boolean(options.state.live.wallet),
-        hasDrawOverview: Boolean(options.state.live.drawOverview),
-        activityCount: options.state.live.activity.length,
-        notificationCount: options.state.live.notifications.length,
-        notificationUnreadCount: options.state.live.notificationSummary?.unreadCount ?? 0,
-        notificationPreferenceCount: options.state.live.notificationPreferences.length,
-        notificationStatus: options.state.live.notificationStatus,
-        notificationFilter: options.state.live.notificationFilter,
-        notificationUnreadOnly: options.state.live.notificationUnreadOnly,
-        rewardMissionCount: options.state.live.rewardCenter?.missions.length ?? 0,
-        sessionCount: options.state.live.sessions.length,
-        lastDrawCount: options.state.live.lastDraw?.count ?? null,
-        phoneVerified: Boolean(options.state.live.session?.user.phoneVerifiedAt),
-        phoneStatus: options.state.live.phoneStatus,
-        mfaEnabled: options.state.live.mfaSummary?.mfaEnabled ?? false,
-        hasMfaEnrollment: Boolean(options.state.live.mfaEnrollment),
-        mfaStatus: options.state.live.mfaStatus,
+        sessionKind: options.state.live.sessionKind,
+        authMessage: options.state.live.authMessage,
+        dashboardMessage: options.state.live.dashboardMessage,
+        hasBackendToken: Boolean(options.state.live.appToken),
       },
     });
 
   gameWindow.advanceTime = () => {
     options.render();
+  };
+
+  gameWindow.market = {
+    rerollDay: () => {
+      options.state.storyDay += 1;
+      options.state.market = createMarketState(options.state.storyDay);
+      options.render();
+      return JSON.stringify({
+        storyDay: options.state.storyDay,
+        deals: options.state.market.deals.map((deal) => deal.id),
+      });
+    },
   };
 }

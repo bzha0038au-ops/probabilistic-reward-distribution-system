@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { startTransition, useEffect, useMemo, useState } from "react";
 import type {
   DrawCatalogResponse,
@@ -64,24 +65,29 @@ const rarityToneMap: Record<
   }
 > = {
   common: {
-    card: "border-white/10 bg-white/[0.04]",
-    badge: "border-slate-400/25 bg-slate-400/10 text-slate-100",
-    accent: "text-slate-100",
+    card: "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)]",
+    badge:
+      "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]",
+    accent: "text-[var(--user-shell-main-text)]",
   },
   rare: {
-    card: "border-cyan-300/20 bg-cyan-300/10",
-    badge: "border-cyan-300/30 bg-cyan-300/15 text-cyan-50",
-    accent: "text-cyan-50",
+    card: "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)]",
+    badge:
+      "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)]",
+    accent: "text-[var(--retro-feedback-info-text)]",
   },
   epic: {
-    card: "border-rose-300/20 bg-rose-300/10",
-    badge: "border-rose-300/30 bg-rose-300/15 text-rose-50",
-    accent: "text-rose-50",
+    card: "border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)]",
+    badge:
+      "border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)] text-[var(--retro-feedback-danger-text)]",
+    accent: "text-[var(--retro-feedback-danger-text)]",
   },
   legendary: {
-    card: "border-amber-300/25 bg-amber-300/12",
-    badge: "border-amber-300/35 bg-amber-300/18 text-amber-50",
-    accent: "text-amber-50",
+    card:
+      "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)]",
+    badge:
+      "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-feedback-warning-text)]",
+    accent: "text-[var(--retro-feedback-warning-text)]",
   },
 };
 
@@ -218,14 +224,14 @@ function SlotSymbolFace(props: {
   return (
     <div
       className={cn(
-        "flex h-28 flex-col items-center justify-center gap-2 rounded-[1.4rem] border-2 px-2 text-center shadow-[4px_4px_0px_0px_rgba(15,17,31,0.18)] transition-transform",
+        "flex h-28 flex-col items-center justify-center gap-2 rounded-[1.4rem] border-2 px-2 text-center shadow-[var(--game-gacha-symbol-shadow)] transition-transform",
         props.active
           ? cn(
               "bg-gradient-to-br text-[var(--retro-ink)]",
               symbol.accentClassName,
               symbol.frameClassName,
             )
-          : "border-[rgba(15,17,31,0.16)] bg-white/88 text-[var(--retro-ink)]",
+          : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)]",
         props.dimmed ? "opacity-35" : null,
       )}
     >
@@ -459,6 +465,56 @@ export function DrawPanel({
   };
 
   if (variant === "gacha") {
+    const gachaStageStyles = {
+      background: "var(--game-gacha-stage-bg)",
+    } satisfies CSSProperties;
+    const gachaOverlayStyles = {
+      backgroundImage: "var(--game-gacha-stage-overlay)",
+    } satisfies CSSProperties;
+    const gachaTitleStyles = {
+      textShadow: "var(--game-gacha-title-shadow)",
+    } satisfies CSSProperties;
+    const gachaSubtitleStyles = {
+      textShadow: "var(--game-gacha-subtitle-shadow)",
+    } satisfies CSSProperties;
+    const gachaGlassStyles = {
+      borderColor: "var(--game-gacha-glass-border)",
+      background: "var(--game-gacha-glass-bg)",
+      boxShadow: "var(--game-gacha-glass-shadow)",
+    } satisfies CSSProperties;
+    const gachaOrbStyles = (background: string) =>
+      ({
+        borderColor: "var(--game-gacha-orb-border)",
+        background,
+      }) satisfies CSSProperties;
+    const gachaMachineStyles = {
+      borderColor: "var(--game-gacha-machine-border)",
+      background: "var(--game-gacha-machine-bg)",
+      boxShadow: "var(--game-gacha-machine-shadow)",
+    } satisfies CSSProperties;
+    const gachaSlotStyles = {
+      borderColor: "var(--game-gacha-slot-border)",
+      background: "var(--game-gacha-slot-bg)",
+      boxShadow: "var(--game-gacha-slot-shadow)",
+    } satisfies CSSProperties;
+    const gachaSlotCoreStyles = {
+      borderColor: "var(--game-gacha-slot-core-border)",
+      backgroundColor: "var(--game-gacha-slot-core-bg)",
+    } satisfies CSSProperties;
+    const gachaBaseStyles = {
+      borderColor: "var(--game-gacha-base-border)",
+      background: "var(--game-gacha-base-bg)",
+    } satisfies CSSProperties;
+    const gachaDrawStyles = {
+      borderColor: "var(--game-gacha-draw-border)",
+      background: "var(--game-gacha-draw-bg)",
+      color: "var(--game-gacha-draw-text)",
+      boxShadow: "var(--game-gacha-draw-shadow)",
+    } satisfies CSSProperties;
+    const gachaDrawChipStyles = {
+      backgroundColor: "var(--game-gacha-draw-chip-bg)",
+    } satisfies CSSProperties;
+
     return (
       <section
         className="space-y-6"
@@ -466,29 +522,35 @@ export function DrawPanel({
       >
         <GameSurfaceCard className="overflow-hidden">
           <CardContent className="p-0">
-            <div className="relative overflow-hidden bg-[radial-gradient(circle_at_top,rgba(38,48,132,0.92),rgba(18,18,52,0.98)_34%,rgba(9,10,22,1)_78%)] px-4 py-5 text-white sm:px-6">
-              <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(circle_at_50%_18%,rgba(255,206,84,0.12),transparent_18%),radial-gradient(circle_at_50%_36%,rgba(255,255,255,0.05),transparent_28%),repeating-conic-gradient(from_0deg_at_50%_28%,rgba(255,255,255,0.06)_0deg,transparent_8deg,transparent_22deg)]" />
+            <div className="relative overflow-hidden px-4 py-5 text-white sm:px-6" style={gachaStageStyles}>
+              <div className="absolute inset-0 opacity-35" style={gachaOverlayStyles} />
               <div className="relative space-y-5">
                 <div className="flex items-center justify-between gap-3">
                   <Link
-                    href="/app"
+                    href="/"
                     aria-label={t("draw.poolTitle")}
-                    className="flex size-11 items-center justify-center rounded-full border-2 border-[rgba(255,215,113,0.42)] bg-[rgba(11,13,24,0.78)] text-[var(--retro-gold)] shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)] transition-colors hover:bg-[rgba(23,26,42,0.92)]"
+                    className="flex size-11 items-center justify-center rounded-full border-2 border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-gold)] shadow-[4px_4px_0px_0px_var(--retro-panel-dark-soft-shadow-color)] transition-colors hover:border-[var(--retro-gold)]"
                   >
                     <TbArrowLeft className="size-5" />
                   </Link>
                   <div className="text-center">
-                    <p className="text-[2rem] font-black uppercase tracking-[-0.05em] text-[var(--retro-orange)] drop-shadow-[0_3px_0_rgba(0,0,0,0.55)] sm:text-[2.4rem]">
+                    <p
+                      className="text-[2rem] font-black uppercase tracking-[-0.05em] text-[var(--retro-orange)] sm:text-[2.4rem]"
+                      style={gachaTitleStyles}
+                    >
                       {t("draw.gachaRouteTitle")}
                     </p>
-                    <p className="-mt-1 text-[1.2rem] font-black uppercase tracking-[-0.04em] text-[var(--retro-gold)] drop-shadow-[0_2px_0_rgba(0,0,0,0.55)]">
+                    <p
+                      className="-mt-1 text-[1.2rem] font-black uppercase tracking-[-0.04em] text-[var(--retro-gold)]"
+                      style={gachaSubtitleStyles}
+                    >
                       {t("draw.gachaRouteSubtitle")}
                     </p>
                   </div>
                   <a
                     href="#gacha-fairness"
                     aria-label={t("draw.fairnessPanelTitle")}
-                    className="flex size-11 items-center justify-center rounded-full border-2 border-[rgba(255,215,113,0.42)] bg-[rgba(11,13,24,0.78)] text-[var(--retro-gold)] shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)] transition-colors hover:bg-[rgba(23,26,42,0.92)]"
+                    className="flex size-11 items-center justify-center rounded-full border-2 border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-gold)] shadow-[4px_4px_0px_0px_var(--retro-panel-dark-soft-shadow-color)] transition-colors hover:border-[var(--retro-gold)]"
                   >
                     <TbHelpCircle className="size-5" />
                   </a>
@@ -497,21 +559,21 @@ export function DrawPanel({
                 <div className="mx-auto max-w-[24rem]">
                   <div className="relative mx-auto w-full max-w-[18rem] pt-2">
                     <div className="relative mx-auto h-[22rem] w-[15rem]">
-                      <div className="absolute inset-x-2 top-0 h-[11.8rem] rounded-[45%] border-[5px] border-[#f0d4a1] bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,0.45),rgba(255,255,255,0.1)_18%,transparent_22%),radial-gradient(circle_at_50%_58%,rgba(111,177,255,0.5),transparent_58%),linear-gradient(180deg,rgba(88,84,187,0.92),rgba(70,54,146,0.9))] shadow-[inset_0_0_0_2px_rgba(34,22,68,0.4),0_8px_0_0_rgba(0,0,0,0.24)]" />
-                      <div className="absolute left-7 top-10 size-16 rounded-full border-4 border-[#f3e0bf] bg-[radial-gradient(circle_at_32%_32%,rgba(255,255,255,0.55),transparent_40%),linear-gradient(180deg,#f4e6c8,#b88f58)]" />
-                      <div className="absolute right-7 top-12 size-16 rounded-full border-4 border-[#f3e0bf] bg-[radial-gradient(circle_at_32%_32%,rgba(255,255,255,0.55),transparent_40%),linear-gradient(180deg,#f6d08e,#c76535)]" />
-                      <div className="absolute left-[5.1rem] top-[6.8rem] size-16 rounded-full border-4 border-[#f3e0bf] bg-[radial-gradient(circle_at_32%_32%,rgba(255,255,255,0.55),transparent_40%),linear-gradient(180deg,#8fd7ff,#4588df)]" />
-                      <div className="absolute right-[5.1rem] top-[4.3rem] size-14 rounded-full border-4 border-[#f3e0bf] bg-[radial-gradient(circle_at_32%_32%,rgba(255,255,255,0.55),transparent_40%),linear-gradient(180deg,#564ec6,#2f2f83)]" />
-                      <div className="absolute left-[3rem] top-[8.8rem] size-14 rounded-full border-4 border-[#f3e0bf] bg-[radial-gradient(circle_at_32%_32%,rgba(255,255,255,0.55),transparent_40%),linear-gradient(180deg,#ffd089,#d3614a)]" />
-                      <div className="absolute right-[3rem] top-[9rem] size-14 rounded-full border-4 border-[#f3e0bf] bg-[radial-gradient(circle_at_32%_32%,rgba(255,255,255,0.55),transparent_40%),linear-gradient(180deg,#ffd979,#d9a13d)]" />
-                      <div className="absolute inset-x-4 top-[10.3rem] h-[9.4rem] rounded-[2.2rem] border-[5px] border-[#692128] bg-[linear-gradient(180deg,#d85d58,#8f2332)] shadow-[inset_0_0_0_2px_rgba(255,255,255,0.08),0_8px_0_0_rgba(0,0,0,0.25)]" />
-                      <div className="absolute inset-x-[4.1rem] top-[13.6rem] h-[2.6rem] rounded-[1.3rem] border-4 border-[#5f3448] bg-[linear-gradient(180deg,#644778,#332645)] shadow-[inset_0_0_0_2px_rgba(255,255,255,0.06)]" />
-                      <div className="absolute inset-x-[5.7rem] top-[14.3rem] size-5 rounded-full border-2 border-[#c7a0ff] bg-[#40305d]" />
-                      <div className="absolute inset-x-[4.8rem] bottom-4 h-[2.1rem] rounded-[1rem] border-4 border-[#5e1823] bg-[linear-gradient(180deg,#822539,#4b0f1e)]" />
+                      <div className="absolute inset-x-2 top-0 h-[11.8rem] rounded-[45%] border-[5px]" style={gachaGlassStyles} />
+                      <div className="absolute left-7 top-10 size-16 rounded-full border-4" style={gachaOrbStyles("var(--game-gacha-orb-a)")} />
+                      <div className="absolute right-7 top-12 size-16 rounded-full border-4" style={gachaOrbStyles("var(--game-gacha-orb-b)")} />
+                      <div className="absolute left-[5.1rem] top-[6.8rem] size-16 rounded-full border-4" style={gachaOrbStyles("var(--game-gacha-orb-c)")} />
+                      <div className="absolute right-[5.1rem] top-[4.3rem] size-14 rounded-full border-4" style={gachaOrbStyles("var(--game-gacha-orb-d)")} />
+                      <div className="absolute left-[3rem] top-[8.8rem] size-14 rounded-full border-4" style={gachaOrbStyles("var(--game-gacha-orb-e)")} />
+                      <div className="absolute right-[3rem] top-[9rem] size-14 rounded-full border-4" style={gachaOrbStyles("var(--game-gacha-orb-f)")} />
+                      <div className="absolute inset-x-4 top-[10.3rem] h-[9.4rem] rounded-[2.2rem] border-[5px]" style={gachaMachineStyles} />
+                      <div className="absolute inset-x-[4.1rem] top-[13.6rem] h-[2.6rem] rounded-[1.3rem] border-4" style={gachaSlotStyles} />
+                      <div className="absolute inset-x-[5.7rem] top-[14.3rem] size-5 rounded-full border-2" style={gachaSlotCoreStyles} />
+                      <div className="absolute inset-x-[4.8rem] bottom-4 h-[2.1rem] rounded-[1rem] border-4" style={gachaBaseStyles} />
                     </div>
 
                     <div className="pointer-events-none absolute left-0 top-[10.8rem] text-left">
-                      <p className="text-[0.78rem] font-black uppercase tracking-[0.18em] text-white/78">
+                      <p className="retro-panel-dark-soft-copy text-[0.78rem] font-black uppercase tracking-[0.18em]">
                         {t("draw.gachaLuckyStreak")}
                       </p>
                       <p className="mt-1 text-[2.5rem] font-black leading-none text-[var(--retro-gold)]">
@@ -519,7 +581,7 @@ export function DrawPanel({
                       </p>
                     </div>
                     <div className="pointer-events-none absolute right-0 top-[11rem] text-right">
-                      <p className="text-[0.78rem] font-black uppercase tracking-[0.18em] text-white/78">
+                      <p className="retro-panel-dark-soft-copy text-[0.78rem] font-black uppercase tracking-[0.18em]">
                         {t("draw.gachaBonusLabel")}
                       </p>
                       <p className="mt-1 text-[2.1rem] font-black leading-none text-[var(--retro-gold)]">
@@ -535,10 +597,11 @@ export function DrawPanel({
                     disabled={loadingDrawCatalog || playingDrawCount !== null || drawDisabled}
                     variant="arcadeDark"
                     size="xl"
-                    className="h-16 w-full rounded-[1.35rem] border-[3px] border-[#8b5a12] bg-[linear-gradient(180deg,#ffd760,#dca52a)] text-[2rem] font-black uppercase tracking-[-0.04em] text-[#1a140f] shadow-[0_7px_0_0_rgba(78,48,10,0.95)] hover:bg-[linear-gradient(180deg,#ffdf7f,#e5b443)]"
+                    className="h-16 w-full rounded-[1.35rem] border-[3px] text-[2rem] font-black uppercase tracking-[-0.04em]"
+                    style={gachaDrawStyles}
                   >
                     <span>{playingDrawCount === 1 ? t("draw.drawing") : t("draw.gachaDrawCta")}</span>
-                    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[rgba(24,18,12,0.16)] px-3 py-1 text-base">
+                    <span className="ml-2 inline-flex items-center gap-1 rounded-full px-3 py-1 text-base" style={gachaDrawChipStyles}>
                       <TbCoin className="size-4" />
                       {formatAmount(locale, drawCatalog?.drawCost ?? "0")}
                     </span>
@@ -552,7 +615,7 @@ export function DrawPanel({
                   <Button
                     asChild
                     variant="arcadeOutline"
-                    className="h-14 rounded-[1.15rem] border-[rgba(255,255,255,0.12)] bg-[rgba(19,20,43,0.92)] text-white hover:bg-[rgba(32,33,60,0.95)] hover:text-white"
+                    className="h-14 rounded-[1.15rem] border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-panel-dark-soft-text)] hover:border-[var(--retro-gold)] hover:text-[var(--retro-panel-dark-soft-text)]"
                   >
                     <Link href="/app/rewards">
                       <TbGift className="size-5" />
@@ -562,7 +625,7 @@ export function DrawPanel({
                   <Button
                     asChild
                     variant="arcadeOutline"
-                    className="h-14 rounded-[1.15rem] border-[rgba(255,255,255,0.12)] bg-[rgba(19,20,43,0.92)] text-white hover:bg-[rgba(32,33,60,0.95)] hover:text-white"
+                    className="h-14 rounded-[1.15rem] border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-panel-dark-soft-text)] hover:border-[var(--retro-gold)] hover:text-[var(--retro-panel-dark-soft-text)]"
                   >
                     <a href="#gacha-recent">
                       <TbHistory className="size-5" />
@@ -591,7 +654,7 @@ export function DrawPanel({
             <GameSurfaceCard className="overflow-hidden">
             <CardHeader className="pb-0">
               <CardTitle>{t("draw.gachaRecentWins")}</CardTitle>
-              <CardDescription className="text-slate-300">
+              <CardDescription className="text-[var(--user-shell-main-muted)]">
                 {t("draw.gachaRecentWinsSubtitle")}
               </CardDescription>
             </CardHeader>
@@ -599,13 +662,15 @@ export function DrawPanel({
               {gachaRecentCards.map((entry) => (
                 <div
                   key={entry.id}
-                  className="rounded-[1.35rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] p-3 text-center shadow-[4px_4px_0px_0px_rgba(3,5,14,0.55)]"
+                  className="retro-panel-dark-soft rounded-[1.35rem] border-none p-3 text-center"
                 >
-                  <div className="mx-auto flex size-12 items-center justify-center rounded-full border-2 border-[rgba(255,213,61,0.32)] bg-[rgba(255,213,61,0.12)] text-2xl text-[var(--retro-gold)]">
+                  <div className="retro-feedback-warning mx-auto flex size-12 items-center justify-center rounded-full text-2xl text-[var(--retro-gold)]">
                     {slotGlyphMap[entry.symbolId]}
                   </div>
-                  <p className="mt-3 truncate text-sm font-semibold text-white">{entry.name}</p>
-                  <p className="mt-1 text-xs text-slate-400">{entry.meta}</p>
+                  <p className="mt-3 truncate text-sm font-semibold text-[var(--user-shell-main-text)]">
+                    {entry.name}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--user-shell-main-muted)]">{entry.meta}</p>
                   <Badge
                     variant="outline"
                     className={cn(
@@ -628,7 +693,7 @@ export function DrawPanel({
             <GameSurfaceCard tone="light" className="overflow-hidden">
               <CardHeader className="pb-0">
                 <CardTitle className="text-[var(--retro-ink)]">{t("draw.fairnessPanelTitle")}</CardTitle>
-                <CardDescription className="text-[rgba(15,17,31,0.68)]">
+                <CardDescription className="user-shell-muted-text">
                   {t("draw.fairnessPanelSubtitle")}
                 </CardDescription>
               </CardHeader>
@@ -638,26 +703,26 @@ export function DrawPanel({
                 </GameStatusNotice>
                 <GameSectionBlock tone="light" className="space-y-3">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm text-[rgba(15,17,31,0.58)]">{t("draw.commitLabel")}</span>
+                    <span className="user-shell-muted-text text-sm">{t("draw.commitLabel")}</span>
                     <span className="font-mono text-sm font-semibold text-[var(--retro-ink)]">
                       {truncateHash(drawCatalog?.fairness.commitHash)}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm text-[rgba(15,17,31,0.58)]">{t("draw.epochLabel")}</span>
+                    <span className="user-shell-muted-text text-sm">{t("draw.epochLabel")}</span>
                     <span className="text-sm font-semibold text-[var(--retro-ink)]">
                       {drawCatalog?.fairness.epoch ?? "--"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm text-[rgba(15,17,31,0.58)]">{t("draw.revealLabel")}</span>
+                    <span className="user-shell-muted-text text-sm">{t("draw.revealLabel")}</span>
                     <span className="text-sm font-semibold text-[var(--retro-ink)]">
                       {formatRevealTime(locale, drawCatalog?.fairness)}
                     </span>
                   </div>
                 </GameSectionBlock>
                 <GameSectionBlock tone="light" className="space-y-3">
-                  <p className="text-sm text-[rgba(15,17,31,0.72)]">
+                  <p className="user-shell-muted-text text-sm">
                     {t("draw.fairnessExplainer")}
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -728,7 +793,7 @@ export function DrawPanel({
                         <CardTitle className="text-[2.4rem] tracking-[-0.05em] text-[var(--retro-orange)]">
                           {t("draw.title")}
                         </CardTitle>
-                        <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                        <CardDescription className="user-shell-muted-text text-sm leading-7">
                           {t("draw.subtitle")}
                         </CardDescription>
                       </div>
@@ -781,7 +846,7 @@ export function DrawPanel({
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--retro-gold)]">
                       {t("draw.pityTitle")}
                     </p>
-                    <p className="mt-2 text-sm text-slate-300">
+                    <p className="mt-2 text-sm text-[var(--user-shell-main-muted)]">
                       {drawCatalog?.pity.enabled
                         ? t("draw.pityDescription")
                         : t("draw.pityDisabledDescription")}
@@ -800,7 +865,7 @@ export function DrawPanel({
                 </div>
 
                 <div>
-                  <p className="text-lg font-semibold text-white">
+                  <p className="text-lg font-semibold text-[var(--retro-panel-dark-soft-text)]">
                     {drawCatalog?.pity.enabled
                       ? drawCatalog.pity.active
                         ? t("draw.pityActive", {
@@ -812,10 +877,13 @@ export function DrawPanel({
                           })
                       : t("draw.pityDisabled")}
                   </p>
-                  <div className="mt-4 h-3 overflow-hidden rounded-full border border-[#202745] bg-[rgba(255,255,255,0.04)]">
+                  <div className="mt-4 h-3 overflow-hidden rounded-full border border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-feedback-neutral-bg)]">
                     <div
-                      className="h-full rounded-full bg-[linear-gradient(90deg,#6158ff,#f4c542,#c75a00)] transition-all duration-500"
-                      style={{ width: `${pityProgress}%` }}
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{
+                        width: `${pityProgress}%`,
+                        background: "var(--game-gacha-progress-bg)",
+                      }}
                     />
                   </div>
                 </div>
@@ -846,13 +914,13 @@ export function DrawPanel({
                         rarityToneMap[highlightPrize.displayRarity].card,
                       )}
                     >
-                      <p className="text-xs uppercase tracking-[0.24em] text-slate-400">
+                      <p className="text-xs uppercase tracking-[0.24em] text-[var(--user-shell-main-muted)]">
                         {t("draw.highlightTitle")}
                       </p>
-                      <p className="mt-2 text-lg font-semibold text-white">
+                      <p className="mt-2 text-lg font-semibold text-[var(--user-shell-main-text)]">
                         {highlightPrize.name}
                       </p>
-                      <p className="mt-2 text-sm text-slate-200">
+                      <p className="mt-2 text-sm text-[var(--user-shell-main-muted)]">
                         {t("draw.rewardValue")}{" "}
                         {formatAmount(locale, highlightPrize.rewardAmount)}
                       </p>
@@ -890,8 +958,8 @@ export function DrawPanel({
           <GameSurfaceCard tone="light" className="overflow-hidden">
             <CardContent className="retro-ivory-surface relative overflow-hidden px-6 py-6 md:px-8">
               <div className="absolute inset-0 retro-dot-overlay opacity-15" />
-              <div className="relative rounded-[3rem] border-2 border-[var(--retro-ink)] bg-[rgba(199,90,0,0.12)] p-2 shadow-[8px_8px_0px_0px_rgba(15,17,31,0.22)]">
-                <div className="rounded-[2.7rem] border-2 border-[var(--retro-ink)] bg-[var(--retro-orange)] px-6 py-5 text-[var(--retro-ivory)] shadow-[6px_6px_0px_0px_rgba(15,17,31,0.82)]">
+              <div className="user-shell-summary-card-strong relative rounded-[3rem] p-2">
+                <div className="rounded-[2.7rem] border-2 border-[var(--retro-ink)] bg-[var(--retro-orange)] px-6 py-5 text-[var(--retro-ivory)] shadow-[var(--game-gacha-highlight-shadow)]">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -918,8 +986,8 @@ export function DrawPanel({
                       </CardTitle>
                     </div>
 
-                    <div className="rounded-full border-2 border-[var(--retro-ink)] bg-[#fff3e0] px-5 py-3 text-[var(--retro-ink)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.9)]">
-                      <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.52)]">
+                    <div className="retro-feedback-warning rounded-full px-5 py-3 shadow-[var(--game-gacha-value-shadow)]">
+                      <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[var(--retro-feedback-warning-text)]">
                         {t("draw.rewardValue")}
                       </p>
                       <p className="mt-1 text-2xl font-black tracking-[-0.04em]">
@@ -930,14 +998,14 @@ export function DrawPanel({
                     </div>
                   </div>
 
-                  <div className="mt-5 rounded-[2.35rem] border-2 border-[var(--retro-ink)] bg-[rgba(252,248,242,0.98)] px-5 py-6 text-[var(--retro-ink)]">
-                    <div className="relative overflow-hidden rounded-[2rem] border-2 border-[rgba(15,17,31,0.14)] bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(244,236,227,0.94))] px-5 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.55)]">
-                      <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[rgba(199,90,0,0.22)]" />
+                  <div className="user-shell-summary-card mt-5 rounded-[2.35rem] px-5 py-6 text-[var(--retro-ink)]">
+                    <div className="user-shell-soft-panel relative overflow-hidden rounded-[2rem] px-5 py-8">
+                      <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[var(--retro-feedback-warning-border)]" />
                       <div className="relative mx-auto grid max-w-[720px] gap-4 md:grid-cols-3">
                         {previewReels.map((reel, reelIndex) => (
                           <div
                             key={`reel-${reelIndex}`}
-                            className="grid gap-4 rounded-[1.9rem] border-2 border-[rgba(15,17,31,0.16)] bg-white/50 p-4"
+                            className="user-shell-summary-card grid gap-4 rounded-[1.9rem] p-4"
                           >
                             {reel.map((symbolId, rowIndex) => (
                               <SlotSymbolFace
@@ -952,7 +1020,7 @@ export function DrawPanel({
                       </div>
                     </div>
 
-                    <p className="mt-4 text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                    <p className="user-shell-muted-text mt-4 text-sm leading-6">
                       {t("draw.presentationNote")}
                     </p>
 
@@ -1046,7 +1114,7 @@ export function DrawPanel({
             <GameSurfaceCard className="overflow-hidden">
               <CardHeader className="pb-0">
                 <CardTitle>{t("draw.poolTitle")}</CardTitle>
-                <CardDescription className="text-slate-300">
+                <CardDescription className="text-[var(--user-shell-main-muted)]">
                   {t("draw.poolSubtitle", { count: livePoolCount })}
                 </CardDescription>
               </CardHeader>
@@ -1058,12 +1126,14 @@ export function DrawPanel({
                       <GameSectionBlock key={prize.id} className="space-y-4">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-center gap-3">
-                            <div className="rounded-[1.2rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] p-3 text-2xl text-[var(--retro-gold)]">
+                            <div className="retro-panel-dark-soft rounded-[1.2rem] border-none p-3 text-2xl text-[var(--retro-gold)]">
                               {slotGlyphMap[symbolId]}
                             </div>
                             <div>
-                              <p className="font-semibold text-white">{prize.name}</p>
-                              <p className="mt-1 text-sm text-slate-300">
+                              <p className="font-semibold text-[var(--user-shell-main-text)]">
+                                {prize.name}
+                              </p>
+                              <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                                 {t("draw.rewardValue")}{" "}
                                 {formatAmount(locale, prize.rewardAmount)}
                               </p>
@@ -1080,7 +1150,7 @@ export function DrawPanel({
                           </Badge>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-300">
+                        <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--user-shell-main-muted)]">
                           <span>{t(`draw.stockStates.${prize.stockState}`)}</span>
                           <span>Stock {prize.stock}</span>
                         </div>
@@ -1101,7 +1171,7 @@ export function DrawPanel({
                       <CardTitle className="text-[var(--retro-ink)]">
                         {t("draw.recentResultsTitle")}
                       </CardTitle>
-                      <CardDescription className="text-[rgba(15,17,31,0.68)]">
+                      <CardDescription className="user-shell-muted-text">
                         {t("draw.recentResultsSubtitle")}
                       </CardDescription>
                     </div>
@@ -1122,7 +1192,7 @@ export function DrawPanel({
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div>
-                              <p className="text-xs uppercase tracking-[0.24em] text-[rgba(15,17,31,0.48)]">
+                              <p className="user-shell-muted-text text-xs uppercase tracking-[0.24em]">
                                 {t(`draw.statuses.${result.status}`)}
                               </p>
                               <p className="mt-2 text-lg font-semibold text-[var(--retro-ink)]">
@@ -1137,12 +1207,12 @@ export function DrawPanel({
                             </GamePill>
                           </div>
 
-                          <p className="text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                          <p className="user-shell-muted-text text-sm leading-6">
                             {t(`draw.statusDescriptions.${result.status}`)}
                           </p>
 
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-sm text-[rgba(15,17,31,0.52)]">
+                            <span className="user-shell-muted-text text-sm">
                               {t("draw.rewardValue")}
                             </span>
                             <span className="text-lg font-black tracking-[-0.04em] text-[var(--retro-orange)]">
@@ -1165,13 +1235,13 @@ export function DrawPanel({
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <CardTitle>{t("draw.fairnessPanelTitle")}</CardTitle>
-                      <CardDescription className="text-slate-300">
+                      <CardDescription className="text-[var(--user-shell-main-muted)]">
                         {t("draw.fairnessPanelSubtitle")}
                       </CardDescription>
                     </div>
                     <Badge
                       variant="outline"
-                      className="rounded-full border-amber-300/25 bg-amber-300/12 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-amber-50"
+                      className="rounded-full border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-[var(--retro-feedback-warning-text)]"
                     >
                       {t("draw.commitRevealLabel")}
                     </Badge>
@@ -1180,42 +1250,42 @@ export function DrawPanel({
                 <CardContent className="space-y-4 p-6 pt-5">
                   <GameSectionBlock className="space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-slate-300">
+                      <span className="text-sm text-[var(--user-shell-main-muted)]">
                         {t("draw.commitLabel")}
                       </span>
-                      <span className="font-mono text-sm text-slate-100">
+                      <span className="font-mono text-sm text-[var(--user-shell-main-text)]">
                         {truncateHash(drawCatalog?.fairness.commitHash)}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-slate-300">
+                      <span className="text-sm text-[var(--user-shell-main-muted)]">
                         {t("draw.epochLabel")}
                       </span>
-                      <span className="text-sm text-slate-100">
+                      <span className="text-sm text-[var(--user-shell-main-text)]">
                         {drawCatalog?.fairness.epoch ?? "--"}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-slate-300">
+                      <span className="text-sm text-[var(--user-shell-main-muted)]">
                         {t("draw.revealLabel")}
                       </span>
-                      <span className="text-sm text-slate-100">
+                      <span className="text-sm text-[var(--user-shell-main-text)]">
                         {formatRevealTime(locale, drawCatalog?.fairness)}
                       </span>
                     </div>
                     {highlightResult?.fairness?.clientNonce ? (
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm text-slate-300">
+                        <span className="text-sm text-[var(--user-shell-main-muted)]">
                           {t("draw.clientNonceLabel")}
                         </span>
-                        <span className="font-mono text-sm text-slate-100">
+                        <span className="font-mono text-sm text-[var(--user-shell-main-text)]">
                           {truncateHash(highlightResult.fairness.clientNonce, 8, 6)}
                         </span>
                       </div>
                     ) : null}
                   </GameSectionBlock>
 
-                  <p className="text-sm leading-6 text-slate-300">
+                  <p className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                     {t("draw.fairnessExplainer")}
                   </p>
                 </CardContent>

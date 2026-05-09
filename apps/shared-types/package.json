@@ -42,6 +42,7 @@
     "./saas-status": "./src/saas-status.ts",
     "./table-engine": "./src/table-engine.ts",
     "./table-monitoring": "./src/table-monitoring.ts",
+    "./tiktok": "./src/tiktok.ts",
     "./user": "./src/user.ts"
   },
   "types": "./src/index.ts",
@@ -136,6 +137,9 @@
       ],
       "table-monitoring": [
         "src/table-monitoring.ts"
+      ],
+      "tiktok": [
+        "src/tiktok.ts"
       ],
       "user": [
         "src/user.ts"

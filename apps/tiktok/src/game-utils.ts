@@ -1,4 +1,5 @@
 import type { Card } from "./app-types";
+import { analyzeHand } from "./blackjack/logic";
 
 export function formatMoney(amount: number): string {
   return `$${amount}`;
@@ -68,5 +69,5 @@ export function formatDurationMinutes(seconds: number | null | undefined): strin
 }
 
 export function getBlackjackTotal(cards: Card[]): number {
-  return cards.reduce((total, card) => total + parseInt(card.rank, 10), 0);
+  return analyzeHand(cards).total;
 }

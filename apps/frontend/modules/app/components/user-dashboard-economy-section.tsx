@@ -90,6 +90,9 @@ const assetToneByCode: Record<string, string> = {
     'border-[var(--retro-violet)] bg-[rgba(97,88,255,0.1)] text-[var(--retro-violet)]',
 };
 
+const lightSurfaceCardClass =
+  'rounded-[1.15rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]';
+
 export function UserDashboardEconomySection(props: EconomySectionProps) {
   const c = copy[props.locale as keyof typeof copy] ?? copy.en;
   const [giftEnergy, setGiftEnergy] = useState<GiftEnergyAccountRecord | null>(null);
@@ -169,10 +172,10 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
         <CardHeader>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-2">
-              <CardTitle className="text-[1.75rem] text-[var(--retro-ink)]">
+              <CardTitle className="text-[1.75rem] text-[var(--user-shell-main-text)]">
                 {c.title}
               </CardTitle>
-              <CardDescription className="max-w-3xl text-[rgba(15,17,31,0.68)]">
+              <CardDescription className="max-w-3xl text-[var(--user-shell-main-muted)]">
                 {c.subtitle}
               </CardDescription>
             </div>
@@ -188,7 +191,7 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
         </CardHeader>
         <CardContent className="space-y-5">
           {error ? (
-            <div className="rounded-[1rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-3 py-2 text-sm text-[var(--retro-ink)]">
+            <div className="retro-feedback-danger rounded-[1rem] px-3 py-2 text-sm">
               {error}
             </div>
           ) : null}
@@ -197,45 +200,45 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
             <div className="space-y-5">
               <Card className="retro-panel rounded-[1.5rem] border-none">
                 <CardHeader className="space-y-2">
-                  <CardTitle className="text-base text-[var(--retro-ink)]">
+                  <CardTitle className="text-base text-[var(--user-shell-main-text)]">
                     {c.assets}
                   </CardTitle>
-                  <CardDescription className="text-[rgba(15,17,31,0.62)]">
+                  <CardDescription className="text-[var(--user-shell-main-muted)]">
                     {c.assetsHint}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   {assets.length === 0 ? (
-                    <p className="text-sm text-[rgba(15,17,31,0.56)]">{c.empty}</p>
+                    <p className="text-sm text-[var(--user-shell-main-muted)]">{c.empty}</p>
                   ) : (
                     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                       {assets.map((asset) => (
                         <div
                           key={asset.assetCode}
-                          className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/84 px-4 py-4"
+                          className={cn(lightSurfaceCardClass, 'rounded-[1.25rem] px-4 py-4')}
                         >
                           <div
                             className={cn(
                               'inline-flex rounded-full border px-3 py-1 text-xs font-black uppercase tracking-[0.18em]',
                               assetToneByCode[asset.assetCode] ??
-                                'border-[rgba(15,17,31,0.18)] bg-[rgba(15,17,31,0.04)] text-[var(--retro-ink)]',
+                                'border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)]',
                             )}
                           >
                             {assetLabels[asset.assetCode] ?? asset.assetCode}
                           </div>
-                          <p className="mt-4 text-2xl font-semibold tracking-tight text-[var(--retro-ink)]">
+                          <p className="mt-4 text-2xl font-semibold tracking-tight text-[var(--user-shell-main-text)]">
                             {props.formatAmount(asset.availableBalance)}
                           </p>
-                          <div className="mt-4 space-y-2 text-sm text-[rgba(15,17,31,0.68)]">
+                          <div className="mt-4 space-y-2 text-sm text-[var(--user-shell-main-muted)]">
                             <div className="flex items-center justify-between">
                               <span>{c.available}</span>
-                              <span className="font-medium text-[var(--retro-ink)]">
+                              <span className="font-medium text-[var(--user-shell-main-text)]">
                                 {props.formatAmount(asset.availableBalance)}
                               </span>
                             </div>
                             <div className="flex items-center justify-between">
                               <span>{c.locked}</span>
-                              <span className="font-medium text-[var(--retro-ink)]">
+                              <span className="font-medium text-[var(--user-shell-main-text)]">
                                 {props.formatAmount(asset.lockedBalance)}
                               </span>
                             </div>
@@ -249,12 +252,17 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
 
               <Card className="retro-panel rounded-[1.5rem] border-none">
                 <CardHeader>
-                  <CardTitle className="text-base text-[var(--retro-ink)]">
+                  <CardTitle className="text-base text-[var(--user-shell-main-text)]">
                     {c.sendGift}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="flex items-center justify-between rounded-[1rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-3 py-2 text-sm text-[var(--retro-ink)]">
+                  <div
+                    className={cn(
+                      lightSurfaceCardClass,
+                      'flex items-center justify-between rounded-[1rem] px-3 py-2 text-sm',
+                    )}
+                  >
                     <span>{c.giftEnergy}</span>
                     <span className="font-medium">
                       {giftEnergy
@@ -299,26 +307,32 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
 
             <Card className="retro-panel-dark rounded-[1.5rem] border-none">
               <CardHeader className="space-y-2">
-                <CardTitle className="text-base text-white">{c.giftPacks}</CardTitle>
-                <CardDescription className="text-slate-300">
+                <CardTitle className="text-base text-[var(--user-shell-main-text)]">
+                  {c.giftPacks}
+                </CardTitle>
+                <CardDescription className="text-[var(--user-shell-main-muted)]">
                   {c.giftPacksHint}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 {loading ? (
-                  <p className="text-sm text-slate-400">{c.loading}</p>
+                  <p className="text-sm text-[var(--user-shell-main-muted)]">{c.loading}</p>
                 ) : giftPacks.length === 0 ? (
-                  <p className="text-sm text-slate-400">{c.empty}</p>
+                  <p className="text-sm text-[var(--user-shell-main-muted)]">{c.empty}</p>
                 ) : (
                   giftPacks.map((item) => (
                     <div
                       key={`${item.product.sku}:${item.giftPack.code}`}
-                      className="rounded-[1rem] border border-white/12 bg-white/[0.06] px-4 py-3"
+                      className="retro-panel-dark-soft rounded-[1rem] border-none px-4 py-3"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-medium text-white">{item.giftPack.code}</p>
-                          <p className="text-sm text-slate-400">{item.product.sku}</p>
+                          <p className="font-medium text-[var(--user-shell-main-text)]">
+                            {item.giftPack.code}
+                          </p>
+                          <p className="text-sm text-[var(--user-shell-main-muted)]">
+                            {item.product.sku}
+                          </p>
                         </div>
                         <Badge
                           variant="secondary"
@@ -328,8 +342,8 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
                         </Badge>
                       </div>
                       <div className="mt-4 flex items-center justify-between gap-3 text-sm">
-                        <span className="text-slate-300">Reward</span>
-                        <span className="font-semibold text-white">
+                        <span className="text-[var(--user-shell-main-muted)]">Reward</span>
+                        <span className="font-semibold text-[var(--user-shell-main-text)]">
                           {props.formatAmount(item.giftPack.rewardAmount)} B luck
                         </span>
                       </div>
@@ -344,21 +358,21 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
 
       <Card className="retro-panel rounded-[1.75rem] border-none">
         <CardHeader>
-          <CardTitle className="text-[1.55rem] text-[var(--retro-ink)]">
+          <CardTitle className="text-[1.55rem] text-[var(--user-shell-main-text)]">
             {c.history}
           </CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {gifts.length === 0 ? (
-            <p className="text-sm text-[rgba(15,17,31,0.56)]">{c.empty}</p>
+            <p className="text-sm text-[var(--user-shell-main-muted)]">{c.empty}</p>
           ) : (
             gifts.map((gift) => (
               <div
                 key={gift.id}
-                className="rounded-[1.15rem] border border-[rgba(15,17,31,0.12)] bg-white/84 px-4 py-4 text-sm text-[rgba(15,17,31,0.74)]"
+                className={cn(lightSurfaceCardClass, 'px-4 py-4 text-sm')}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-semibold text-[var(--retro-ink)]">
+                  <span className="font-semibold text-[var(--user-shell-main-text)]">
                     {props.formatAmount(gift.amount)}
                   </span>
                   <Badge
@@ -368,10 +382,10 @@ export function UserDashboardEconomySection(props: EconomySectionProps) {
                     {gift.status}
                   </Badge>
                 </div>
-                <p className="mt-3 text-[rgba(15,17,31,0.56)]">
+                <p className="mt-3 text-[var(--user-shell-main-muted)]">
                   #{gift.senderUserId} -&gt; #{gift.receiverUserId}
                 </p>
-                <p className="mt-1 text-[rgba(15,17,31,0.46)]">
+                <p className="mt-1 text-[var(--user-shell-main-muted)]">
                   {props.formatDateTime(gift.createdAt)}
                 </p>
               </div>

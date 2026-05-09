@@ -9,6 +9,7 @@ export * from './validation';
 export * from './sql-result';
 export * from './admin-session';
 export * from './user-session';
+export * from "./tiktok-session";
 export * from './money';
 export { validateSessionSecrets } from './session-secret';
 export { closeRedis, getRedis } from './redis';

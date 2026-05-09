@@ -3,20 +3,12 @@
 import { useEffect, useState } from 'react';
 import { TbMoon, TbSun } from 'react-icons/tb';
 
-type LandingTheme = 'light' | 'dark';
-
-const STORAGE_KEY = 'reward-landing-theme';
-
-const resolveInitialTheme = (): LandingTheme => {
-  if (typeof window === 'undefined') return 'light';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
-
-const applyTheme = (theme: LandingTheme) => {
-  document.documentElement.dataset.landingTheme = theme;
-};
+import {
+  applyUserTheme,
+  resolveInitialUserTheme,
+  USER_THEME_STORAGE_KEY,
+  type UserTheme,
+} from '@/lib/theme/user-theme';
 
 export function LandingThemeToggle({
   lightLabel,
@@ -25,21 +17,21 @@ export function LandingThemeToggle({
   lightLabel: string;
   darkLabel: string;
 }) {
-  const [theme, setTheme] = useState<LandingTheme>('light');
+  const [theme, setTheme] = useState<UserTheme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const initialTheme = resolveInitialTheme();
+    const initialTheme = resolveInitialUserTheme();
     setTheme(initialTheme);
-    applyTheme(initialTheme);
+    applyUserTheme(initialTheme);
     setMounted(true);
   }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
-    applyTheme(nextTheme);
-    window.localStorage.setItem(STORAGE_KEY, nextTheme);
+    applyUserTheme(nextTheme);
+    window.localStorage.setItem(USER_THEME_STORAGE_KEY, nextTheme);
   };
 
   const currentLabel = theme === 'dark' ? darkLabel : lightLabel;

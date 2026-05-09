@@ -8,6 +8,7 @@ export async function registerRoutes(app: AppInstance) {
   const { registerInternalRoutes } = await import('./internal');
   const { registerIapRoutes } = await import('./iap');
   const { registerPaymentRoutes } = await import('./payment');
+  const { registerTiktokRoutes } = await import('./tiktok');
   const { registerAuthRoutes } = await import('./auth');
   const { registerCommunityRoutes } = await import('./community');
   const { registerLegalRoutes } = await import('./legal');
@@ -19,6 +20,7 @@ export async function registerRoutes(app: AppInstance) {
   await registerInternalRoutes(app);
   await registerIapRoutes(app);
   await registerPaymentRoutes(app);
+  await registerTiktokRoutes(app);
   if (!minimalBackend) {
     const { registerPortalRoutes } = await import('./portal');
     const { registerSaasRoutes } = await import('./saas');

@@ -698,7 +698,7 @@ export function PredictionMarketDetailPage({
                                 <p className="text-2xl font-black tracking-[-0.04em] text-white">
                                   {formatSharePercent(share)}
                                 </p>
-                                <p className="mt-1 text-xs text-slate-200">
+                                <p className="mt-1 text-xs text-[var(--user-shell-main-muted)]">
                                   {formatMarketAmount(
                                     locale,
                                     pool.totalStakeAmount,
@@ -721,7 +721,7 @@ export function PredictionMarketDetailPage({
                               />
                             </div>
 
-                            <p className="mt-3 text-xs leading-5 text-slate-200">
+                            <p className="mt-3 text-xs leading-5 text-[var(--user-shell-main-muted)]">
                               {t("markets.poolShareValue", {
                                 share: formatSharePercent(share),
                               })}
@@ -852,10 +852,10 @@ export function PredictionMarketDetailPage({
                       {t("markets.tradePreviewTitle")}
                     </p>
                     <div className="space-y-2">
-                      <h2 className="text-[2rem] font-semibold tracking-[-0.04em] text-slate-50">
+                      <h2 className="text-[2rem] font-semibold tracking-[-0.04em] text-[var(--user-shell-main-text)]">
                         {t("markets.betTitle")}
                       </h2>
-                      <p className="text-sm leading-6 text-slate-300">
+                      <p className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                         {t("markets.betDescription")}
                       </p>
                     </div>
@@ -902,13 +902,13 @@ export function PredictionMarketDetailPage({
                       label={t("markets.impliedPriceLabel")}
                       tone="dark"
                       value={formatSharePercent(preview.impliedPrice)}
-                      valueClassName="text-xl font-black tracking-[-0.04em] text-cyan-100"
+                      valueClassName="text-xl font-black tracking-[-0.04em] text-[var(--retro-feedback-info-text)]"
                     />
                     <GameMetricTile
                       label={t("markets.estimateSharesLabel")}
                       tone="dark"
                       value={formatMarketAmount(locale, preview.estimatedShares)}
-                      valueClassName="text-xl font-black tracking-[-0.04em] text-slate-50"
+                      valueClassName="text-xl font-black tracking-[-0.04em] text-[var(--user-shell-main-text)]"
                     />
                     <GameMetricTile
                       label={t("markets.potentialReturnLabel")}
@@ -952,7 +952,7 @@ export function PredictionMarketDetailPage({
                                   "rounded-[1.25rem] border-2 px-4 py-4 text-left transition",
                                   selected
                                     ? "border-[var(--retro-gold)] bg-[rgba(255,213,61,0.18)] text-white shadow-[4px_4px_0px_0px_rgba(15,17,31,0.36)]"
-                                    : "border-[#202745] bg-[rgba(255,255,255,0.04)] text-slate-100 hover:border-[var(--retro-violet-soft)] hover:bg-[rgba(97,88,255,0.08)]",
+                                    : "border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--user-shell-main-text)] hover:border-[var(--retro-violet-soft)] hover:bg-[rgba(97,88,255,0.08)]",
                                 )}
                                 data-testid={`market-outcome-option-${outcome.key}`}
                               >
@@ -961,7 +961,7 @@ export function PredictionMarketDetailPage({
                                     <span className="block text-base font-semibold">
                                       {outcome.label}
                                     </span>
-                                    <span className="mt-1 block text-xs uppercase tracking-[0.16em] text-slate-300">
+                                    <span className="mt-1 block text-xs uppercase tracking-[0.16em] text-[var(--user-shell-main-muted)]">
                                       {t("markets.poolShareValue", {
                                         share: formatSharePercent(share),
                                       })}
@@ -983,7 +983,7 @@ export function PredictionMarketDetailPage({
                       <div className="space-y-2">
                         <Label
                           htmlFor="market-stake-amount"
-                          className="text-slate-100"
+                          className="text-[var(--user-shell-main-text)]"
                         >
                           {t("markets.stakeAmountLabel")}
                         </Label>
@@ -994,7 +994,7 @@ export function PredictionMarketDetailPage({
                           placeholder={t("markets.stakePlaceholder")}
                           inputMode="decimal"
                           autoComplete="off"
-                          className="retro-field-dark h-12 border-none px-4 text-base text-white"
+                          className="retro-field-dark h-12 border-none px-4 text-base text-[var(--user-shell-main-text)]"
                         />
                       </div>
 

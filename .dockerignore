@@ -19,6 +19,8 @@ apps/**/.svelte-kit
 apps/**/.vite
 apps/**/dist
 apps/**/build
+apps/**/output
+apps/**/.artifacts
 apps/**/coverage
 apps/mobile/.expo
 deploy/env/*.env

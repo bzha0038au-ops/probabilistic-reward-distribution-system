@@ -13,7 +13,7 @@ import {
   getBackendTokenCookieOptions,
 } from "@/lib/auth/backend-token-cookie";
 
-const APP_PATH = "/app";
+const APP_PATH = "/";
 
 const sanitizeRedirectPath = (
   value: FormDataEntryValue | null,

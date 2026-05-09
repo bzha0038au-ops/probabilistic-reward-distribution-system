@@ -1,4 +1,4 @@
-const TIKTOK_MINIS_SDK_URL = "https://connect.tiktok-minis.com/drama/sdk.js";
+const TIKTOK_MINI_GAME_SDK_URL = "https://connect.tiktok-minis.com/game/sdk.js";
 
 export interface MenuButtonLayout {
   width: number;
@@ -12,6 +12,10 @@ export interface MenuButtonLayout {
 export interface LoginResult {
   code?: string | null;
 }
+
+export type SilentLoginResult =
+  | { ok: true; code: string }
+  | { ok: false; reason: string; message: string };
 
 interface TikTokAsyncOptions<T> {
   success?: (result: T) => void;
@@ -28,7 +32,7 @@ interface NavigationBarColorOptions {
   backgroundColor: string;
 }
 
-interface TikTokMinisSDK {
+interface TikTokMinisRuntimeSDK {
   init(params: { clientKey: string }): void;
   login(options: TikTokAsyncOptions<LoginResult>): void;
   authorize(options: AuthorizeOptions): void;
@@ -38,16 +42,21 @@ interface TikTokMinisSDK {
     callback?: (result: { is_success?: boolean }) => void,
   ): void;
   getMenuButtonBoundingClientRect?(): MenuButtonLayout;
+  getLaunchOptionsSync?(): unknown;
+}
+
+interface TikTokMinisGlobal extends TikTokMinisRuntimeSDK {
+  game?: TikTokMinisRuntimeSDK;
 }
 
 declare global {
   interface Window {
-    TTMinis?: TikTokMinisSDK;
+    TTMinis?: TikTokMinisGlobal;
   }
 }
 
 type InitializeResult =
-  | { ok: true; sdk: TikTokMinisSDK }
+  | { ok: true; sdk: TikTokMinisRuntimeSDK }
   | { ok: false; reason: "missing-client-key" | "sdk-load-failed" | "init-failed"; message: string };
 
 let initPromise: Promise<InitializeResult> | null = null;
@@ -60,12 +69,13 @@ export async function initializeTikTokMinis(clientKey: string): Promise<Initiali
       ok: false,
       reason: "missing-client-key",
       message:
-        "Set VITE_TIKTOK_CLIENT_KEY in .env.local and mirror the same value in minis.config.json > dev.clientKey.",
+        "Game configuration is missing. Please reopen the game from TikTok.",
     };
   }
 
-  if (initializedClientKey === normalizedClientKey && window.TTMinis) {
-    return { ok: true, sdk: window.TTMinis };
+  const existingSdk = getTikTokMinis();
+  if (initializedClientKey === normalizedClientKey && existingSdk) {
+    return { ok: true, sdk: existingSdk };
   }
 
   if (initPromise) {
@@ -78,7 +88,7 @@ export async function initializeTikTokMinis(clientKey: string): Promise<Initiali
       return {
         ok: false,
         reason: "sdk-load-failed",
-        message: "TikTok Minis SDK did not load. Confirm the SDK script is present in index.html.",
+        message: "TikTok Minis SDK did not load.",
       } satisfies InitializeResult;
     }
 
@@ -100,8 +110,35 @@ export async function initializeTikTokMinis(clientKey: string): Promise<Initiali
   return initPromise;
 }
 
-export function getTikTokMinis(): TikTokMinisSDK | null {
-  return window.TTMinis ?? null;
+export function getTikTokMinis(): TikTokMinisRuntimeSDK | null {
+  return resolveRuntimeSdk(window.TTMinis);
+}
+
+export async function loginTikTokMinisSilently(sdk: TikTokMinisRuntimeSDK): Promise<SilentLoginResult> {
+  return new Promise((resolve) => {
+    sdk.login({
+      success: (result) => {
+        const code = typeof result.code === "string" ? result.code.trim() : "";
+        if (!code) {
+          resolve({
+            ok: false,
+            reason: "missing-code",
+            message: "TTMinis.login succeeded but no code was returned.",
+          });
+          return;
+        }
+
+        resolve({ ok: true, code });
+      },
+      fail: (error) => {
+        resolve({
+          ok: false,
+          reason: "login-failed",
+          message: `TTMinis.login failed: ${formatError(error)}`,
+        });
+      },
+    });
+  });
 }
 
 function normalizeClientKey(rawValue: string): string {
@@ -109,13 +146,14 @@ function normalizeClientKey(rawValue: string): string {
   return value && value !== "undefined" ? value : "";
 }
 
-async function loadSdk(): Promise<TikTokMinisSDK | null> {
-  if (window.TTMinis) {
-    return window.TTMinis;
+async function loadSdk(): Promise<TikTokMinisRuntimeSDK | null> {
+  const existingSdk = getTikTokMinis();
+  if (existingSdk) {
+    return existingSdk;
   }
 
   const existingScript = document.querySelector<HTMLScriptElement>(
-    `script[src="${TIKTOK_MINIS_SDK_URL}"]`,
+    `script[src="${TIKTOK_MINI_GAME_SDK_URL}"]`,
   );
 
   if (existingScript) {
@@ -123,23 +161,36 @@ async function loadSdk(): Promise<TikTokMinisSDK | null> {
   }
 
   const script = document.createElement("script");
-  script.src = TIKTOK_MINIS_SDK_URL;
+  script.src = TIKTOK_MINI_GAME_SDK_URL;
   document.head.append(script);
   return waitForSdk(script);
 }
 
-function waitForSdk(script: HTMLScriptElement): Promise<TikTokMinisSDK | null> {
+function waitForSdk(script: HTMLScriptElement): Promise<TikTokMinisRuntimeSDK | null> {
   return new Promise((resolve) => {
-    if (window.TTMinis) {
-      resolve(window.TTMinis);
+    const existingSdk = getTikTokMinis();
+    if (existingSdk) {
+      resolve(existingSdk);
       return;
     }
 
-    const finish = () => resolve(window.TTMinis ?? null);
+    const finish = () => resolve(getTikTokMinis());
 
     script.addEventListener("load", finish, { once: true });
     script.addEventListener("error", () => resolve(null), { once: true });
   });
+}
+
+function resolveRuntimeSdk(sdk: TikTokMinisGlobal | undefined): TikTokMinisRuntimeSDK | null {
+  if (!sdk) {
+    return null;
+  }
+
+  if (sdk.game) {
+    return sdk.game;
+  }
+
+  return typeof sdk.init === "function" && typeof sdk.login === "function" ? sdk : null;
 }
 
 function formatError(error: unknown): string {

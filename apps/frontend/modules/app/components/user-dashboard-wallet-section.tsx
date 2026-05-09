@@ -82,6 +82,9 @@ const parseAmountNumber = (value: string | number | null | undefined) => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
+const walletLightSurfaceCardClass =
+  'rounded-[1.15rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]';
+
 export function UserDashboardWalletSection({
   controller,
   copy: c,
@@ -118,7 +121,7 @@ export function UserDashboardWalletSection({
             <h2 className="text-[2.8rem] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--retro-orange)] md:text-[4.25rem]">
               {c.walletTitle}
             </h2>
-            <p className="max-w-3xl text-base leading-7 text-[rgba(15,17,31,0.72)]">
+            <p className="max-w-3xl text-base leading-7 text-[var(--user-shell-main-muted)]">
               {c.walletDescription}
             </p>
           </div>
@@ -157,7 +160,7 @@ export function UserDashboardWalletSection({
                   </div>
                 </div>
               </div>
-              <div className="grid gap-3 border-t-2 border-[var(--retro-ink)] bg-[rgba(255,255,255,0.62)] p-5 md:grid-cols-2">
+              <div className="grid gap-3 border-t-2 border-[var(--retro-ink)] bg-[var(--retro-feedback-neutral-bg)] p-5 md:grid-cols-2">
                 <Button asChild variant="arcade">
                   <a href="#wallet-tools">{labels.jumpToTools}</a>
                 </Button>
@@ -168,31 +171,31 @@ export function UserDashboardWalletSection({
             </Card>
 
             <Card className="retro-panel overflow-hidden rounded-[1.75rem] border-none">
-              <div className="border-b-2 border-[var(--retro-ink)] bg-[linear-gradient(135deg,#655dfb,#8e85ff)] px-5 py-4 text-white">
+              <div className="border-b-2 border-[var(--retro-ink)] bg-[linear-gradient(135deg,#655dfb,#8e85ff)] px-5 py-4 text-[var(--user-shell-main-text)]">
                 <p className="text-sm font-black uppercase tracking-[0.2em]">
                   {labels.lockedVault}
                 </p>
               </div>
               <div className="space-y-5 p-6 text-center md:p-8">
-                <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-[rgba(97,88,255,0.86)] bg-[rgba(97,88,255,0.06)] text-[rgba(97,88,255,0.98)]">
+                <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-[var(--retro-violet)] bg-[rgba(97,88,255,0.08)] text-[var(--retro-violet)]">
                   <span className="text-3xl font-black">{lockedSharePercent}%</span>
                 </div>
                 <div>
                   <p className="text-[3rem] font-semibold leading-none tracking-[-0.05em] text-[var(--retro-violet)]">
                     {formatAmount(lockedRaw)}
                   </p>
-                  <p className="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-[rgba(15,17,31,0.48)]">
+                  <p className="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--user-shell-main-muted)]">
                     {labels.lockedShare}
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <div className="h-4 overflow-hidden rounded-full border border-[rgba(15,17,31,0.18)] bg-[rgba(15,17,31,0.06)]">
+                  <div className="h-4 overflow-hidden rounded-full border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)]">
                     <div
                       className="h-full rounded-full bg-[linear-gradient(90deg,#655dfb,#8e85ff)] transition-[width]"
                       style={{ width: `${lockedSharePercent}%` }}
                     />
                   </div>
-                  <p className="text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                  <p className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                     {labels.lockedVaultDescription}
                   </p>
                 </div>
@@ -205,21 +208,21 @@ export function UserDashboardWalletSection({
       <div className="grid gap-6 xl:grid-cols-[0.74fr,1.26fr]">
         <Card className="retro-panel rounded-[1.8rem] border-none">
           <CardHeader>
-            <CardTitle className="text-[1.65rem] text-[var(--retro-ink)]">
+            <CardTitle className="text-[1.65rem] text-[var(--user-shell-main-text)]">
               {labels.recentLootTitle}
             </CardTitle>
-            <CardDescription className="text-[rgba(15,17,31,0.68)]">
+            <CardDescription className="text-[var(--user-shell-main-muted)]">
               {labels.recentLootDescription}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             {recentLootEntries.length === 0 ? (
-              <p className="text-sm text-[rgba(15,17,31,0.56)]">{labels.noRecentLoot}</p>
+              <p className="text-sm text-[var(--user-shell-main-muted)]">{labels.noRecentLoot}</p>
             ) : (
               recentLootEntries.map((entry, index) => (
                 <div
                   key={entry.id}
-                  className="flex items-center gap-4 rounded-[1.15rem] border border-[rgba(15,17,31,0.12)] bg-white/84 px-4 py-3"
+                  className={cn(walletLightSurfaceCardClass, 'flex items-center gap-4 px-4 py-3')}
                 >
                   <div
                     className={cn(
@@ -228,16 +231,16 @@ export function UserDashboardWalletSection({
                         ? 'border-[var(--retro-orange)] bg-[rgba(184,75,9,0.12)] text-[var(--retro-orange)]'
                         : index === 1
                           ? 'border-[var(--retro-violet)] bg-[rgba(97,88,255,0.12)] text-[var(--retro-violet)]'
-                          : 'border-[rgba(15,17,31,0.18)] bg-[rgba(15,17,31,0.04)] text-[var(--retro-ink)]',
+                          : 'border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)]',
                     )}
                   >
                     +{index + 1}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-[var(--retro-ink)]">
+                    <p className="truncate font-medium text-[var(--user-shell-main-text)]">
                       {formatUserDashboardActivityType(locale, entry.entryType)}
                     </p>
-                    <p className="mt-1 text-sm text-[rgba(15,17,31,0.56)]">
+                    <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                       {formatDateTime(entry.createdAt)}
                     </p>
                   </div>
@@ -267,10 +270,10 @@ export function UserDashboardWalletSection({
           <CardHeader>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <CardTitle className="text-[1.7rem] text-[var(--retro-ink)]">
+                <CardTitle className="text-[1.7rem] text-[var(--user-shell-main-text)]">
                   {c.transactionsTitle}
                 </CardTitle>
-                <CardDescription className="text-[rgba(15,17,31,0.68)]">
+                <CardDescription className="text-[var(--user-shell-main-muted)]">
                   {c.transactionsDescription}
                 </CardDescription>
               </div>
@@ -288,12 +291,12 @@ export function UserDashboardWalletSection({
           </CardHeader>
           <CardContent className="px-0 pb-0">
             {ledgerEntries.length === 0 ? (
-              <div className="px-6 pb-6 text-sm text-[rgba(15,17,31,0.56)]">{c.noTransactions}</div>
+              <div className="px-6 pb-6 text-sm text-[var(--user-shell-main-muted)]">{c.noTransactions}</div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="min-w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-y-2 border-[var(--retro-ink)] bg-[rgba(15,17,31,0.04)] text-xs font-black uppercase tracking-[0.18em] text-[rgba(15,17,31,0.54)]">
+                    <tr className="border-y-2 border-[var(--retro-ink)] bg-[var(--retro-feedback-neutral-bg)] text-xs font-black uppercase tracking-[0.18em] text-[var(--user-shell-main-muted)]">
                       <th className="px-6 py-4">{c.type}</th>
                       <th className="px-6 py-4">{labels.amountLabel}</th>
                       <th className="px-6 py-4">{labels.sourceLabel}</th>
@@ -304,15 +307,15 @@ export function UserDashboardWalletSection({
                     {ledgerEntries.map((entry) => (
                       <tr
                         key={entry.id}
-                        className="border-b border-[rgba(15,17,31,0.12)] bg-white/52 align-top transition-colors hover:bg-white/84"
+                        className="border-b border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] align-top transition-colors hover:bg-[var(--retro-field-bg-color)]"
                       >
                         <td className="px-6 py-4">
                           <div className="space-y-1">
-                            <p className="font-medium text-[var(--retro-ink)]">
+                            <p className="font-medium text-[var(--user-shell-main-text)]">
                               {formatUserDashboardActivityType(locale, entry.entryType)}
                             </p>
                             {entry.assetCode ? (
-                              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[rgba(15,17,31,0.46)]">
+                              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--user-shell-main-muted)]">
                                 {labels.assetLabel}: {entry.assetCode}
                               </p>
                             ) : null}
@@ -342,7 +345,7 @@ export function UserDashboardWalletSection({
                             {formatUserDashboardActivitySource(locale, entry.source)}
                           </Badge>
                         </td>
-                        <td className="px-6 py-4 text-right text-sm text-[rgba(15,17,31,0.56)]">
+                        <td className="px-6 py-4 text-right text-sm text-[var(--user-shell-main-muted)]">
                           {formatDateTime(entry.createdAt)}
                         </td>
                       </tr>

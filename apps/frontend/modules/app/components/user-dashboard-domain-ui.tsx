@@ -20,10 +20,10 @@ export function DashboardFeedbackNotice({
       className={cn(
         'rounded-[1.3rem] border-2 px-4 py-3 text-sm shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)]',
         tone === 'success'
-          ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+          ? 'retro-feedback-success'
           : tone === 'warning'
-            ? 'border-[var(--retro-gold)] bg-[#fff6d8] text-[var(--retro-ink)]'
-            : 'border-red-300 bg-red-50 text-red-900',
+            ? 'retro-feedback-warning'
+            : 'retro-feedback-danger',
         className,
       )}
       data-testid={testId}

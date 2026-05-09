@@ -21,7 +21,7 @@ const buttonVariants = cva(
         arcade:
           'rounded-full border-2 border-[var(--retro-ink)] bg-[var(--retro-orange)] text-[var(--retro-ivory)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.94)] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[var(--retro-orange-soft)] hover:shadow-[2px_2px_0px_0px_rgba(15,17,31,0.94)]',
         arcadeOutline:
-          'rounded-full border-2 border-[rgba(15,17,31,0.2)] bg-[rgba(255,255,255,0.94)] text-[var(--retro-ink)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)] hover:border-[var(--retro-orange)] hover:text-[var(--retro-orange)]',
+          'rounded-full border-2 border-[var(--arcade-outline-border)] bg-[var(--arcade-outline-bg)] text-[var(--arcade-outline-text)] shadow-[var(--arcade-outline-shadow)] hover:border-[var(--arcade-outline-hover-border)] hover:bg-[var(--arcade-outline-hover-bg)] hover:text-[var(--arcade-outline-hover-text)]',
         arcadeDark:
           'rounded-full border-2 border-[var(--retro-ink)] bg-[var(--retro-gold)] text-[var(--retro-ink)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.94)] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#ffe27b] hover:shadow-[2px_2px_0px_0px_rgba(15,17,31,0.94)]',
       },

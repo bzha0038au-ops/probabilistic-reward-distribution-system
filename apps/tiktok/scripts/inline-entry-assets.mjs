@@ -14,6 +14,7 @@ if (!entryScriptMatch) {
 
 const entryScriptPath = entryScriptMatch[1].replace(/^\.?\//, "");
 const entryScriptCode = readFileSync(join(distDir, entryScriptPath), "utf8");
-const inlineScriptTag = `<script type="module">\n${entryScriptCode}\n</script>`;
+const safeInlineCode = entryScriptCode.replace(/<\/script>/gi, "<\\/script>");
+const inlineScriptTag = `<script type="module">\n${safeInlineCode}\n</script>`;
 
-writeFileSync(htmlPath, html.replace(entryScriptMatch[0], inlineScriptTag), "utf8");
+writeFileSync(htmlPath, html.replace(entryScriptMatch[0], () => inlineScriptTag), "utf8");

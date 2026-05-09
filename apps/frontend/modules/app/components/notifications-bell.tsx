@@ -47,7 +47,7 @@ export function NotificationsBell({
       aria-label={t("app.notificationBellLabel")}
       className={cn(
         buttonVariants({ variant: "ghost", size: "sm" }),
-        "relative rounded-full border border-white/10 bg-white/[0.03] px-4 text-slate-200 hover:bg-white/[0.08] hover:text-white",
+        "user-shell-control relative rounded-full border px-4",
         className,
       )}
     >
@@ -55,7 +55,7 @@ export function NotificationsBell({
       {unreadCount > 0 ? (
         <span
           className={cn(
-            "ml-2 rounded-full bg-cyan-400 px-2 py-0.5 text-[11px] font-semibold text-slate-950",
+            "user-shell-control-badge ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold",
             badgeClassName,
           )}
         >

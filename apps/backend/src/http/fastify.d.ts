@@ -7,6 +7,7 @@ import type { PrizeEngineExecutionLease } from '../modules/saas/prize-engine-gov
 import type { KycTier } from '@reward/shared-types/kyc';
 import type { RealtimeService } from '../realtime/service';
 import type { AuthenticatedAdmin } from '../shared/admin-session';
+import type { TiktokSessionPayload } from "../shared/tiktok-session";
 import type { UserSessionPayload } from '../shared/user-session';
 
 declare module 'fastify' {
@@ -16,6 +17,7 @@ declare module 'fastify' {
 
   interface FastifyRequest {
     user?: UserSessionPayload;
+    tiktokPlayer?: TiktokSessionPayload;
     userKycTier?: KycTier;
     admin?: AuthenticatedAdmin;
     userStepUp?: {

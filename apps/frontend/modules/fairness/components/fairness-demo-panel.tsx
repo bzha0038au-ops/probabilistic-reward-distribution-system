@@ -224,12 +224,9 @@ type HashLedgerRowProps = {
 };
 
 const signalToneClasses: Record<AccentTone, string> = {
-  gold:
-    "border-[rgba(255,213,61,0.32)] bg-[linear-gradient(180deg,rgba(255,249,220,0.92),rgba(255,243,191,0.94))] text-[var(--retro-ink)]",
-  violet:
-    "border-[rgba(97,88,255,0.24)] bg-[linear-gradient(180deg,rgba(239,237,255,0.96),rgba(229,225,255,0.92))] text-[var(--retro-ink)]",
-  orange:
-    "border-[rgba(184,75,9,0.22)] bg-[linear-gradient(180deg,rgba(255,241,232,0.96),rgba(255,228,210,0.94))] text-[var(--retro-ink)]",
+  gold: "retro-feedback-warning",
+  violet: "retro-feedback-info",
+  orange: "retro-feedback-danger",
 };
 
 const signalStepClasses: Record<AccentTone, string> = {
@@ -315,7 +312,7 @@ function IntegritySignalCard({
         <h3 className="text-base font-black tracking-[-0.02em] text-[var(--retro-ink)]">
           {title}
         </h3>
-        <p className="text-sm leading-7 text-[rgba(15,17,31,0.7)]">{body}</p>
+        <p className="user-shell-muted-text text-sm leading-7">{body}</p>
       </div>
     </div>
   );
@@ -324,12 +321,12 @@ function IntegritySignalCard({
 function RailDatum({ label, value, valueClassName }: RailDatumProps) {
   return (
     <div className="space-y-1.5">
-      <p className="text-[0.68rem] font-black uppercase tracking-[0.24em] text-[rgba(226,232,240,0.58)]">
+      <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.24em]">
         {label}
       </p>
       <p
         className={cn(
-          "text-sm font-semibold text-slate-50",
+          "text-sm font-semibold text-[var(--retro-panel-dark-soft-text)]",
           valueClassName,
         )}
       >
@@ -345,8 +342,8 @@ function HashLedgerRow({
   tone = "ink",
 }: HashLedgerRowProps) {
   return (
-    <div className="rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/82 p-4">
-      <p className="text-[0.68rem] font-black uppercase tracking-[0.24em] text-[rgba(15,17,31,0.54)]">
+    <div className="user-shell-soft-panel rounded-[1.2rem] p-4">
+      <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.24em]">
         {label}
       </p>
       <p
@@ -460,7 +457,7 @@ export function FairnessDemoPanel() {
         <div className="grid xl:grid-cols-[1.08fr,0.92fr]">
           <div className="retro-ivory-surface relative overflow-hidden px-6 py-7 md:px-8 md:py-8">
             <div className="absolute inset-0 retro-dot-overlay opacity-35" />
-            <div className="absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-r from-transparent via-[rgba(97,88,255,0.08)] to-[rgba(97,88,255,0.16)] xl:block" />
+            <div className="absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-r from-transparent via-[var(--retro-feedback-info-bg)] to-[var(--retro-feedback-info-border)] xl:block" />
             <div className="relative space-y-6">
               <div className="space-y-4">
                 <span className="retro-kicker">{c.eyebrow}</span>
@@ -469,7 +466,7 @@ export function FairnessDemoPanel() {
                     {c.title}
                   </h1>
                   <p className="retro-subtitle max-w-3xl">{c.description}</p>
-                  <p className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+                  <p className="user-shell-muted-text max-w-2xl text-sm leading-7">
                     {c.summaryBody}
                   </p>
                 </div>
@@ -482,14 +479,14 @@ export function FairnessDemoPanel() {
 
               <GameSectionBlock
                 tone="light"
-                className="space-y-4 bg-white/82 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]"
+                className="space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--retro-orange)]">
                       {c.currentCommit}
                     </p>
-                    <p className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                    <p className="user-shell-muted-text max-w-2xl text-sm leading-7">
                       {c.currentCommitBody}
                     </p>
                   </div>
@@ -569,7 +566,7 @@ export function FairnessDemoPanel() {
                   <h2 className="text-3xl font-black tracking-[-0.03em] text-white">
                     {c.verificationLab}
                   </h2>
-                  <p className="max-w-xl text-sm leading-7 text-slate-300">
+                  <p className="user-shell-muted-text max-w-xl text-sm leading-7">
                     {c.verificationLabBody}
                   </p>
                 </div>
@@ -582,13 +579,13 @@ export function FairnessDemoPanel() {
                   valueClassName="text-2xl font-black tracking-[-0.04em] text-white"
                 />
                 <RailDatum label={c.recommendedEpoch} value={suggestedEpoch ?? c.recommendationPending} />
-                <RailDatum
-                  label={c.revealAfter}
-                  value={revealAt}
-                  valueClassName="leading-6 text-slate-200"
-                />
-                <RailDatum
-                  label={c.commitHash}
+                  <RailDatum
+                    label={c.revealAfter}
+                    value={revealAt}
+                    valueClassName="leading-6 text-[var(--retro-panel-dark-soft-text)]"
+                  />
+                  <RailDatum
+                    label={c.commitHash}
                   value={commit ? shortenHash(commit.commitHash) : "--"}
                   valueClassName="font-mono text-[0.92rem] text-[var(--retro-gold)]"
                 />
@@ -599,12 +596,12 @@ export function FairnessDemoPanel() {
                   <RailDatum
                     label={c.verifiedDays}
                     value={audit?.consecutiveVerifiedDays ?? 0}
-                    valueClassName="text-xl font-black text-white"
+                    valueClassName="text-xl font-black text-[var(--retro-panel-dark-soft-text)]"
                   />
                   <RailDatum
                     label={c.verifiedEpochs}
                     value={audit?.consecutiveVerifiedEpochs ?? 0}
-                    valueClassName="text-xl font-black text-white"
+                    valueClassName="text-xl font-black text-[var(--retro-panel-dark-soft-text)]"
                   />
                   <RailDatum label={c.lastAutoAudit} value={auditStatus} />
                   <RailDatum
@@ -645,14 +642,14 @@ export function FairnessDemoPanel() {
 
       <div className="grid gap-6 xl:grid-cols-[1.02fr,0.98fr]">
         <GameSurfaceCard tone="light">
-          <CardHeader className="space-y-3">
-            <CardTitle className="text-2xl text-[var(--retro-ink)]">
-              {c.revealCard}
-            </CardTitle>
-            <CardDescription className="max-w-2xl text-[rgba(15,17,31,0.68)]">
+            <CardHeader className="space-y-3">
+              <CardTitle className="text-2xl text-[var(--retro-ink)]">
+                {c.revealCard}
+              </CardTitle>
+            <CardDescription className="user-shell-muted-text max-w-2xl">
               {c.revealCardBody}
             </CardDescription>
-          </CardHeader>
+            </CardHeader>
           <CardContent className="space-y-5">
             <div className="grid gap-5 lg:grid-cols-[0.86fr,1.14fr]">
               <GameSectionBlock tone="light" className="space-y-4">
@@ -736,7 +733,7 @@ export function FairnessDemoPanel() {
                   <CardTitle className="text-2xl text-[var(--retro-ink)]">
                     {reveal ? c.resultTitle : c.resultPendingTitle}
                   </CardTitle>
-                  <CardDescription className="mt-1 text-[rgba(15,17,31,0.62)]">
+                  <CardDescription className="user-shell-muted-text mt-1">
                     {reveal
                       ? `${c.epochLabel} ${reveal.epoch} · ${c.revealedAt} ${formatTimestamp(
                           reveal.revealedAt,
@@ -779,7 +776,7 @@ export function FairnessDemoPanel() {
                   </GameStatusNotice>
                 </>
               ) : (
-                <div className="rounded-[1.5rem] border-2 border-dashed border-[rgba(15,17,31,0.14)] bg-[rgba(255,255,255,0.72)] px-5 py-8 text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+                <div className="user-shell-dashed-panel user-shell-muted-text rounded-[1.5rem] px-5 py-8 text-sm leading-7">
                   {c.resultPendingBody}
                 </div>
               )}
@@ -791,7 +788,7 @@ export function FairnessDemoPanel() {
               <CardTitle className="text-xl text-[var(--retro-ink)]">
                 {c.postureTitle}
               </CardTitle>
-              <CardDescription className="text-[rgba(15,17,31,0.66)]">
+              <CardDescription className="user-shell-muted-text">
                 {c.postureBody}
               </CardDescription>
             </CardHeader>

@@ -72,7 +72,7 @@ export default async function ForgotPassword({
                 <CardTitle className="text-[2.2rem] tracking-[-0.04em] text-[var(--retro-ink)]">
                   {t('auth.forgotPasswordTitle')}
                 </CardTitle>
-                <CardDescription className="text-base leading-7 text-[rgba(15,17,31,0.68)]">
+                <CardDescription className="user-shell-muted-text text-base leading-7">
                   {t('auth.forgotPasswordDescription')}
                 </CardDescription>
               </div>
@@ -95,12 +95,12 @@ export default async function ForgotPassword({
                   />
                 </div>
                 {sentMessage && (
-                  <p className="rounded-[1rem] border-2 border-[var(--retro-green)] bg-[#e7fff1] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                  <p className="retro-feedback-success rounded-[1rem] px-4 py-3 text-sm">
                     {sentMessage}
                   </p>
                 )}
                 {errorMessage && (
-                  <p className="rounded-[1rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-4 py-3 text-sm text-[var(--retro-ink)]">
+                  <p className="retro-feedback-danger rounded-[1rem] px-4 py-3 text-sm">
                     {errorMessage}
                   </p>
                 )}
@@ -112,7 +112,7 @@ export default async function ForgotPassword({
                 </SubmitButton>
               </form>
 
-              <div className="border-t border-[rgba(15,17,31,0.12)] pt-5 text-center text-sm text-[rgba(15,17,31,0.64)]">
+              <div className="user-shell-divider user-shell-muted-text border-t pt-5 text-center text-sm">
                 <Link
                   href="/login"
                   className="font-semibold text-[var(--retro-orange)] transition hover:text-[var(--retro-violet)]"

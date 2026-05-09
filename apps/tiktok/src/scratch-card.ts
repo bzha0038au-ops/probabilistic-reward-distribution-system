@@ -1,11 +1,46 @@
 const CELL_COLS = 12;
 const CELL_ROWS = 12;
-const CLEAR_THRESHOLD = 0.42;
+const DEFAULT_REVEAL_RATIO = 0.42;
 const SCRATCH_LINE_WIDTH = 28;
+const PROGRESS_EMIT_MS = 90;
+const FALLBACK_GATE_INSET_COLS = 3;
+const FALLBACK_GATE_INSET_ROWS = 3;
+const DEFAULT_GATE_REVEAL_RATIO = 0.55;
+
+interface RevealTargetRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
 
 interface MountScratchCardOptions {
   canvas: HTMLCanvasElement;
   onComplete: () => void;
+  /** Fraction of grid cells cleared before auto-reveal (e.g. 0.6). */
+  revealRatio?: number;
+  coverLabel?: string;
+  coverImageRects?: () => RevealTargetRect[] | null;
+  coverImageSrc?: string;
+  onProgress?: (clearedRatio: number) => void;
+  onScratchStart?: () => void;
+  onTargetsProgress?: (revealedCount: number, totalCount: number) => void;
+  /**
+   * Returns one rectangle per prize item (in canvas-local CSS pixels) that
+   * must be exposed before the card auto-reveals. When at least one rect is
+   * returned, every rect must be scratched past `revealTargetRatio` of its
+   * own grid cells; the global `revealRatio` gate is bypassed so per-item
+   * exposure (not raw coverage) drives completion. The reveal-force callback
+   * reports the lagging item so the bar can never reach 100% while any
+   * individual item is still hidden.
+   */
+  revealTargets?: () => RevealTargetRect[] | null;
+  /**
+   * Fraction of a target's grid cells that must be cleared before that target
+   * is considered revealed. Also used as the inner-grid-fallback threshold
+   * when `revealTargets` is not supplied. Defaults to 0.55.
+   */
+  revealTargetRatio?: number;
 }
 
 interface ScratchSurfaceRegion {
@@ -32,6 +67,18 @@ interface ScratchCardState {
   lastPoint: { x: number; y: number } | null;
   scratchDistance: number;
   minRevealDistance: number;
+  clearThreshold: number;
+  gateThreshold: number;
+  coverImage: HTMLImageElement | null;
+  coverImageRects?: () => RevealTargetRect[] | null;
+  coverImageSrc?: string;
+  revealTargets?: () => RevealTargetRect[] | null;
+  coverLabel?: string;
+  lastProgressEmit: number;
+  onProgress?: (clearedRatio: number) => void;
+  onScratchStart?: () => void;
+  onTargetsProgress?: (revealedCount: number, totalCount: number) => void;
+  scratchStarted: boolean;
   resizeObserver?: ResizeObserver;
 }
 
@@ -59,7 +106,38 @@ interface ScratchSurfaceState {
   regions: ScratchSurfaceRegionState[];
 }
 
-export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions): void {
+const scratchImageCache = new Map<string, Promise<HTMLImageElement>>();
+
+function loadScratchImage(src: string): Promise<HTMLImageElement> {
+  const cached = scratchImageCache.get(src);
+  if (cached) {
+    return cached;
+  }
+
+  const promise = new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error(`Failed to load scratch image: ${src}`));
+    image.src = src;
+  });
+
+  scratchImageCache.set(src, promise);
+  return promise;
+}
+
+export function mountScratchCard({
+  canvas,
+  onComplete,
+  revealRatio,
+  coverLabel,
+  coverImageRects,
+  coverImageSrc,
+  onProgress,
+  onScratchStart,
+  onTargetsProgress,
+  revealTargets,
+  revealTargetRatio,
+}: MountScratchCardOptions): void {
   if (canvas.dataset.scratchMounted === "true") {
     return;
   }
@@ -71,6 +149,13 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
 
   canvas.dataset.scratchMounted = "true";
 
+  const clearThreshold =
+    typeof revealRatio === "number" && revealRatio > 0 && revealRatio <= 1 ? revealRatio : DEFAULT_REVEAL_RATIO;
+  const gateThreshold =
+    typeof revealTargetRatio === "number" && revealTargetRatio > 0 && revealTargetRatio <= 1
+      ? revealTargetRatio
+      : DEFAULT_GATE_REVEAL_RATIO;
+
   const state: ScratchCardState = {
     ctx,
     cells: new Set<number>(),
@@ -80,6 +165,18 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
     lastPoint: null,
     scratchDistance: 0,
     minRevealDistance: 28,
+    clearThreshold,
+    gateThreshold,
+    coverImage: null,
+    coverImageRects,
+    coverImageSrc,
+    revealTargets,
+    coverLabel,
+    lastProgressEmit: 0,
+    onProgress,
+    onScratchStart,
+    onTargetsProgress,
+    scratchStarted: false,
   };
 
   const resize = (): void => {
@@ -101,7 +198,14 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
     state.ctx.scale(dpr, dpr);
     state.brushSize = Math.max(18, Math.min(34, Math.min(width, height) * 0.24));
     state.minRevealDistance = Math.max(28, Math.min(width, height) * 0.48);
-    drawCover(state.ctx, width, height, "SCRATCH");
+    drawCover(
+      state.ctx,
+      width,
+      height,
+      state.coverLabel ?? "SCRATCH",
+      state.coverImage,
+      state.coverImageRects?.(),
+    );
   };
 
   const finish = (): void => {
@@ -113,6 +217,66 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
     canvas.classList.add("ticket-slot__scratch--done");
     state.resizeObserver?.disconnect();
     window.setTimeout(onComplete, 90);
+  };
+
+  interface GateBounds {
+    colMin: number;
+    colMax: number;
+    rowMin: number;
+    rowMax: number;
+  }
+
+  const rectToGateBounds = (
+    canvasRect: { width: number; height: number },
+    target: RevealTargetRect,
+  ): GateBounds | null => {
+    if (target.width <= 0 || target.height <= 0 || canvasRect.width <= 0 || canvasRect.height <= 0) {
+      return null;
+    }
+    const cellWidth = canvasRect.width / CELL_COLS;
+    const cellHeight = canvasRect.height / CELL_ROWS;
+    const colA = clamp(Math.floor(target.x / Math.max(1, cellWidth)), 0, CELL_COLS - 1);
+    const colB = clamp(
+      Math.floor((target.x + target.width - 0.001) / Math.max(1, cellWidth)),
+      0,
+      CELL_COLS - 1,
+    );
+    const rowA = clamp(Math.floor(target.y / Math.max(1, cellHeight)), 0, CELL_ROWS - 1);
+    const rowB = clamp(
+      Math.floor((target.y + target.height - 0.001) / Math.max(1, cellHeight)),
+      0,
+      CELL_ROWS - 1,
+    );
+    return {
+      colMin: Math.min(colA, colB),
+      colMax: Math.max(colA, colB),
+      rowMin: Math.min(rowA, rowB),
+      rowMax: Math.max(rowA, rowB),
+    };
+  };
+
+  const fallbackGateBounds = (): GateBounds => ({
+    colMin: FALLBACK_GATE_INSET_COLS,
+    colMax: CELL_COLS - FALLBACK_GATE_INSET_COLS - 1,
+    rowMin: FALLBACK_GATE_INSET_ROWS,
+    rowMax: CELL_ROWS - FALLBACK_GATE_INSET_ROWS - 1,
+  });
+
+  const cellsClearedInsideGate = (gate: GateBounds): { cleared: number; total: number } => {
+    const total =
+      Math.max(0, gate.colMax - gate.colMin + 1) * Math.max(0, gate.rowMax - gate.rowMin + 1);
+    if (total <= 0) {
+      return { cleared: 0, total: 0 };
+    }
+    let cleared = 0;
+    for (const cellIndex of state.cells) {
+      const row = Math.floor(cellIndex / CELL_COLS);
+      const col = cellIndex % CELL_COLS;
+      if (row >= gate.rowMin && row <= gate.rowMax && col >= gate.colMin && col <= gate.colMax) {
+        cleared += 1;
+      }
+    }
+    return { cleared, total };
   };
 
   const updateCoverage = (x: number, y: number): void => {
@@ -131,10 +295,68 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
       }
     }
 
-    if (
-      state.scratchDistance >= state.minRevealDistance &&
-      state.cells.size / (CELL_COLS * CELL_ROWS) >= CLEAR_THRESHOLD
-    ) {
+    const targets = state.revealTargets?.() ?? null;
+    const usePerItemGate = Array.isArray(targets) && targets.length > 0;
+
+    let gatedProgress: number;
+    let canFinish: boolean;
+    let revealedTargets = 0;
+    let totalTargets = 0;
+
+    if (usePerItemGate) {
+      let totalProgress = 0;
+      let usableTargets = 0;
+      let allRevealed = true;
+
+      for (const target of targets) {
+        const bounds = rectToGateBounds(rect, target);
+        if (!bounds) {
+          continue;
+        }
+        const { cleared, total } = cellsClearedInsideGate(bounds);
+        if (total <= 0) {
+          continue;
+        }
+        usableTargets += 1;
+        totalTargets += 1;
+        const itemRatio = cleared / total;
+        const itemProgress =
+          state.gateThreshold > 0 ? Math.min(1, itemRatio / state.gateThreshold) : 1;
+        totalProgress += itemProgress;
+        if (itemRatio < state.gateThreshold) {
+          allRevealed = false;
+        } else {
+          revealedTargets += 1;
+        }
+      }
+
+      const aggregate = usableTargets > 0 ? totalProgress / usableTargets : 0;
+      gatedProgress = aggregate * state.clearThreshold;
+      canFinish = usableTargets > 0 && allRevealed;
+    } else {
+      const gate = fallbackGateBounds();
+      const { cleared: gateCleared, total: gateTotal } = cellsClearedInsideGate(gate);
+      const clearedRatio = state.cells.size / (CELL_COLS * CELL_ROWS);
+      const gateRatio = gateTotal > 0 ? gateCleared / gateTotal : 1;
+      const overallProgress = state.clearThreshold > 0 ? clearedRatio / state.clearThreshold : 1;
+      const gateProgress = state.gateThreshold > 0 ? gateRatio / state.gateThreshold : 1;
+      gatedProgress =
+        Math.min(1, Math.min(overallProgress, gateProgress)) * state.clearThreshold;
+      canFinish =
+        clearedRatio >= state.clearThreshold && gateRatio >= state.gateThreshold;
+    }
+
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (state.onProgress && now - state.lastProgressEmit >= PROGRESS_EMIT_MS) {
+      state.lastProgressEmit = now;
+      state.onProgress(gatedProgress);
+    }
+
+    if (state.onTargetsProgress && totalTargets > 0) {
+      state.onTargetsProgress(revealedTargets, totalTargets);
+    }
+
+    if (state.scratchDistance >= state.minRevealDistance && canFinish) {
       finish();
     }
   };
@@ -179,6 +401,11 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
       return;
     }
 
+    if (!state.scratchStarted) {
+      state.scratchStarted = true;
+      state.onScratchStart?.();
+    }
+
     state.drawing = true;
     const point = getLocalPoint(event);
     state.lastPoint = point;
@@ -210,20 +437,34 @@ export function mountScratchCard({ canvas, onComplete }: MountScratchCardOptions
     state.lastPoint = null;
   };
 
-  canvas.addEventListener("pointerdown", handlePointerDown);
-  canvas.addEventListener("pointermove", handlePointerMove);
-  canvas.addEventListener("pointerup", stopDrawing);
-  canvas.addEventListener("pointercancel", stopDrawing);
-  canvas.addEventListener("pointerleave", stopDrawing);
+  const attachEvents = (): void => {
+    canvas.addEventListener("pointerdown", handlePointerDown);
+    canvas.addEventListener("pointermove", handlePointerMove);
+    canvas.addEventListener("pointerup", stopDrawing);
+    canvas.addEventListener("pointercancel", stopDrawing);
+    canvas.addEventListener("pointerleave", stopDrawing);
 
-  if ("ResizeObserver" in window) {
-    state.resizeObserver = new ResizeObserver(() => {
-      resize();
-    });
-    state.resizeObserver.observe(canvas);
-  }
+    if ("ResizeObserver" in window) {
+      state.resizeObserver = new ResizeObserver(() => {
+        resize();
+      });
+      state.resizeObserver.observe(canvas);
+    }
+  };
 
-  resize();
+  const init = async (): Promise<void> => {
+    if (state.coverImageSrc) {
+      try {
+        state.coverImage = await loadScratchImage(state.coverImageSrc);
+      } catch {
+        state.coverImage = null;
+      }
+    }
+    resize();
+    attachEvents();
+  };
+
+  void init();
 }
 
 export function mountScratchSurface({ canvas, regions, onReveal }: MountScratchSurfaceOptions): void {
@@ -392,8 +633,26 @@ export function mountScratchSurface({ canvas, regions, onReveal }: MountScratchS
   canvas.addEventListener("pointerleave", stopDrawing);
 }
 
-function drawCover(ctx: CanvasRenderingContext2D, width: number, height: number, label?: string): void {
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  label?: string,
+  coverImage?: HTMLImageElement | null,
+  coverRects?: RevealTargetRect[] | null,
+): void {
   ctx.clearRect(0, 0, width, height);
+
+  if (coverImage && Array.isArray(coverRects) && coverRects.length > 0) {
+    for (const rect of coverRects) {
+      ctx.save();
+      roundRect(ctx, rect.x, rect.y, rect.width, rect.height, 14);
+      ctx.clip();
+      ctx.drawImage(coverImage, rect.x, rect.y, rect.width, rect.height);
+      ctx.restore();
+    }
+    return;
+  }
 
   const gradient = ctx.createLinearGradient(0, 0, width, height);
   gradient.addColorStop(0, "rgba(224, 228, 236, 0.98)");

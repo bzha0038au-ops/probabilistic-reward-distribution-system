@@ -5,17 +5,16 @@ import type { RouterController } from "./router-controller";
 import { bindInteractionController } from "./interaction-controller";
 import { bootstrapRuntimeController } from "./runtime-controller";
 import { createSessionController } from "./session-controller";
-import { createLiveDataController } from "./live-data-controller";
-import { resolveUserApiBaseUrl } from "../api/user-client";
+import { createTikTokBackendClient } from "../tiktok-backend-client";
 
 const STORAGE_KEY = "last-chance-progress";
-const AUTH_TOKEN_STORAGE_KEY = "last-chance-user-token";
-const REMEMBERED_EMAIL_STORAGE_KEY = "last-chance-remembered-email";
-const CAT_NAV_BG = "#12081d";
+const CAT_NAV_BG = "#0a0000";
 
 interface AppControllerOptions {
   appRoot: HTMLDivElement;
   clientKey: string;
+  backendApiBaseUrl: string;
+  devBypassAuth: boolean;
 }
 
 export function startAppController(options: AppControllerOptions): void {
@@ -23,11 +22,13 @@ export function startAppController(options: AppControllerOptions): void {
     clientKey: options.clientKey,
     storage: window.localStorage,
     storageKey: STORAGE_KEY,
-    authTokenStorageKey: AUTH_TOKEN_STORAGE_KEY,
-    rememberedEmailStorageKey: REMEMBERED_EMAIL_STORAGE_KEY,
-    userApiBaseUrl: resolveUserApiBaseUrl(),
   });
   const { state } = sessionController;
+  const backend = createTikTokBackendClient({
+    baseUrl: options.backendApiBaseUrl,
+    clientKey: options.clientKey,
+    getToken: () => state.live.appToken,
+  });
   const playStateController = createPlayStateController({ state });
   let routerController!: RouterController;
   const renderController = createRenderController({
@@ -35,14 +36,6 @@ export function startAppController(options: AppControllerOptions): void {
     state,
     getActionContext,
     getCurrentRouteHash: () => routerController.getCurrentRouteHash(),
-  });
-  const liveDataController = createLiveDataController({
-    state,
-    storage: window.localStorage,
-    authTokenStorageKey: AUTH_TOKEN_STORAGE_KEY,
-    rememberedEmailStorageKey: REMEMBERED_EMAIL_STORAGE_KEY,
-    render: renderController.render,
-    recordBeat: sessionController.recordBeat,
   });
   routerController = createRouterController({
     getFallbackStage: playStateController.getFallbackStage,
@@ -55,22 +48,28 @@ export function startAppController(options: AppControllerOptions): void {
     appRoot: options.appRoot,
     state,
     getActionContext,
-    liveDataController,
     navigateToRoute: (route) => routerController.navigateToRoute(route),
     render: renderController.render,
   });
 
   routerController.start();
-  void liveDataController.start();
   void bootstrapRuntimeController({
     clientKey: options.clientKey,
+    backend,
     state,
     render: renderController.render,
+    syncRouteToState: () => routerController.navigateToCurrentState({ replace: true }),
     recordBeat: sessionController.recordBeat,
     navigationBarColor: CAT_NAV_BG,
+    devBypassAuth: options.devBypassAuth,
   });
 
   function getActionContext() {
-    return sessionController.createActionContext(() => routerController.navigateToCurrentState());
+    return sessionController.createActionContext(
+      () => routerController.navigateToCurrentState(),
+      (route) => routerController.navigateToRoute(route),
+      backend,
+      renderController.render,
+    );
   }
 }

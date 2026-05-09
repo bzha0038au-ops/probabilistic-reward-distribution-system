@@ -179,7 +179,7 @@ export const bindRequestObservability = (payload: {
 
 export const bindActorObservability = (payload: {
   userId: number;
-  role: 'user' | 'admin';
+  role: 'user' | 'admin' | 'tiktok';
 }) => {
   Sentry.setUser({
     id: String(payload.userId),

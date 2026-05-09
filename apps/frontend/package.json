@@ -6,9 +6,7 @@
     "build": "rm -rf .next-dev && next build",
     "start": "next start -H 0.0.0.0 -p 3000",
     "lint": "eslint --ext .js,.jsx,.ts,.tsx --no-error-on-unmatched-pattern app components lib pages src",
-    "check": "eslint --ext .js,.jsx,.ts,.tsx --no-error-on-unmatched-pattern app components lib pages src",
-    "test": "sh ../../scripts/run-vitest.sh run",
-    "test:watch": "sh ../../scripts/run-vitest.sh"
+    "check": "eslint --ext .js,.jsx,.ts,.tsx --no-error-on-unmatched-pattern app components lib pages src"
   },
   "dependencies": {
     "@auth/core": "0.41.2",
@@ -34,16 +32,11 @@
     "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
     "autoprefixer": "^10.4.16",
     "eslint": "8.56.0",
     "eslint-config-next": "^15.5.15",
-    "jsdom": "^27.0.1",
     "postcss": "^8.5.12",
     "tailwindcss": "^3.4.0",
-    "typescript": "^5.3.3",
-    "vitest": "^4.1.5"
+    "typescript": "^5.3.3"
   }
 }

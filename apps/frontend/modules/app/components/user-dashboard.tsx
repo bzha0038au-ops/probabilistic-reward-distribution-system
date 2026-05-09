@@ -10,7 +10,7 @@ import {
 import { useLocale, useTranslations } from "@/components/i18n-provider";
 import { RewardCenter } from "@/modules/app/components/reward-center";
 import { DashboardFeedbackNotice } from "./user-dashboard-domain-ui";
-import { UserDashboardAccountSection } from "./user-dashboard-account-section";
+import { UserDashboardMemberHome } from "./user-dashboard-member-home";
 import { userDashboardCopy } from "./user-dashboard-copy";
 import { UserDashboardProfilePage } from "./user-dashboard-profile-page";
 import { UserDashboardSecurityPage } from "./user-dashboard-security-page";
@@ -175,7 +175,7 @@ export function UserDashboard({
       ) : null}
 
       {showOverviewHub ? (
-        <UserDashboardAccountSection
+        <UserDashboardMemberHome
           copy={c}
           emailVerified={emailVerified}
           phoneVerified={phoneVerified}

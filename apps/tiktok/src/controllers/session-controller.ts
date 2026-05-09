@@ -1,5 +1,6 @@
-import type { AppState } from "../app-types";
+import type { AppRoute, AppState } from "../app-types";
 import type { PlayActionContext } from "../actions";
+import type { TikTokBackendClient } from "../tiktok-backend-client";
 import {
   createInitialAppStateWithLiveSeed,
   loadProgress,
@@ -10,26 +11,22 @@ interface SessionControllerOptions {
   clientKey: string;
   storage: Storage;
   storageKey: string;
-  authTokenStorageKey: string;
-  rememberedEmailStorageKey: string;
-  userApiBaseUrl: string;
 }
 
 export interface SessionController {
   state: AppState;
   recordBeat: (message: string) => void;
-  createActionContext: (navigateToCurrentState: () => void) => PlayActionContext;
+  createActionContext: (
+    navigateToCurrentState: () => void,
+    navigateToRoute: (route: AppRoute) => void,
+    backend: TikTokBackendClient,
+    render: () => void,
+  ) => PlayActionContext;
 }
 
 export function createSessionController(options: SessionControllerOptions): SessionController {
   const storedProgress = loadProgress(options.storage, options.storageKey);
-  const storedAuthToken = options.storage.getItem(options.authTokenStorageKey);
-  const rememberedEmail = options.storage.getItem(options.rememberedEmailStorageKey) ?? "";
-  const state = createInitialAppStateWithLiveSeed(options.clientKey, storedProgress, {
-    apiBaseUrl: options.userApiBaseUrl,
-    authToken: storedAuthToken,
-    rememberedEmail,
-  });
+  const state = createInitialAppStateWithLiveSeed(options.clientKey, storedProgress);
 
   const persistProgress = (): void => {
     persistStoredProgress(options.storage, options.storageKey, state);
@@ -46,10 +43,13 @@ export function createSessionController(options: SessionControllerOptions): Sess
   return {
     state,
     recordBeat,
-    createActionContext: (navigateToCurrentState) => ({
+    createActionContext: (navigateToCurrentState, navigateToRoute, backend, render) => ({
       state,
+      backend,
+      render,
       persistProgress,
       navigateToCurrentState,
+      navigateToRoute,
       recordBeat,
     }),
   };

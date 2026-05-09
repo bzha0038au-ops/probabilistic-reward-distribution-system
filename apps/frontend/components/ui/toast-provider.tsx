@@ -35,11 +35,11 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 const toneClassMap: Record<ToastTone, string> = {
   success:
-    'border-emerald-300/30 bg-emerald-400/12 text-emerald-50 shadow-[0_18px_60px_rgba(16,185,129,0.22)]',
+    'border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)] shadow-[0_18px_60px_var(--retro-soft-shadow-color)]',
   error:
-    'border-rose-300/30 bg-rose-400/12 text-rose-50 shadow-[0_18px_60px_rgba(244,63,94,0.22)]',
+    'border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)] text-[var(--retro-feedback-danger-text)] shadow-[0_18px_60px_var(--retro-soft-shadow-color)]',
   info:
-    'border-cyan-300/30 bg-cyan-400/12 text-cyan-50 shadow-[0_18px_60px_rgba(34,211,238,0.2)]',
+    'border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)] shadow-[0_18px_60px_var(--retro-soft-shadow-color)]',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -113,7 +113,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={() => dismissToast(toast.id)}
-                  className="rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 transition hover:bg-white/10 hover:text-white"
+                  className="rounded-full border border-[var(--landing-nav-control-border)] bg-[var(--landing-nav-control-bg)] px-2 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--landing-nav-control-text)] transition hover:border-[var(--landing-nav-control-hover-border)] hover:bg-[var(--landing-nav-control-hover-bg)] hover:text-[var(--landing-nav-link-hover-text)]"
                 >
                   Close
                 </button>

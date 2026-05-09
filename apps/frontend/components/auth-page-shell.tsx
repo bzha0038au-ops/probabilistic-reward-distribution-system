@@ -11,7 +11,7 @@ const copy = {
   en: {
     brand: "Prize Pool Engine",
     eyebrow: "Player Access",
-    title: "Wallet, rewards, tables, and security in one player console.",
+    title: "Wallet, rewards, tables, and security in one player hub.",
     description:
       "Use the same account to move between login, account recovery, legal acceptance, and the live reward-driven game product.",
     overviewTitle: "Access lane",
@@ -33,7 +33,7 @@ const copy = {
   "zh-CN": {
     brand: "奖池引擎",
     eyebrow: "玩家入口",
-    title: "把钱包、奖励、牌桌和账户安全收进同一个玩家控制台。",
+    title: "把钱包、奖励、牌桌和账户安全收进同一个玩家中心。",
     description:
       "登录、找回密码、邮箱验证和条款签署都走同一条账户路径，回到的也是同一个奖励驱动游戏产品。",
     overviewTitle: "进入路径",
@@ -60,9 +60,7 @@ export function AuthPageShell({ children }: { children: ReactNode }) {
   const metricIcons = [TbWallet, TbCards, TbShieldCheck];
 
   return (
-    <div className="min-h-app-screen overflow-hidden bg-[var(--retro-ivory)] text-[var(--retro-ink)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(97,88,255,0.12),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(184,75,9,0.12),transparent_32%)]" />
-
+    <div className="landing-shell user-auth-shell min-h-app-screen overflow-hidden text-[var(--user-shell-main-text)]">
       <div className="page-safe-x page-safe-y relative mx-auto flex min-h-app-screen w-full max-w-7xl flex-col">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-6 sm:pb-8">
           <Link
@@ -75,15 +73,15 @@ export function AuthPageShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-[rgba(15,17,31,0.14)] bg-white/86 px-4 py-2 text-sm font-semibold text-[var(--retro-ink)] shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)] transition hover:text-[var(--retro-orange)]"
+              className="user-shell-control inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
             >
               <TbHome2 className="h-4 w-4" />
               {c.home}
             </Link>
             <LocaleSwitcher
               buttonClassName="!rounded-full !border-2 !px-4"
-              activeButtonClassName="!border-[var(--retro-ink)] !bg-[var(--retro-gold)] !text-[var(--retro-ink)] !shadow-[3px_3px_0px_0px_rgba(15,17,31,0.94)]"
-              inactiveButtonClassName="!border-[rgba(15,17,31,0.18)] !bg-white/86 !text-[var(--retro-ink)] !shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)] hover:!text-[var(--retro-orange)]"
+              activeButtonClassName="user-shell-locale-active"
+              inactiveButtonClassName="user-shell-control hover:!text-[var(--landing-nav-link-hover-text)]"
             />
           </div>
         </div>
@@ -95,10 +93,10 @@ export function AuthPageShell({ children }: { children: ReactNode }) {
                 <TbRosetteDiscountCheck className="h-4 w-4" />
                 {c.eyebrow}
               </span>
-              <h1 className="mt-4 text-[3.1rem] font-semibold leading-[0.94] tracking-[-0.05em] text-slate-50">
+              <h1 className="mt-4 text-[3.1rem] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--retro-panel-dark-soft-text)]">
                 {c.title}
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-7 text-slate-300">
+              <p className="retro-panel-dark-soft-copy mt-4 max-w-xl text-base leading-7">
                 {c.description}
               </p>
 
@@ -106,15 +104,12 @@ export function AuthPageShell({ children }: { children: ReactNode }) {
                 {c.metrics.map((metric, index) => {
                   const Icon = metricIcons[index];
                   return (
-                  <div
-                    key={metric.label}
-                    className="rounded-[1.35rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-4 py-4"
-                  >
+                  <div key={metric.label} className="retro-panel-dark-soft rounded-[1.35rem] px-4 py-4">
                     <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--retro-gold)]">
                       <Icon className="h-4 w-4" />
                       {metric.label}
                     </p>
-                    <p className="mt-2 text-lg font-black tracking-[-0.03em] text-slate-50">
+                    <p className="mt-2 text-lg font-black tracking-[-0.03em] text-[var(--retro-panel-dark-soft-text)]">
                       {metric.value}
                     </p>
                   </div>
@@ -128,16 +123,13 @@ export function AuthPageShell({ children }: { children: ReactNode }) {
                 <TbChecklist className="h-4 w-4" />
                 {c.overviewTitle}
               </p>
-              <p className="mt-3 text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+              <p className="user-shell-muted-text mt-3 text-sm leading-6">
                 {c.overviewDescription}
               </p>
               <div className="mt-5 space-y-3">
                 {c.steps.map((step, index) => (
-                  <div
-                    key={step}
-                    className="flex items-start gap-3 rounded-[1.2rem] border border-[rgba(15,17,31,0.12)] bg-white/84 px-4 py-4"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[var(--retro-ink)] bg-[var(--retro-gold)] text-sm font-black text-[var(--retro-ink)]">
+                  <div key={step} className="user-shell-soft-panel flex items-start gap-3 rounded-[1.2rem] px-4 py-4">
+                    <span className="user-shell-tabbar-pill-active flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black">
                       {index + 1}
                     </span>
                     <p className="text-sm leading-6 text-[var(--retro-ink)]">

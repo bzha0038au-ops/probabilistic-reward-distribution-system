@@ -100,6 +100,11 @@ export function validateSessionSecrets() {
   const saasReportExportSecret = readSecret(
     "SAAS_REPORT_EXPORT_SIGNING_SECRET",
   );
+  const tiktokJwtSecret = readSecret("TIKTOK_JWT_SECRET");
+  const tiktokJwtSecretPrevious = readSecret("TIKTOK_JWT_SECRET_PREVIOUS");
+  const tiktokTokenEncryptionSecret = readSecret(
+    "TIKTOK_TOKEN_ENCRYPTION_SECRET",
+  );
   const activeSessionSecrets = [
     { name: "ADMIN_JWT_SECRET", value: adminSecret },
     {
@@ -110,6 +115,11 @@ export function validateSessionSecrets() {
     {
       name: "USER_JWT_SECRET_PREVIOUS",
       value: userPreviousSecret,
+    },
+    { name: "TIKTOK_JWT_SECRET", value: tiktokJwtSecret },
+    {
+      name: "TIKTOK_JWT_SECRET_PREVIOUS",
+      value: tiktokJwtSecretPrevious,
     },
   ].filter((secret) => secret.value);
 
@@ -171,6 +181,12 @@ export function validateSessionSecrets() {
       compareTo: candidate.value,
       compareName: candidate.name,
     });
+    assertDistinct({
+      candidate: tiktokTokenEncryptionSecret,
+      candidateName: "TIKTOK_TOKEN_ENCRYPTION_SECRET",
+      compareTo: candidate.value,
+      compareName: candidate.name,
+    });
   }
   assertDistinct({
     candidate: adminMfaBreakGlassSecret,
@@ -219,6 +235,24 @@ export function validateSessionSecrets() {
     candidateName: "SAAS_REPORT_EXPORT_SIGNING_SECRET",
     compareTo: webSecret,
     compareName: "AUTH_SECRET",
+  });
+  assertDistinct({
+    candidate: tiktokTokenEncryptionSecret,
+    candidateName: "TIKTOK_TOKEN_ENCRYPTION_SECRET",
+    compareTo: webSecret,
+    compareName: "AUTH_SECRET",
+  });
+  assertDistinct({
+    candidate: tiktokTokenEncryptionSecret,
+    candidateName: "TIKTOK_TOKEN_ENCRYPTION_SECRET",
+    compareTo: tiktokJwtSecret,
+    compareName: "TIKTOK_JWT_SECRET",
+  });
+  assertDistinct({
+    candidate: tiktokTokenEncryptionSecret,
+    candidateName: "TIKTOK_TOKEN_ENCRYPTION_SECRET",
+    compareTo: tiktokJwtSecretPrevious,
+    compareName: "TIKTOK_JWT_SECRET_PREVIOUS",
   });
   assertDistinct({
     candidate: saasReportExportSecret,

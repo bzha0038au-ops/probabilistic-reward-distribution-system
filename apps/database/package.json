@@ -13,8 +13,7 @@
     "package.json",
     "tsconfig.build.json",
     "tsconfig.json",
-    ".env.example",
-    "README.md"
+    ".env.example"
   ],
   "exports": {
     ".": "./src/index.ts",
@@ -37,6 +36,7 @@
     "drizzle-orm": "^0.45.2"
   },
   "devDependencies": {
+    "@types/node": "^24.9.1",
     "dotenv": "^17.3.1",
     "typescript": "^5.3.3"
   }

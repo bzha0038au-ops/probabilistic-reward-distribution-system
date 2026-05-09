@@ -4,18 +4,22 @@
   "type": "module",
   "dependencies": {
     "@reward/shared-types": "workspace:*",
-    "@reward/user-core": "workspace:*"
+    "@reward/user-core": "workspace:*",
+    "gsap": "^3.15.0",
+    "phaser": "^3.90.0"
   },
   "scripts": {
-    "dev": "vite --host localhost --port 3004",
+    "dev": "vite --host 0.0.0.0 --port 3004",
     "build": "vite build && node ./scripts/inline-entry-assets.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 4174",
     "check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "pnpm run check",
-    "minis:debug": "ttdx minis debug",
-    "minis:build": "pnpm run build && ttdx minis build"
+    "minis:debug": "pnpm run minigame:debug",
+    "minis:build": "pnpm run minigame:build",
+    "minigame:debug": "pnpm run build && node ./scripts/prepare-minigame-dist.mjs debug",
+    "minigame:build": "pnpm run build && node ./scripts/prepare-minigame-dist.mjs build"
   },
   "devDependencies": {
     "@tiktok-minis/cli": "^1.2.0",

@@ -55,7 +55,7 @@ export const STORY_STEPS: StoryStep[] = [
     body: "The company calls you slow. The city calls you late. The phone balance says $20.",
   },
   {
-    title: "Two hungry piglets",
+    title: "Two hungry cubs",
     body: "They do not ask for much. Just dinner. Just one parent who still has an answer.",
   },
   {
@@ -106,8 +106,8 @@ export const WALLET_ITEMS = [
 ];
 
 export const PROFILE_FACTS = [
-  "Species: pig",
-  "Build: a little too round for bad luck",
+  "Species: arabian hyena",
+  "Build: too tired to look dangerous, too dangerous to look harmless",
   "Occupation: unemployed",
   "Vice: believing the next click will save everything",
 ];

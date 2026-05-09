@@ -293,7 +293,7 @@ export function QuickEightPanel({
                       <CardTitle className="text-[2.4rem] tracking-[-0.05em] text-[var(--retro-orange)]">
                         {c.title}
                       </CardTitle>
-                      <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                      <CardDescription className="user-shell-muted-text text-sm leading-7">
                         {c.description}
                       </CardDescription>
                     </div>
@@ -330,10 +330,10 @@ export function QuickEightPanel({
               <GameSectionBlock tone="light" className="space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[rgba(15,17,31,0.48)]">
+                    <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.24em]">
                       {c.ticketSummary}
                     </p>
-                    <p className="mt-2 text-sm text-[rgba(15,17,31,0.68)]">
+                    <p className="user-shell-muted-text mt-2 text-sm">
                       {c.selectionHint}
                     </p>
                   </div>
@@ -462,13 +462,13 @@ export function QuickEightPanel({
                   <CardTitle className="text-[2.45rem] tracking-[-0.05em] text-[var(--retro-ink)]">
                     {result ? c.resultTitle : c.selectionLabel}
                   </CardTitle>
-                  <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                  <CardDescription className="user-shell-muted-text text-sm leading-7">
                     {result ? c.fairnessHint : c.drawArenaHint}
                   </CardDescription>
                 </div>
 
-                <div className="rounded-[1.4rem] border-2 border-[var(--retro-ink)] bg-white/84 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.18)]">
-                  <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+                <div className="user-shell-soft-panel rounded-[1.4rem] px-4 py-3">
+                  <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                     {c.fairnessTitle}
                   </p>
                   <p className="mt-2 text-sm font-semibold text-[var(--retro-ink)]">
@@ -564,10 +564,10 @@ export function QuickEightPanel({
               <CardContent className="space-y-5 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[rgba(15,17,31,0.48)]">
+                    <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.24em]">
                       {c.resultTitle}
                     </p>
-                    <p className="mt-2 text-sm text-[rgba(15,17,31,0.68)]">
+                    <p className="user-shell-muted-text mt-2 text-sm">
                       {result ? `${c.status}: ${formatRoundStatus(locale, result.status)}` : c.noResult}
                     </p>
                   </div>
@@ -582,7 +582,7 @@ export function QuickEightPanel({
                 </div>
 
                 <GameSectionBlock tone="light" className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[rgba(15,17,31,0.48)]">
+                  <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.24em]">
                     {c.selectedDeckTitle}
                   </p>
                   <div className="flex min-h-12 flex-wrap gap-2">
@@ -601,7 +601,7 @@ export function QuickEightPanel({
                 </GameSectionBlock>
 
                 <GameSectionBlock tone="light" className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[rgba(15,17,31,0.48)]">
+                  <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.24em]">
                     {c.drawnNumbers}
                   </p>
                   <div className="flex min-h-12 flex-wrap gap-2">
@@ -624,7 +624,7 @@ export function QuickEightPanel({
                 </GameSectionBlock>
 
                 <GameSectionBlock tone="light" className="space-y-3">
-                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[rgba(15,17,31,0.48)]">
+                  <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.24em]">
                     {c.matchedNumbers}
                   </p>
                   {result && result.matchedNumbers.length > 0 ? (

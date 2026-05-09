@@ -289,8 +289,8 @@ function CardFace(props: { card: HoldemCardView }) {
       className={cn(
         "flex h-24 w-16 flex-col justify-between rounded-[1.2rem] border-2 p-3 text-left shadow-[4px_4px_0px_0px_rgba(15,17,31,0.18)]",
         hidden
-          ? "border-[#202745] bg-[linear-gradient(180deg,rgba(17,23,45,0.98),rgba(9,11,27,1))] text-[var(--retro-gold)]"
-          : "border-[rgba(15,17,31,0.94)] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(246,240,234,0.98))] text-[var(--retro-ink)]",
+          ? "border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-gold)]"
+          : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-ink)]",
         !hidden && isRedSuit(props.card) ? "text-[var(--retro-red)]" : null,
       )}
     >
@@ -541,7 +541,7 @@ export function HoldemReplayDetail(props: {
     <div
       className={cn(
         "space-y-5",
-        isPage ? "" : "rounded-[1.65rem] border border-[rgba(15,17,31,0.12)] bg-white/58 p-1",
+        isPage ? "" : "rounded-[1.65rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-1",
       )}
     >
       <div className="grid gap-5 xl:grid-cols-[1.08fr,0.92fr]">
@@ -557,7 +557,7 @@ export function HoldemReplayDetail(props: {
                       {c.hand} #{replay.handNumber ?? "—"} ·{" "}
                       {getStageLabel(replay.stage, c)}
                     </h2>
-                    <p className="text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                    <p className="user-shell-muted-text text-sm leading-6">
                       {replay.tableName ?? "—"}
                     </p>
                   </div>
@@ -620,7 +620,7 @@ export function HoldemReplayDetail(props: {
                 {c.replayDispute}
               </p>
               <div className="space-y-2">
-                <h3 className="text-[1.7rem] font-semibold tracking-[-0.03em] text-slate-50">
+                <h3 className="text-[1.7rem] font-semibold tracking-[-0.03em] text-[var(--retro-panel-dark-soft-text)]">
                   {c.fairness}
                 </h3>
                 <p className="break-all font-mono text-sm leading-6 text-[var(--retro-gold)]">
@@ -633,8 +633,8 @@ export function HoldemReplayDetail(props: {
               <GameMetricTile
                 tone="dark"
                 label={c.replayRoundId}
-                value={
-                  <span className="break-all text-sm font-semibold text-slate-100">
+                  value={
+                  <span className="break-all text-sm font-semibold text-[var(--retro-panel-dark-soft-text)]">
                     {props.history.roundId}
                   </span>
                 }
@@ -651,7 +651,7 @@ export function HoldemReplayDetail(props: {
               />
             </div>
 
-            <p className="text-sm leading-6 text-slate-300">{c.replaySupportHint}</p>
+            <p className="user-shell-muted-text text-sm leading-6">{c.replaySupportHint}</p>
 
             {evidenceBundle ? (
               <GameSectionBlock className="space-y-4" tone="dark">
@@ -660,10 +660,10 @@ export function HoldemReplayDetail(props: {
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--retro-gold)]">
                       {c.bundleSummary}
                     </p>
-                    <p className="mt-2 text-base font-semibold text-slate-50">
+                    <p className="mt-2 text-base font-semibold text-[var(--retro-panel-dark-soft-text)]">
                       {evidenceBundle.summaryPage.title}
                     </p>
-                    <p className="mt-1 text-sm text-slate-300">
+                    <p className="user-shell-muted-text mt-1 text-sm">
                       {evidenceBundle.summaryPage.subtitle}
                     </p>
                   </div>
@@ -684,8 +684,8 @@ export function HoldemReplayDetail(props: {
                   <GameMetricTile
                     tone="dark"
                     label={c.bundleKeyId}
-                    value={
-                      <span className="break-all text-sm font-semibold text-slate-100">
+                      value={
+                      <span className="break-all text-sm font-semibold text-[var(--retro-panel-dark-soft-text)]">
                         {evidenceBundle.signature.keyId}
                       </span>
                     }
@@ -693,15 +693,15 @@ export function HoldemReplayDetail(props: {
                   <GameMetricTile
                     tone="dark"
                     label={c.bundleDigest}
-                    value={
-                      <span className="break-all text-sm font-semibold text-slate-100">
+                      value={
+                      <span className="break-all text-sm font-semibold text-[var(--retro-panel-dark-soft-text)]">
                         {evidenceBundle.signature.payloadDigest}
                       </span>
                     }
                   />
                 </div>
 
-                <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-[1.15rem] border border-white/10 bg-[rgba(7,10,23,0.78)] p-4 text-xs leading-6 text-slate-300">
+                <pre className="retro-panel-dark-soft overflow-x-auto whitespace-pre-wrap break-words rounded-[1.15rem] p-4 text-xs leading-6 text-[var(--user-shell-main-muted)]">
                   {evidenceBundle.summaryPage.markdown}
                 </pre>
               </GameSectionBlock>
@@ -730,7 +730,7 @@ export function HoldemReplayDetail(props: {
                       <CardFace key={`replay-board-${index}`} card={card} />
                     ))
                   ) : (
-                    <div className="rounded-[1.15rem] border border-dashed border-white/18 bg-[rgba(7,10,23,0.28)] px-4 py-6 text-sm text-slate-200">
+                    <div className="user-shell-dashed-panel rounded-[1.15rem] px-4 py-6 text-sm">
                       {c.stagePreflop}
                     </div>
                   )}
@@ -750,7 +750,7 @@ export function HoldemReplayDetail(props: {
                       <p className="mt-2 text-2xl font-black tracking-[-0.03em] text-[var(--retro-ink)]">
                         {formatAmount(pot.amount)}
                       </p>
-                      <p className="mt-2 text-sm text-[rgba(15,17,31,0.62)]">
+                      <p className="user-shell-muted-text mt-2 text-sm">
                         {c.replayRake}: {formatAmount(pot.rakeAmount)}
                       </p>
                       {pot.winnerSeatIndexes.length > 0 ? (
@@ -781,14 +781,14 @@ export function HoldemReplayDetail(props: {
                 {replay.participants.map((participant) => (
                   <div
                     key={`replay-participant-${participant.seatIndex}`}
-                    className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/84 p-4 shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)]"
+                    className="rounded-[1.35rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-4 shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)]"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <p className="font-semibold text-[var(--retro-ink)]">
                           {getReplaySeatLabel(replay, participant.seatIndex, c)}
                         </p>
-                        <p className="mt-1 text-sm text-[rgba(15,17,31,0.58)]">
+                        <p className="user-shell-muted-text mt-1 text-sm">
                           {participant.bestHandLabel ?? participant.lastAction ?? "—"}
                         </p>
                       </div>
@@ -855,7 +855,7 @@ export function HoldemReplayDetail(props: {
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                 {c.replayTimeline}
               </p>
-              <h3 className="text-[1.7rem] font-semibold tracking-[-0.03em] text-slate-50">
+              <h3 className="text-[1.7rem] font-semibold tracking-[-0.03em] text-[var(--retro-panel-dark-soft-text)]">
                 {c.replayTimeline}
               </h3>
             </div>
@@ -872,18 +872,18 @@ export function HoldemReplayDetail(props: {
                 return (
                   <div
                     key={`replay-event-${event.sequence}`}
-                    className="rounded-[1.35rem] border border-white/10 bg-[rgba(255,255,255,0.04)] p-4"
+                    className="retro-panel-dark-soft rounded-[1.35rem] p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-slate-50">
+                        <p className="font-semibold text-[var(--retro-panel-dark-soft-text)]">
                           {description.title}
                         </p>
-                        <p className="mt-1 text-sm text-slate-300">
+                        <p className="user-shell-muted-text mt-1 text-sm">
                           {description.detail || "—"}
                         </p>
                       </div>
-                      <div className="text-right text-xs text-slate-400">
+                      <div className="user-shell-muted-text text-right text-xs">
                         <p>#{event.sequence}</p>
                         <p>{formatReplayTimestamp(event.createdAt, resolvedLocale)}</p>
                       </div>

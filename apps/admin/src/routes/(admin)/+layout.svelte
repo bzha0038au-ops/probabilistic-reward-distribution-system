@@ -11,7 +11,7 @@
   } from "$lib/admin/access"
 
   interface Props {
-    children?: import("svelte").Snippet
+    children: import("svelte").Snippet
     data?: {
       admin?: { email?: string } | null
       adminScope?: AdminScopeId
@@ -1023,7 +1023,7 @@
     </aside>
 
     <main class="admin-content min-w-0 flex-1 pb-10">
-      {@render children?.()}
+      {@render children()}
     </main>
   </div>
 </div>

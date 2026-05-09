@@ -59,13 +59,13 @@ const formatPercent = (value: number) => `${Math.round(value * 100)}%`;
 const resolveMarketListStatusClasses = (status: PredictionMarketStatus) => {
   switch (status) {
     case 'open':
-      return 'retro-badge-gold';
+      return 'retro-badge retro-badge-gold border-none';
     case 'locked':
-      return 'border-none bg-[#fff2cf] text-[var(--retro-orange)]';
+      return 'retro-badge retro-badge-ink border-none';
     case 'resolved':
-      return 'border-none bg-[rgba(34,166,109,0.16)] text-[var(--retro-green)]';
+      return 'retro-badge retro-badge-green border-none';
     case 'cancelled':
-      return 'border-none bg-[rgba(227,74,60,0.14)] text-[var(--retro-red)]';
+      return 'retro-badge retro-badge-red border-none';
     default:
       return 'retro-badge-ink border-none';
   }
@@ -267,7 +267,7 @@ export function PredictionMarketsPage() {
               <h1 className="text-[2.8rem] font-semibold leading-[0.94] tracking-[-0.05em] text-[var(--retro-ink)] md:text-[4.1rem]">
                 {t('markets.title')}
               </h1>
-              <p className="max-w-3xl text-base leading-7 text-[rgba(15,17,31,0.72)]">
+              <p className="max-w-3xl text-base leading-7 text-[var(--user-shell-main-muted)]">
                 {t('markets.description')}
               </p>
             </div>
@@ -316,7 +316,7 @@ export function PredictionMarketsPage() {
       </Card>
 
       {error ? (
-        <Card className="rounded-[1.5rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] text-[var(--retro-ink)]">
+        <Card className="retro-feedback-danger rounded-[1.5rem]">
           <CardContent className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm leading-6" data-testid="markets-list-error" role="alert">
               {error}
@@ -330,7 +330,7 @@ export function PredictionMarketsPage() {
 
       {!markets && loading ? (
         <Card className="retro-panel rounded-[1.5rem] border-none">
-          <CardContent className="pt-6 text-sm text-[rgba(15,17,31,0.62)]">
+          <CardContent className="pt-6 text-sm text-[var(--user-shell-main-muted)]">
             {t('markets.loadingList')}
           </CardContent>
         </Card>
@@ -339,8 +339,8 @@ export function PredictionMarketsPage() {
       {markets && markets.length === 0 ? (
         <Card className="retro-panel rounded-[1.5rem] border-none">
           <CardHeader>
-            <CardTitle className="text-[var(--retro-ink)]">{t('markets.emptyTitle')}</CardTitle>
-            <CardDescription className="text-[rgba(15,17,31,0.62)]">
+            <CardTitle className="text-[var(--user-shell-main-text)]">{t('markets.emptyTitle')}</CardTitle>
+            <CardDescription className="text-[var(--user-shell-main-muted)]">
               {t('markets.emptyDescription')}
             </CardDescription>
           </CardHeader>
@@ -375,7 +375,7 @@ export function PredictionMarketsPage() {
                     className={cn(
                       'cursor-pointer rounded-[1.7rem] border-none transition-[transform,box-shadow]',
                       selected
-                        ? 'retro-panel-featured shadow-[8px_8px_0px_0px_rgba(255,213,61,0.92)]'
+                        ? 'retro-panel-featured shadow-[8px_8px_0px_0px_var(--retro-hard-shadow-color)]'
                         : 'retro-panel hover:-translate-y-1',
                     )}
                     data-testid={`market-summary-${market.id}`}
@@ -402,23 +402,23 @@ export function PredictionMarketsPage() {
                             >
                               {formatMarketStatus(market.status, t)}
                             </Badge>
-                            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[rgba(15,17,31,0.46)]">
+                            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--user-shell-main-muted)]">
                               {market.roundKey}
                             </span>
                             {market.tags.slice(0, 2).map((tag) => (
                               <span
                                 key={tag}
-                                className="rounded-full border border-[rgba(15,17,31,0.12)] bg-white/84 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[rgba(15,17,31,0.56)]"
+                                className="rounded-full border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--user-shell-main-muted)]"
                               >
                                 {tag}
                               </span>
                             ))}
                           </div>
                           <div className="space-y-2">
-                            <h3 className="text-[1.75rem] font-semibold leading-tight text-[var(--retro-ink)]">
+                            <h3 className="text-[1.75rem] font-semibold leading-tight text-[var(--user-shell-main-text)]">
                               {market.title}
                             </h3>
-                            <p className="max-w-3xl text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                            <p className="max-w-3xl text-sm leading-6 text-[var(--user-shell-main-muted)]">
                               {market.description?.trim() || t('markets.noDescription')}
                             </p>
                           </div>
@@ -428,7 +428,7 @@ export function PredictionMarketsPage() {
                           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--retro-orange)]">
                             {t('markets.totalPool')}
                           </p>
-                          <p className="mt-2 text-2xl font-semibold text-[var(--retro-ink)]">
+                          <p className="mt-2 text-2xl font-semibold text-[var(--user-shell-main-text)]">
                             {formatMarketAmount(locale, market.totalPoolAmount)}
                           </p>
                         </div>
@@ -444,7 +444,7 @@ export function PredictionMarketsPage() {
                           return (
                             <div
                               key={pool.outcomeKey}
-                              className="relative overflow-hidden rounded-[1.2rem] border border-[rgba(15,17,31,0.14)] bg-white/84 px-4 py-4"
+                              className="relative overflow-hidden rounded-[1.2rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-4 py-4"
                             >
                               <div
                                 className={cn(
@@ -457,10 +457,10 @@ export function PredictionMarketsPage() {
                               />
                               <div className="relative flex items-center justify-between gap-3">
                                 <div>
-                                  <p className="text-sm font-black uppercase tracking-[0.16em] text-[var(--retro-ink)]">
+                                  <p className="text-sm font-black uppercase tracking-[0.16em] text-[var(--user-shell-main-text)]">
                                     {pool.label}
                                   </p>
-                                  <p className="mt-1 text-xs text-[rgba(15,17,31,0.54)]">
+                                  <p className="mt-1 text-xs text-[var(--user-shell-main-muted)]">
                                     {t('markets.positionCountValue', {
                                       count: pool.positionCount,
                                     })}
@@ -475,7 +475,7 @@ export function PredictionMarketsPage() {
                         })}
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(15,17,31,0.12)] pt-4 text-sm text-[rgba(15,17,31,0.58)]">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--retro-feedback-neutral-border)] pt-4 text-sm text-[var(--user-shell-main-muted)]">
                         <span>
                           {t('markets.locksAt')}: {formatMarketDateTime(locale, market.locksAt, t('markets.unknownTime'))}
                         </span>
@@ -495,9 +495,9 @@ export function PredictionMarketsPage() {
             >
               <div className="pointer-events-none absolute inset-0 retro-dot-overlay opacity-18" />
               <CardContent className="relative space-y-5 p-5 md:p-6">
-                <div className="space-y-3 border-b border-[rgba(15,17,31,0.12)] pb-5">
+                <div className="space-y-3 border-b border-[var(--retro-feedback-neutral-border)] pb-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-[rgba(15,17,31,0.12)] bg-white/88 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.54)]">
+                    <span className="rounded-full border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[var(--user-shell-main-muted)]">
                       {selectedMarket.roundKey}
                     </span>
                     <Badge
@@ -511,39 +511,39 @@ export function PredictionMarketsPage() {
                     </Badge>
                   </div>
                   <div className="space-y-2">
-                    <h2 className="text-[2rem] font-semibold leading-tight text-[var(--retro-ink)]">
+                    <h2 className="text-[2rem] font-semibold leading-tight text-[var(--user-shell-main-text)]">
                       {selectedMarket.title}
                     </h2>
-                    <p className="text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                    <p className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                       {selectedMarket.description?.trim() || t('markets.noDescription')}
                     </p>
                   </div>
-                  <div className="grid gap-3 text-sm text-[rgba(15,17,31,0.64)]">
+                  <div className="grid gap-3 text-sm text-[var(--user-shell-main-muted)]">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--retro-orange)]">
                         {t('markets.resolutionSourceLabel')}
                       </p>
-                      <p className="mt-1 text-[var(--retro-ink)]">{selectedMarket.sourceOfTruth}</p>
+                      <p className="mt-1 text-[var(--user-shell-main-text)]">{selectedMarket.sourceOfTruth}</p>
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--retro-orange)]">
                         {t('markets.rulesLabel')}
                       </p>
-                      <p className="mt-1 text-[var(--retro-ink)]">{selectedMarket.resolutionRules}</p>
+                      <p className="mt-1 text-[var(--user-shell-main-text)]">{selectedMarket.resolutionRules}</p>
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-4 rounded-[1.45rem] border border-[rgba(15,17,31,0.12)] bg-white/76 p-4">
+                <div className="space-y-4 rounded-[1.45rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.54)]">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--user-shell-main-muted)]">
                       {t('markets.probabilityBoard')}
                     </p>
                     <p className="text-2xl font-semibold text-[var(--retro-orange)]">
                       {formatPercent(selectedPoolShare)}
                     </p>
                   </div>
-                  <div className="flex h-40 items-end gap-2 rounded-[1.1rem] border border-[rgba(15,17,31,0.1)] bg-[rgba(255,255,255,0.9)] px-3 pb-3 pt-8">
+                  <div className="flex h-40 items-end gap-2 rounded-[1.1rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-field-bg-color)] px-3 pb-3 pt-8">
                     {probabilityBars.map((bar, index) => (
                       <div
                         key={`${selectedMarket.id}-${index}`}
@@ -556,10 +556,10 @@ export function PredictionMarketsPage() {
 
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <p className="text-base font-semibold text-[var(--retro-ink)]">
+                    <p className="text-base font-semibold text-[var(--user-shell-main-text)]">
                       {t('markets.tradePreviewTitle')}
                     </p>
-                    <p className="text-sm leading-6 text-[rgba(15,17,31,0.66)]">
+                    <p className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                       {t('markets.tradePreviewDescription')}
                     </p>
                   </div>
@@ -579,8 +579,8 @@ export function PredictionMarketsPage() {
                           className={cn(
                             'rounded-[1.1rem] border-2 px-4 py-4 text-left transition-[transform,border-color,box-shadow,background-color]',
                             active
-                              ? 'border-[var(--retro-ink)] bg-[var(--retro-orange)] text-[var(--retro-ivory)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.94)]'
-                              : 'border-[rgba(15,17,31,0.14)] bg-white/88 text-[var(--retro-ink)] hover:border-[var(--retro-orange)]',
+                              ? 'border-[var(--retro-ink)] bg-[var(--retro-orange)] text-[var(--retro-ivory)] shadow-[4px_4px_0px_0px_var(--retro-hard-shadow-color)]'
+                              : 'border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-field-bg-color)] text-[var(--user-shell-main-text)] hover:border-[var(--retro-orange)]',
                           )}
                           onClick={() => setSelectedOutcomeKey(pool.outcomeKey)}
                           data-testid={`market-outcome-preview-${pool.outcomeKey}`}
@@ -596,7 +596,7 @@ export function PredictionMarketsPage() {
                           <p
                             className={cn(
                               'mt-2 text-xs',
-                              active ? 'text-[rgba(255,250,241,0.78)]' : 'text-[rgba(15,17,31,0.54)]',
+                              active ? 'text-[rgba(255,250,241,0.78)]' : 'text-[var(--user-shell-main-muted)]',
                             )}
                           >
                             {formatMarketAmount(locale, pool.totalStakeAmount)}
@@ -606,8 +606,8 @@ export function PredictionMarketsPage() {
                     })}
                   </div>
 
-                  <div className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/82 p-4">
-                    <label className="text-xs font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.54)]">
+                  <div className="rounded-[1.35rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-4">
+                    <label className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--user-shell-main-muted)]">
                       {t('markets.previewStakeLabel')}
                     </label>
                     <div className="mt-3">
@@ -618,16 +618,16 @@ export function PredictionMarketsPage() {
                         className="retro-field h-12"
                       />
                     </div>
-                    <div className="mt-4 space-y-2 text-sm text-[rgba(15,17,31,0.66)]">
+                    <div className="mt-4 space-y-2 text-sm text-[var(--user-shell-main-muted)]">
                       <div className="flex items-center justify-between gap-3">
                         <span>{t('markets.impliedPriceLabel')}</span>
-                        <span className="font-semibold text-[var(--retro-ink)]">
+                        <span className="font-semibold text-[var(--user-shell-main-text)]">
                           {Math.round(tradeEstimate.impliedPrice * 100)}c
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-3">
                         <span>{t('markets.estimateSharesLabel')}</span>
-                        <span className="font-semibold text-[var(--retro-ink)]">
+                        <span className="font-semibold text-[var(--user-shell-main-text)]">
                           {formatMarketAmount(locale, tradeEstimate.estimatedShares)} {selectedPool?.label}
                         </span>
                       </div>

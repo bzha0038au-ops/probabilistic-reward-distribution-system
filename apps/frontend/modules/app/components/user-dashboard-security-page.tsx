@@ -88,10 +88,9 @@ export function UserDashboardSecurityPage({
 
   return (
     <div className="space-y-6">
-      <Card className="retro-panel-featured overflow-hidden rounded-[1.95rem] border-none">
-        <CardContent className="retro-ivory-surface relative overflow-hidden px-6 py-7 md:px-8 md:py-8">
-          <div className="absolute inset-0 retro-dot-overlay opacity-25" />
-          <div className="absolute inset-y-0 right-0 hidden w-32 bg-gradient-to-r from-transparent via-[rgba(97,88,255,0.08)] to-[rgba(97,88,255,0.16)] xl:block" />
+        <Card className="retro-panel-featured overflow-hidden rounded-[1.95rem] border-none">
+          <CardContent className="retro-ivory-surface relative overflow-hidden px-6 py-7 md:px-8 md:py-8">
+            <div className="absolute inset-0 retro-dot-overlay opacity-25" />
 
           <div className="relative space-y-6">
             <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
@@ -103,14 +102,14 @@ export function UserDashboardSecurityPage({
                   <CardTitle className="text-[clamp(2.9rem,6vw,5.2rem)] font-black tracking-[-0.06em] text-[var(--retro-orange)]">
                     {c.securityHeroTitle}
                   </CardTitle>
-                  <CardDescription className="max-w-3xl text-base leading-8 text-[rgba(15,17,31,0.72)]">
+                  <CardDescription className="user-shell-muted-text max-w-3xl text-base leading-8">
                     {c.securityHeroDescription}
                   </CardDescription>
                 </div>
               </div>
 
-              <div className="rounded-[1.5rem] border-2 border-[var(--retro-ink)] bg-white/82 px-5 py-4 shadow-[6px_6px_0px_0px_rgba(15,17,31,0.94)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card-strong rounded-[1.5rem] px-5 py-4">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.securitySummaryLevel}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-ink)]">
@@ -120,24 +119,24 @@ export function UserDashboardSecurityPage({
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.securitySummaryChecks}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-orange)]">
                   {activeCheckpoints}/2
                 </p>
               </div>
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.securitySummarySessions}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-violet)]">
                   {activeSessionCount}
                 </p>
               </div>
-              <div className="rounded-[1.25rem] border border-[rgba(15,17,31,0.12)] bg-white/82 px-4 py-3 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
-                <p className="text-[0.68rem] font-black uppercase tracking-[0.22em] text-[rgba(15,17,31,0.54)]">
+              <div className="user-shell-summary-card rounded-[1.25rem] px-4 py-3">
+                <p className="user-shell-muted-text text-[0.68rem] font-black uppercase tracking-[0.22em]">
                   {c.securitySummaryAccess}
                 </p>
                 <p className="mt-2 text-2xl font-black tracking-[-0.04em] text-[var(--retro-ink)]">
@@ -157,7 +156,7 @@ export function UserDashboardSecurityPage({
                 <CardTitle className="text-[2rem] tracking-[-0.04em] text-[var(--retro-ink)]">
                   {c.securityIdentityTitle}
                 </CardTitle>
-                <CardDescription className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                <CardDescription className="user-shell-muted-text max-w-2xl text-sm leading-7">
                   {c.securityIdentityDescription}
                 </CardDescription>
               </div>
@@ -170,10 +169,10 @@ export function UserDashboardSecurityPage({
           <CardContent className="space-y-5">
             <div
               className={cn(
-                'rounded-[1.5rem] border-2 bg-white/78 p-5',
+                'rounded-[1.5rem] p-5',
                 emailVerified
-                  ? 'border-[rgba(15,17,31,0.14)]'
-                  : 'border-[var(--retro-orange)]',
+                  ? 'user-shell-summary-card'
+                  : 'retro-feedback-warning',
               )}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -181,7 +180,7 @@ export function UserDashboardSecurityPage({
                   <p className="text-[1.7rem] font-black tracking-[-0.04em] text-[var(--retro-ink)]">
                     {c.securityEmailStepTitle}
                   </p>
-                  <p className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.66)]">
+                  <p className="user-shell-muted-text max-w-2xl text-sm leading-7">
                     {c.securityEmailStepDescription}
                   </p>
                 </div>
@@ -206,7 +205,7 @@ export function UserDashboardSecurityPage({
                 >
                   {controller.emailSubmitting ? t('common.loading') : c.sendEmail}
                 </Button>
-                <p className="text-sm text-[rgba(15,17,31,0.62)]">
+                <p className="user-shell-muted-text text-sm">
                   {emailVerified ? c.drawUnlocked : c.drawLocked}
                 </p>
               </div>
@@ -214,15 +213,15 @@ export function UserDashboardSecurityPage({
 
             <div
               className={cn(
-                'rounded-[1.5rem] border-2 p-5 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]',
+                'rounded-[1.5rem] p-5',
                 phoneVerified
-                  ? 'border-[rgba(15,17,31,0.14)] bg-white/78'
-                  : 'border-[var(--retro-orange)] bg-[linear-gradient(180deg,rgba(255,241,232,0.96),rgba(255,228,210,0.88))]',
+                  ? 'user-shell-summary-card'
+                  : 'retro-feedback-info',
               )}
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[1.7rem] font-black tracking-[-0.04em] text-[var(--retro-orange)]">
+                  <p className="text-[1.7rem] font-black tracking-[-0.04em] text-[var(--retro-ink)]">
                     {c.securityPhoneStepTitle}
                   </p>
                   <Badge
@@ -236,7 +235,7 @@ export function UserDashboardSecurityPage({
                     {phoneVerified ? c.phoneVerified : c.phonePending}
                   </Badge>
                 </div>
-                <p className="max-w-2xl text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                <p className="user-shell-muted-text max-w-2xl text-sm leading-7">
                   {c.securityPhoneStepDescription}
                 </p>
               </div>
@@ -299,13 +298,13 @@ export function UserDashboardSecurityPage({
               )}
             </div>
 
-            <div className="rounded-[1.35rem] border border-[rgba(15,17,31,0.12)] bg-white/82 p-4 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.08)]">
+            <div className="user-shell-soft-panel rounded-[1.35rem] p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
                   <p className="text-base font-semibold text-[var(--retro-ink)]">
                     {c.verificationRouteTitle}
                   </p>
-                  <p className="text-sm leading-6 text-[rgba(15,17,31,0.62)]">
+                  <p className="user-shell-muted-text text-sm leading-6">
                     {c.securityVerificationRouteDescription}
                   </p>
                 </div>
@@ -325,7 +324,7 @@ export function UserDashboardSecurityPage({
                   <CardTitle className="text-[1.9rem] tracking-[-0.03em] text-[var(--retro-ink)]">
                     {c.securityDefenseTitle}
                   </CardTitle>
-                  <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                  <CardDescription className="user-shell-muted-text text-sm leading-7">
                     {c.securityDefenseDescription}
                   </CardDescription>
                 </div>
@@ -341,12 +340,12 @@ export function UserDashboardSecurityPage({
             </CardHeader>
 
             <CardContent className="space-y-4">
-              <div className="flex items-center justify-between gap-3 border-b border-[rgba(15,17,31,0.12)] pb-4">
+              <div className="user-shell-divider flex items-center justify-between gap-3 border-b pb-4">
                 <div>
                   <p className="text-lg font-semibold text-[var(--retro-ink)]">
                     {c.securityDefenseEmail}
                   </p>
-                  <p className="mt-1 text-sm text-[rgba(15,17,31,0.62)]">
+                  <p className="user-shell-muted-text mt-1 text-sm">
                     {emailVerified ? c.emailVerified : c.emailPending}
                   </p>
                 </div>
@@ -361,12 +360,12 @@ export function UserDashboardSecurityPage({
                 </Badge>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-b border-[rgba(15,17,31,0.12)] pb-4">
+              <div className="user-shell-divider flex items-center justify-between gap-3 border-b pb-4">
                 <div>
                   <p className="text-lg font-semibold text-[var(--retro-ink)]">
                     {c.securityDefensePhone}
                   </p>
-                  <p className="mt-1 text-sm text-[rgba(15,17,31,0.62)]">
+                  <p className="user-shell-muted-text mt-1 text-sm">
                     {phoneVerified ? c.phoneVerified : c.phonePending}
                   </p>
                 </div>
@@ -386,7 +385,7 @@ export function UserDashboardSecurityPage({
                   <p className="text-lg font-semibold text-[var(--retro-ink)]">
                     {c.securityDefenseSessions}
                   </p>
-                  <p className="mt-1 text-sm text-[rgba(15,17,31,0.62)]">
+                  <p className="user-shell-muted-text mt-1 text-sm">
                     {activeSessionCount} · {c.securityDefenseExpires}{' '}
                     {formatDateTime(controller.currentSession.expiresAt)}
                   </p>
@@ -398,15 +397,14 @@ export function UserDashboardSecurityPage({
             </CardContent>
           </Card>
 
-          <Card className="retro-panel-dark relative overflow-hidden rounded-[1.85rem] border-none">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,213,61,0.18),transparent_22%),radial-gradient(circle_at_bottom_left,rgba(97,88,255,0.22),transparent_28%)]" />
+          <Card className="retro-panel-dark-soft rounded-[1.85rem] border-none">
             <CardContent className="relative space-y-5 p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-2">
-                  <p className="text-[1.9rem] font-black tracking-[-0.03em] text-white">
+                  <p className="text-[1.9rem] font-black tracking-[-0.03em] text-[var(--retro-panel-dark-soft-text)]">
                     {c.securityGuardTitle}
                   </p>
-                  <p className="max-w-xl text-sm leading-7 text-slate-300">
+                  <p className="retro-panel-dark-soft-copy max-w-xl text-sm leading-7">
                     {c.securityGuardDescription}
                   </p>
                 </div>
@@ -416,27 +414,27 @@ export function UserDashboardSecurityPage({
               </div>
 
               <div className="grid gap-3">
-                <div className="rounded-[1.15rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-4 py-3 text-sm text-slate-100">
+                <div className="retro-panel-dark-soft rounded-[1.15rem] px-4 py-3 text-sm">
                   {c.securityGuardEmail}
                 </div>
-                <div className="rounded-[1.15rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-4 py-3 text-sm text-slate-100">
+                <div className="retro-panel-dark-soft rounded-[1.15rem] px-4 py-3 text-sm">
                   {c.securityGuardPhone}
                 </div>
-                <div className="rounded-[1.15rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-4 py-3 text-sm text-slate-100">
+                <div className="retro-panel-dark-soft rounded-[1.15rem] px-4 py-3 text-sm">
                   {c.securityGuardSessions}
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <div className="rounded-[1.7rem] border-2 border-dashed border-[var(--retro-red)] bg-[#fff4ef] px-5 py-5">
+          <DashboardFeedbackNotice tone="danger" className="rounded-[1.7rem] px-5 py-5">
             <p className="text-[0.8rem] font-black uppercase tracking-[0.22em] text-[var(--retro-red)]">
               {c.securityRiskTitle}
             </p>
-            <p className="mt-3 text-sm leading-7 text-[rgba(15,17,31,0.72)]">
+            <p className="mt-3 text-sm leading-7 text-current">
               {c.securityRiskDescription}
             </p>
-          </div>
+          </DashboardFeedbackNotice>
         </div>
       </div>
 
@@ -447,7 +445,7 @@ export function UserDashboardSecurityPage({
               <CardTitle className="text-[1.9rem] tracking-[-0.03em] text-[var(--retro-ink)]">
                 {c.sessionsTitle}
               </CardTitle>
-              <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+              <CardDescription className="user-shell-muted-text text-sm leading-7">
                 {c.sessionsDescription}
               </CardDescription>
             </div>
@@ -518,7 +516,7 @@ export function UserDashboardSecurityPage({
           />
 
           {otherSessions.length === 0 ? (
-            <div className="rounded-[1.35rem] border border-dashed border-[rgba(15,17,31,0.16)] bg-white/74 px-4 py-5 text-sm leading-7 text-[rgba(15,17,31,0.62)]">
+            <div className="user-shell-dashed-panel rounded-[1.35rem] px-4 py-5 text-sm leading-7">
               {c.noSessions}
             </div>
           ) : (

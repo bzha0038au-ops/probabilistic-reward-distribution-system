@@ -1,28 +1,23 @@
 'use client';
 
+import type { CSSProperties } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
 import type { IconType } from 'react-icons';
 import {
-  TbChevronLeft,
-  TbChevronRight,
-  TbCards,
-  TbChartDonut,
-  TbGiftFilled,
-  TbHash,
-  TbId,
+  TbArrowRight,
+  TbEye,
+  TbHeart,
+  TbLock,
   TbShieldCheck,
-  TbSparkles,
+  TbTrophy,
   TbUsers,
-  TbWallet,
+  TbWorld,
 } from 'react-icons/tb';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { UserDashboardCopy } from './user-dashboard-copy';
-import { GameplayRouteCard } from './user-dashboard-route-card';
 
 type Translate = (key: string) => string;
 
@@ -42,24 +37,206 @@ type ActivitySlide = {
   primaryLabel: string;
   secondaryHref: string;
   secondaryLabel: string;
-  accent: 'orange' | 'violet' | 'gold' | 'green';
-  icon: IconType;
-  badges: Array<{
-    label: string;
-    tone: 'gold' | 'green' | 'violet' | 'ink';
-  }>;
-  signals: Array<{
-    label: string;
-    value: string;
-  }>;
 };
 
-function OverviewActivitySlider({
+type ShowcaseGame = {
+  href: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  accent: 'violet' | 'gold' | 'plum';
+  desktopArtwork: string;
+  mobileArtwork: string;
+};
+
+type HomeMetric = {
+  icon: IconType;
+  value: string;
+  label: string;
+};
+
+type TrustPillar = {
+  icon: IconType;
+  title: string;
+  description: string;
+};
+
+function RewardPulseChart({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 260 112"
+      aria-hidden="true"
+      className={cn('h-28 w-full', className)}
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id="reward-pulse-line" x1="0%" x2="100%" y1="0%" y2="0%">
+          <stop offset="0%" stopColor="var(--home-overview-pulse-start)" />
+          <stop offset="100%" stopColor="var(--home-overview-pulse-end)" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 98C20 95 28 89 42 90C56 91 69 70 83 73C96 75 112 59 127 62C142 64 155 41 169 47C183 52 193 31 205 36C219 42 233 22 260 8"
+        fill="none"
+        stroke="url(#reward-pulse-line)"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="6"
+      />
+      <path
+        d="M0 104C24 99 38 97 55 92C72 88 95 71 111 74C127 77 147 53 165 55C183 58 205 34 260 12V112H0Z"
+        fill="url(#reward-pulse-line)"
+        opacity="0.18"
+      />
+    </svg>
+  );
+}
+
+function DesktopGameCard({ game }: { game: ShowcaseGame }) {
+  const isGold = game.accent === 'gold';
+  const accentStyles = {
+    borderColor: isGold
+      ? 'var(--home-overview-card-gold-border)'
+      : 'var(--home-overview-card-dark-border)',
+  } satisfies CSSProperties;
+  const overlayStyles = {
+    background: isGold
+      ? 'var(--home-overview-card-gold-overlay)'
+      : 'var(--home-overview-card-dark-overlay)',
+  } satisfies CSSProperties;
+  const fadeStyles = {
+    background: isGold
+      ? 'var(--home-overview-card-gold-fade)'
+      : 'var(--home-overview-card-dark-fade)',
+  } satisfies CSSProperties;
+  const eyebrowStyles = {
+    color: isGold
+      ? 'var(--home-overview-card-gold-eyebrow)'
+      : 'var(--home-overview-card-dark-eyebrow)',
+  } satisfies CSSProperties;
+  const titleStyles = {
+    color: isGold
+      ? 'var(--home-overview-card-gold-title)'
+      : 'var(--home-overview-card-dark-title)',
+  } satisfies CSSProperties;
+  const descriptionStyles = {
+    color: isGold
+      ? 'var(--home-overview-card-gold-copy)'
+      : 'var(--home-overview-card-dark-copy)',
+  } satisfies CSSProperties;
+
+  return (
+    <Link
+      href={game.href}
+      className="home-overview-card-frame group relative min-h-[18rem] overflow-hidden rounded-[1.45rem] border-2 transition-transform hover:translate-x-[2px] hover:translate-y-[2px]"
+      style={accentStyles}
+    >
+      <Image
+        src={game.desktopArtwork}
+        alt={game.title}
+        fill
+        sizes="(min-width: 1280px) 30vw, 33vw"
+        className="object-cover object-center"
+      />
+      <div className="absolute inset-0" style={overlayStyles} />
+      <div className="absolute inset-y-0 left-0 w-[63%]" style={fadeStyles} />
+      <div className="relative flex h-full flex-col justify-between p-5">
+        <div>
+          <p className="text-[0.72rem] font-black uppercase tracking-[0.16em]" style={eyebrowStyles}>
+            {game.subtitle}
+          </p>
+          <h3
+            className="mt-2 max-w-[9ch] text-[2rem] font-black uppercase leading-[0.9] tracking-[-0.05em]"
+            style={titleStyles}
+          >
+            {game.title}
+          </h3>
+          <p className="mt-4 max-w-[12rem] text-lg leading-7" style={descriptionStyles}>
+            {game.description}
+          </p>
+        </div>
+
+        <span
+          aria-hidden="true"
+          className="home-overview-card-arrow absolute bottom-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full group-hover:translate-x-[2px] group-hover:translate-y-[2px]"
+        >
+          <TbArrowRight className="h-5 w-5" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function MobileGameCard({ game }: { game: ShowcaseGame }) {
+  const isGold = game.accent === 'gold';
+  const cardStyles = {
+    borderColor: isGold
+      ? 'var(--home-overview-mobile-gold-border)'
+      : 'var(--home-overview-mobile-dark-border)',
+    backgroundColor: isGold
+      ? 'var(--home-overview-mobile-gold-bg)'
+      : 'var(--home-overview-mobile-dark-bg)',
+  } satisfies CSSProperties;
+  const fadeStyles = {
+    background: isGold
+      ? 'var(--home-overview-mobile-gold-fade)'
+      : 'var(--home-overview-mobile-dark-fade)',
+  } satisfies CSSProperties;
+
+  return (
+    <Link
+      href={game.href}
+      className="home-overview-card-frame group relative block min-h-[9.8rem] overflow-hidden rounded-[1.2rem] border transition-transform hover:translate-x-[2px] hover:translate-y-[2px]"
+      style={cardStyles}
+    >
+      <div className="absolute inset-y-0 left-0 w-[44%] overflow-hidden">
+        <Image
+          src={game.mobileArtwork}
+          alt={game.title}
+          fill
+          sizes="(max-width: 640px) 45vw, 260px"
+          className="object-cover object-left"
+        />
+      </div>
+      <div className="absolute inset-y-0 left-[31%] w-[22%]" style={fadeStyles} />
+      <div className="relative flex h-full items-center justify-between gap-3 p-3.5 pl-[42%]">
+        <div className="min-w-0 flex-1">
+          <p
+            className="text-[0.68rem] font-black uppercase tracking-[0.16em]"
+            style={{ color: 'var(--home-overview-mobile-eyebrow)' }}
+          >
+            {game.subtitle}
+          </p>
+          <h3
+            className="mt-2 text-[1.55rem] font-black uppercase leading-[0.92] tracking-[-0.05em]"
+            style={{ color: 'var(--home-overview-inverse-text)' }}
+          >
+            {game.title}
+          </h3>
+          <p
+            className="mt-2.5 max-w-[11.25rem] text-[0.9rem] leading-5"
+            style={{ color: 'var(--home-overview-mobile-copy)' }}
+          >
+            {game.description}
+          </p>
+        </div>
+
+        <span
+          aria-hidden="true"
+          className="home-overview-card-arrow inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full group-hover:translate-x-[2px] group-hover:translate-y-[2px]"
+          style={{ background: 'var(--home-overview-mobile-arrow-bg)' }}
+        >
+          <TbArrowRight className="h-5 w-5" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function UserDashboardAccountSection({
   copy: c,
-  emailVerified,
-  phoneVerified,
-  t,
-}: Pick<UserDashboardAccountSectionProps, 'copy' | 'emailVerified' | 'phoneVerified' | 't'>) {
+  showGameplayRoutes,
+}: UserDashboardAccountSectionProps) {
   const slides: ActivitySlide[] = [
     {
       eyebrow: c.overviewHeroEyebrow,
@@ -69,18 +246,6 @@ function OverviewActivitySlider({
       primaryLabel: c.overviewHeroPrimary,
       secondaryHref: '/app/rewards',
       secondaryLabel: c.overviewHeroSecondary,
-      accent: 'gold',
-      icon: TbChartDonut,
-      badges: [
-        { label: emailVerified ? c.drawUnlocked : c.emailPending, tone: 'gold' },
-        { label: phoneVerified ? c.phoneVerified : c.phonePending, tone: phoneVerified ? 'green' : 'violet' },
-        { label: c.fairnessStatus, tone: 'ink' },
-      ],
-      signals: [
-        { label: c.marketsTitle, value: c.marketsStatus },
-        { label: c.rewardsRouteTitle, value: c.rewardsRouteStatus },
-        { label: t('app.navFairness'), value: c.fairnessStatus },
-      ],
     },
     {
       eyebrow: c.overviewRewardsEyebrow,
@@ -88,20 +253,8 @@ function OverviewActivitySlider({
       description: c.overviewRewardsDescription,
       primaryHref: '/app/rewards',
       primaryLabel: c.overviewRewardsPrimary,
-      secondaryHref: '/app/slot',
+      secondaryHref: '/app/gacha',
       secondaryLabel: c.overviewRewardsSecondary,
-      accent: 'orange',
-      icon: TbGiftFilled,
-      badges: [
-        { label: c.rewardsRouteStatus, tone: 'gold' },
-        { label: c.walletRouteStatus, tone: 'green' },
-        { label: c.riskHigh, tone: 'violet' },
-      ],
-      signals: [
-        { label: c.rewardsRouteTitle, value: c.verified },
-        { label: c.walletRouteTitle, value: c.currentBalance },
-        { label: c.gachaTitle, value: c.riskHigh },
-      ],
     },
     {
       eyebrow: c.overviewCommunityEyebrow,
@@ -111,109 +264,279 @@ function OverviewActivitySlider({
       primaryLabel: c.overviewCommunityPrimary,
       secondaryHref: '/app/fairness',
       secondaryLabel: c.overviewCommunitySecondary,
-      accent: 'violet',
-      icon: TbUsers,
-      badges: [
-        { label: t('app.navCommunity'), tone: 'violet' },
-        { label: c.fairnessStatus, tone: 'green' },
-        { label: phoneVerified ? c.verified : c.pending, tone: 'gold' },
-      ],
-      signals: [
-        { label: t('app.navCommunity'), value: c.verified },
-        { label: t('app.navFairness'), value: c.fairnessStatus },
-        { label: c.securityRouteTitle, value: phoneVerified ? c.phoneVerified : c.phonePending },
-      ],
     },
   ];
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  const activeSlide = slides[activeSlideIndex];
-  const HeroIcon = activeSlide.icon;
-  const accentGlowClass =
-    activeSlide.accent === 'violet'
-      ? 'bg-[radial-gradient(circle_at_top_left,rgba(132,119,255,0.24),transparent_22%),radial-gradient(circle_at_bottom_right,rgba(72,61,180,0.26),transparent_28%)]'
-      : activeSlide.accent === 'green'
-        ? 'bg-[radial-gradient(circle_at_top_left,rgba(34,166,109,0.18),transparent_22%),radial-gradient(circle_at_bottom_right,rgba(12,78,54,0.24),transparent_28%)]'
-        : activeSlide.accent === 'orange'
-          ? 'bg-[radial-gradient(circle_at_top_left,rgba(216,106,40,0.16),transparent_22%),radial-gradient(circle_at_bottom_right,rgba(184,75,9,0.24),transparent_28%)]'
-          : 'bg-[radial-gradient(circle_at_top_left,rgba(255,213,61,0.14),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(97,88,255,0.2),transparent_28%)]';
-  const iconToneClass =
-    activeSlide.accent === 'violet'
-      ? 'border-[#3a3178] bg-[rgba(101,93,251,0.18)] text-[#8e85ff]'
-      : activeSlide.accent === 'green'
-        ? 'border-[#1d6b4b] bg-[rgba(34,166,109,0.16)] text-[#33d18f]'
-        : activeSlide.accent === 'orange'
-          ? 'border-[#8c3405] bg-[rgba(184,75,9,0.2)] text-[#ffab74]'
-          : 'border-[#6c4d0d] bg-[rgba(255,213,61,0.18)] text-[var(--retro-gold)]';
+  const activeSlide = slides[0]!;
+  const showcaseGames: ShowcaseGame[] = [
+    {
+      href: '/app/blackjack',
+      title: c.homeBlackjackTitle,
+      subtitle: c.blackjackTitle,
+      description: c.homeBlackjackDescription,
+      accent: 'violet',
+      desktopArtwork: '/assets/home/cardbg1-pc.png',
+      mobileArtwork: '/assets/home/cardbg1-mobile.png',
+    },
+    {
+      href: '/app/gacha',
+      title: c.homeGachaTitle,
+      subtitle: c.gachaTitle,
+      description: c.homeGachaDescription,
+      accent: 'gold',
+      desktopArtwork: '/assets/home/cardbg2-pc.png',
+      mobileArtwork: '/assets/home/cardbg2-mobile.png',
+    },
+    {
+      href: '/app/markets',
+      title: c.homeMarketsTitle,
+      subtitle: c.marketsTitle,
+      description: c.homeMarketsDescription,
+      accent: 'plum',
+      desktopArtwork: '/assets/home/cardbg3-pc.png',
+      mobileArtwork: '/assets/home/cardbg3-mobile.png',
+    },
+  ];
+  const metrics: HomeMetric[] = [
+    { icon: TbUsers, value: c.homeStatPlayersValue, label: c.homeStatPlayersLabel },
+    { icon: TbTrophy, value: c.homeStatRewardsValue, label: c.homeStatRewardsLabel },
+    { icon: TbShieldCheck, value: c.homeStatFairValue, label: c.homeStatFairLabel },
+    { icon: TbWorld, value: c.homeStatTablesValue, label: c.homeStatTablesLabel },
+  ];
+  const trustPillars: TrustPillar[] = [
+    {
+      icon: TbShieldCheck,
+      title: c.homeTrustFairTitle,
+      description: c.homeTrustFairDescription,
+    },
+    {
+      icon: TbEye,
+      title: c.homeTrustTransparentTitle,
+      description: c.homeTrustTransparentDescription,
+    },
+    {
+      icon: TbLock,
+      title: c.homeTrustSecureTitle,
+      description: c.homeTrustSecureDescription,
+    },
+    {
+      icon: TbHeart,
+      title: c.homeTrustYoursTitle,
+      description: c.homeTrustYoursDescription,
+    },
+  ];
 
-  const badgeToneClass: Record<ActivitySlide['badges'][number]['tone'], string> = {
-    gold: 'retro-badge retro-badge-gold border-none',
-    green: 'retro-badge retro-badge-green border-none',
-    violet: 'retro-badge retro-badge-violet border-none',
-    ink: 'retro-badge retro-badge-ink border-none',
-  };
-
-  const moveSlide = (direction: -1 | 1) => {
-    setActiveSlideIndex((current) => (current + direction + slides.length) % slides.length);
-  };
+  if (!showGameplayRoutes) {
+    return null;
+  }
 
   return (
-    <Card className="retro-panel-dark relative overflow-hidden rounded-[1.95rem] border-none">
-      <div className={`pointer-events-none absolute inset-0 ${accentGlowClass}`} />
-      <CardContent className="relative grid gap-6 p-6 pt-6 lg:grid-cols-[1.12fr,0.88fr] lg:p-8">
-        <div className="space-y-5 overflow-hidden">
-          <div className="overflow-hidden rounded-[1.65rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)]">
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${activeSlideIndex * 100}%)` }}
+    <section className="home-overview-text space-y-5 lg:space-y-6">
+      <div className="hidden space-y-4 lg:block">
+        <div
+          id="about"
+          className="home-overview-panel home-overview-full-bleed relative aspect-[1844/853] scroll-mt-32 overflow-hidden rounded-[2rem]"
+        >
+          <div id="rewards" className="pointer-events-none absolute -top-32 h-0 w-0" />
+          <div className="absolute inset-0">
+            <Image
+              src="/assets/home/hero2-pc.png"
+              alt={activeSlide.title}
+              fill
+              priority
+              sizes="(min-width: 1024px) 100vw"
+              className="home-overview-hero-light object-cover object-center"
+            />
+            <Image
+              src="/assets/home/hero-pc.png"
+              alt={activeSlide.title}
+              fill
+              priority
+              sizes="(min-width: 1024px) 100vw"
+              className="home-overview-hero-dark object-cover object-center"
+            />
+          </div>
+          <div className="absolute inset-0" style={{ background: 'var(--home-overview-hero-overlay-x)' }} />
+          <div className="absolute inset-0" style={{ background: 'var(--home-overview-hero-overlay-y)' }} />
+
+          <div className="relative flex h-full flex-col justify-between gap-6 p-8 xl:p-9">
+            <div className="flex items-end">
+              <div
+                className="max-w-[32rem] pb-2"
+                style={{ color: 'var(--home-overview-inverse-text)' }}
+              >
+                <p className="text-[0.76rem] font-black uppercase tracking-[0.22em] text-[var(--retro-gold)]">
+                  {c.homePosterTitle}
+                </p>
+                <p className="mt-4 max-w-[24rem] text-[2.05rem] font-black leading-[1.04] tracking-[-0.04em] text-[var(--retro-ivory)] xl:text-[2.3rem]">
+                  {c.homePosterDescription}
+                </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button asChild variant="arcadeDark" size="xl">
+                    <Link href="/app/holdem">
+                      {c.homePosterPrimary}
+                      <TbArrowRight className="h-5 w-5" />
+                    </Link>
+                  </Button>
+                </div>
+                <Link
+                  href={activeSlide.secondaryHref}
+                  className="mt-4 inline-flex items-center gap-2 text-[0.78rem] font-black uppercase tracking-[0.16em] text-[var(--retro-gold)] transition hover:text-[var(--retro-ivory)]"
+                >
+                  {activeSlide.secondaryLabel}
+                  <TbArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="leaderboard"
+          className="home-overview-grid-shell scroll-mt-32 grid gap-[1px] overflow-hidden rounded-[1.55rem] xl:grid-cols-4"
+        >
+          {metrics.map((metric) => {
+            const Icon = metric.icon;
+            return (
+              <div
+                key={metric.label}
+                className="home-overview-cell flex items-center gap-3 px-5 py-4"
+              >
+                <span className="home-overview-inner-surface inline-flex h-12 w-12 items-center justify-center rounded-full text-[var(--retro-gold)]">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <div>
+                  <p className="text-[1.75rem] font-black leading-none tracking-[-0.05em]">
+                    {metric.value}
+                  </p>
+                  <p className="home-overview-subtle mt-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em]">
+                    {metric.label}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div
+          id="games"
+          className="home-overview-panel scroll-mt-32 rounded-[1.8rem] p-5"
+        >
+          <div className="mb-4 flex items-center justify-between">
+            <div>
+              <p className="text-[0.72rem] font-black uppercase tracking-[0.16em] text-[var(--retro-violet)]">
+                {c.homeExploreTitle}
+              </p>
+              <h3 className="home-overview-text mt-2 text-[2.35rem] font-black uppercase leading-none tracking-[-0.06em]">
+                {c.homeChooseTitle}
+              </h3>
+            </div>
+            <Button
+              asChild
+              variant="arcadeOutline"
+              size="xl"
+              className="home-overview-inner-surface !bg-transparent !text-[var(--home-overview-text)] hover:!border-[var(--retro-gold)] hover:!text-[var(--retro-gold)]"
             >
-              {slides.map((slide) => {
-                const SlideIcon = slide.icon;
+              <Link href="/app/holdem">
+                {c.homeChooseViewAll}
+                <TbArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid gap-4 xl:grid-cols-3">
+            {showcaseGames.map((game) => (
+              <DesktopGameCard key={game.href} game={game} />
+            ))}
+          </div>
+        </div>
+
+        <div
+          id="fairness"
+          className="home-overview-grid-shell home-overview-full-bleed relative scroll-mt-32 grid gap-[1px] overflow-hidden rounded-[1.8rem] xl:grid-cols-[1.1fr_1fr_1fr_1fr_1fr]"
+        >
+          <div id="docs" className="pointer-events-none absolute -top-32 h-0 w-0" />
+          <div className="home-overview-cell px-7 py-6">
+            <p className="text-[0.76rem] font-black uppercase tracking-[0.18em] text-[var(--retro-gold)]">
+              {c.overviewPulseTitle}
+            </p>
+            <h3 className="mt-3 max-w-[12ch] text-[2.5rem] font-black uppercase leading-[0.92] tracking-[-0.06em]">
+              {c.homeTrustTitle}
+            </h3>
+          </div>
+
+          {trustPillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className="home-overview-cell space-y-4 px-6 py-6">
+                <span className="home-overview-inner-surface inline-flex h-12 w-12 items-center justify-center rounded-full text-[var(--retro-gold)]">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <div>
+                  <p className="text-[1.05rem] font-black uppercase tracking-[-0.02em]">
+                    {pillar.title}
+                  </p>
+                  <p className="home-overview-muted mt-2 text-sm leading-6">
+                    {pillar.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="space-y-3 lg:hidden">
+        <div className="home-overview-panel rounded-[1.55rem]">
+          <div className="flex items-center justify-between px-4 pb-1 pt-4">
+            <div>
+              <p className="home-overview-text text-[0.7rem] font-black uppercase tracking-[0.16em]">
+                {c.homeRewardPulseEyebrow}
+              </p>
+              <h3 className="home-overview-text mt-2 text-[1.45rem] font-black uppercase leading-none tracking-[-0.05em]">
+                {c.homeRewardPulseTitle}
+              </h3>
+            </div>
+            <span className="home-overview-inner-surface inline-flex h-9 w-9 items-center justify-center rounded-full home-overview-text">
+              <TbEye className="h-[1.125rem] w-[1.125rem]" />
+            </span>
+          </div>
+
+          <div className="grid gap-3 px-4 pb-4 pt-1">
+            <div className="grid grid-cols-[auto,1fr] items-end gap-3">
+              <div>
+                <p className="home-overview-subtle text-[0.68rem] font-semibold uppercase tracking-[0.16em]">
+                  {c.homeRewardPulseValueLabel}
+                </p>
+                <p
+                  className="mt-2 text-[2.15rem] font-black leading-none tracking-[-0.07em]"
+                  style={{ color: 'var(--home-overview-emphasis)' }}
+                >
+                  {c.homeRewardPulseValue}
+                </p>
+                <p
+                  className="mt-1.5 text-[0.98rem] font-bold"
+                  style={{ color: 'var(--home-overview-positive)' }}
+                >
+                  {c.homeRewardPulseDelta}
+                </p>
+              </div>
+              <RewardPulseChart className="h-24" />
+            </div>
+
+            <div className="home-overview-inner-surface grid grid-cols-2 gap-[1px] overflow-hidden rounded-[1.15rem] sm:grid-cols-4">
+              {metrics.map((metric) => {
+                const Icon = metric.icon;
                 return (
-                  <div key={slide.title} className="w-full shrink-0 p-5 sm:p-6">
-                    <div className="space-y-5">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="space-y-3">
-                          <Badge className="retro-badge retro-badge-gold border-none">
-                            {slide.eyebrow}
-                          </Badge>
-                          <h2 className="max-w-3xl text-[2.15rem] font-semibold leading-[0.98] tracking-[-0.05em] text-white md:text-[3rem]">
-                            {slide.title}
-                          </h2>
-                        </div>
-                        <span
-                          className={cn(
-                            'inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.2rem] border-2 shadow-[4px_4px_0px_0px_rgba(15,17,31,0.28)]',
-                            slide.accent === 'violet'
-                              ? 'border-[#3a3178] bg-[rgba(101,93,251,0.16)] text-[#8e85ff]'
-                              : slide.accent === 'green'
-                                ? 'border-[#1d6b4b] bg-[rgba(34,166,109,0.16)] text-[#34d399]'
-                                : slide.accent === 'orange'
-                                  ? 'border-[#8c3405] bg-[rgba(184,75,9,0.18)] text-[#ffab74]'
-                                  : 'border-[#6c4d0d] bg-[rgba(255,213,61,0.16)] text-[var(--retro-gold)]',
-                          )}
-                        >
-                          <SlideIcon aria-hidden="true" className="h-7 w-7" />
-                        </span>
-                      </div>
-                      <p className="max-w-2xl text-base leading-7 text-slate-300">
-                        {slide.description}
-                      </p>
-                      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <Button asChild variant="arcadeDark">
-                          <Link href={slide.primaryHref}>{slide.primaryLabel}</Link>
-                        </Button>
-                        <Button asChild variant="arcadeOutline">
-                          <Link href={slide.secondaryHref}>{slide.secondaryLabel}</Link>
-                        </Button>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {slide.badges.map((badge) => (
-                          <Badge key={badge.label} className={badgeToneClass[badge.tone]}>
-                            {badge.label}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
+                  <div key={metric.label} className="home-overview-cell px-3 py-3 text-center">
+                    <span className="home-overview-inner-surface mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--retro-gold)]">
+                      <Icon className="h-[1.125rem] w-[1.125rem]" />
+                    </span>
+                    <p className="mt-2.5 text-[1.18rem] font-black leading-none tracking-[-0.05em]">
+                      {metric.value}
+                    </p>
+                    <p className="home-overview-subtle mt-1.5 text-[0.62rem] font-semibold uppercase leading-4 tracking-[0.1em]">
+                      {metric.label}
+                    </p>
                   </div>
                 );
               })}
@@ -221,198 +544,27 @@ function OverviewActivitySlider({
           </div>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <Card className="retro-panel-dark-soft rounded-[1.45rem] border-none">
-            <CardHeader className="space-y-3">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-2">
-                  <CardTitle className="text-xl text-[var(--retro-gold)]">
-                    {c.overviewQueueTitle}
-                  </CardTitle>
-                  <CardDescription className="text-slate-300">
-                    {c.overviewQueueDescription}
-                  </CardDescription>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => moveSlide(-1)}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-200 transition hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]"
-                    aria-label="Previous activity"
-                  >
-                    <TbChevronLeft className="h-5 w-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => moveSlide(1)}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-200 transition hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]"
-                    aria-label="Next activity"
-                  >
-                    <TbChevronRight className="h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              {slides.map((slide, index) => {
-                const selected = index === activeSlideIndex;
-                const SlideIcon = slide.icon;
-                return (
-                  <button
-                    key={slide.title}
-                    type="button"
-                    onClick={() => setActiveSlideIndex(index)}
-                    className={cn(
-                      'flex w-full items-center gap-3 rounded-[1rem] border-2 px-4 py-3 text-left transition',
-                      selected
-                        ? 'border-[var(--retro-gold)] bg-[rgba(255,213,61,0.08)] text-white'
-                        : 'border-[#202745] bg-[rgba(255,255,255,0.04)] text-slate-300 hover:border-[#39436f] hover:text-white',
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border',
-                        selected ? iconToneClass : 'border-white/10 bg-white/[0.04] text-slate-300',
-                      )}
-                    >
-                      <SlideIcon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[var(--retro-gold)]">
-                        {slide.eyebrow}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-sm font-medium leading-5">
-                        {slide.title}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </CardContent>
-          </Card>
+        <div className="home-overview-panel rounded-[1.55rem] p-4">
+          <div className="mb-3.5 flex items-center justify-between">
+            <p className="home-overview-text text-[1.45rem] font-black uppercase leading-none tracking-[-0.05em]">
+              {c.homeChooseTitle}
+            </p>
+            <Link
+              href="/app/holdem"
+              className="inline-flex items-center gap-1 text-[0.72rem] font-black uppercase tracking-[0.16em] text-[var(--retro-gold)]"
+            >
+              {c.homeChooseViewAll}
+              <TbArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
 
-          <Card className="retro-panel rounded-[1.45rem] border-none">
-            <CardHeader className="space-y-2">
-              <div className="flex items-center gap-3">
-                <span
-                  className={cn(
-                    'inline-flex h-11 w-11 items-center justify-center rounded-[1rem] border-2 shadow-[3px_3px_0px_0px_rgba(15,17,31,0.12)]',
-                    iconToneClass,
-                  )}
-                >
-                  <HeroIcon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div>
-                  <CardTitle className="text-xl text-[var(--retro-ink)]">
-                    {c.overviewSignalsTitle}
-                  </CardTitle>
-                  <CardDescription className="text-[rgba(15,17,31,0.68)]">
-                    {c.overviewSignalsDescription}
-                  </CardDescription>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              {activeSlide.signals.map((signal) => (
-                <div
-                  key={signal.label}
-                  className="flex items-center justify-between rounded-[1rem] border border-[rgba(15,17,31,0.12)] bg-white/78 px-4 py-3"
-                >
-                  <span className="text-[rgba(15,17,31,0.68)]">{signal.label}</span>
-                  <span className="font-semibold text-[var(--retro-ink)]">{signal.value}</span>
-                </div>
-              ))}
-            </CardContent>
-          </Card>
+          <div className="space-y-3">
+            {showcaseGames.map((game) => (
+              <MobileGameCard key={game.href} game={game} />
+            ))}
+          </div>
         </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-export function UserDashboardAccountSection({
-  copy: c,
-  emailVerified,
-  phoneVerified,
-  showGameplayRoutes,
-  t,
-}: UserDashboardAccountSectionProps) {
-  return (
-    <>
-      {showGameplayRoutes ? (
-        <section className="space-y-6">
-          <OverviewActivitySlider
-            copy={c}
-            emailVerified={emailVerified}
-            phoneVerified={phoneVerified}
-            t={t}
-          />
-
-          <Card className="retro-panel-featured rounded-[1.9rem] border-none">
-            <CardHeader>
-              <CardTitle className="text-[1.9rem] text-[var(--retro-ink)]">
-                {c.lobbyTitle}
-              </CardTitle>
-              <CardDescription className="max-w-3xl text-[rgba(15,17,31,0.68)]">
-                {c.lobbyDescription}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid gap-4 md:grid-cols-5">
-              <GameplayRouteCard
-                href="/app/blackjack"
-                title={c.blackjackTitle}
-                description={c.blackjackDescription}
-                openLabel={c.blackjackOpen}
-                statusLabel={c.riskLow}
-                eyebrow="Live"
-                accent="violet"
-                icon={TbCards}
-              />
-              <GameplayRouteCard
-                href="/app/holdem"
-                title={c.holdemTitle}
-                description={c.holdemDescription}
-                openLabel={c.holdemOpen}
-                statusLabel={c.riskMedium}
-                eyebrow="Tables"
-                accent="green"
-                icon={TbCards}
-              />
-              <GameplayRouteCard
-                href="/app/slot"
-                title={c.gachaTitle}
-                description={c.gachaDescription}
-                openLabel={c.gachaOpen}
-                statusLabel={c.riskHigh}
-                eyebrow="Jackpot"
-                accent="orange"
-                icon={TbSparkles}
-              />
-              <GameplayRouteCard
-                href="/app/quick-eight"
-                title={c.quickEightTitle}
-                description={c.quickEightDescription}
-                openLabel={c.quickEightOpen}
-                statusLabel={c.riskMedium}
-                eyebrow="Queue"
-                accent="gold"
-                icon={TbHash}
-              />
-              <GameplayRouteCard
-                href="/app/markets"
-                title={c.marketsTitle}
-                description={c.marketsDescription}
-                openLabel={c.marketsOpen}
-                statusLabel={c.marketsStatus}
-                eyebrow="Markets"
-                accent="violet"
-                icon={TbChartDonut}
-              />
-            </CardContent>
-          </Card>
-        </section>
-      ) : null}
-
-    </>
+      </div>
+    </section>
   );
 }

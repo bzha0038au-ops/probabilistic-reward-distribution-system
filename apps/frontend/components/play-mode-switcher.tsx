@@ -103,47 +103,51 @@ export function PlayModeSwitcher(props: PlayModeSwitcherProps) {
   const locale = useLocale() === "zh-CN" ? "zh-CN" : "en";
   const c = copy[locale];
   const snapshot = props.snapshot;
+  const chipClassName =
+    "rounded-full border border-[var(--landing-nav-control-border)] bg-[var(--landing-nav-control-bg)] px-3 py-1 text-[var(--landing-nav-control-text)]";
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+    <div className="retro-panel rounded-3xl border-none p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--user-shell-main-muted)]">
             {c.title}
           </p>
-          <p className="mt-1 text-sm text-slate-300">{c.subtitle}</p>
+          <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
+            {c.subtitle}
+          </p>
         </div>
         {snapshot ? (
-          <div className="flex flex-wrap gap-2 text-xs text-slate-300">
+          <div className="flex flex-wrap gap-2 text-xs text-[var(--user-shell-main-muted)]">
             {snapshot.type === "standard" || snapshot.type === "dual_bet" ? (
               <>
-                <span className="rounded-full border border-white/10 px-3 py-1">
+                <span className={chipClassName}>
                   {c.applied}: x{snapshot.appliedMultiplier}
                 </span>
-                <span className="rounded-full border border-white/10 px-3 py-1">
+                <span className={chipClassName}>
                   {c.next}: x{snapshot.nextMultiplier}
                 </span>
               </>
             ) : null}
-            <span className="rounded-full border border-white/10 px-3 py-1">
+            <span className={chipClassName}>
               {c.streak}: {snapshot.streak}
             </span>
             {snapshot.pendingPayoutCount > 0 ? (
-              <span className="rounded-full border border-white/10 px-3 py-1">
+              <span className={chipClassName}>
                 {c.pending}: {snapshot.pendingPayoutAmount}
               </span>
             ) : null}
             {snapshot.snowballCarryAmount !== "0.00" ? (
-              <span className="rounded-full border border-white/10 px-3 py-1">
+              <span className={chipClassName}>
                 {c.carry}: {snapshot.snowballCarryAmount}
               </span>
             ) : null}
             {snapshot.snowballEnvelopeAmount !== "0.00" ? (
-              <span className="rounded-full border border-white/10 px-3 py-1">
+              <span className={chipClassName}>
                 {c.envelope}: {snapshot.snowballEnvelopeAmount}
               </span>
             ) : null}
-            <span className="rounded-full border border-white/10 px-3 py-1">
+            <span className={chipClassName}>
               {snapshot.carryActive ? c.active : c.idle}
             </span>
           </div>
@@ -162,15 +166,15 @@ export function PlayModeSwitcher(props: PlayModeSwitcherProps) {
               className={cn(
                 "rounded-2xl border px-4 py-3 text-left transition-colors",
                 active
-                  ? "border-emerald-300/45 bg-emerald-300/12 text-white"
-                  : "border-white/10 bg-black/20 text-slate-300 hover:bg-white/[0.06]",
+                  ? "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)]"
+                  : "border-[var(--landing-nav-control-border)] bg-[var(--landing-nav-control-bg)] text-[var(--landing-nav-control-text)] hover:border-[var(--landing-nav-control-hover-border)] hover:bg-[var(--landing-nav-control-hover-bg)] hover:text-[var(--landing-nav-link-hover-text)]",
                 props.disabled || props.loading
                   ? "cursor-not-allowed opacity-60"
                   : null,
               )}
             >
               <p className="text-sm font-semibold">{c[mode]}</p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[var(--user-shell-main-muted)]">
                 {c.descriptions[props.gameKey][mode]}
               </p>
             </button>

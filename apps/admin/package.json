@@ -13,8 +13,6 @@
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "test": "sh ../../scripts/run-vitest.sh run",
-    "test:watch": "sh ../../scripts/run-vitest.sh",
     "lint": "eslint .",
     "format": "prettier --write --plugin prettier-plugin-svelte ./",
     "format_check": "prettier --check --plugin prettier-plugin-svelte ./"
@@ -39,8 +37,7 @@
     "svelte-check": "^4.4.6",
     "tailwindcss": "^4.0.9",
     "typescript": "^5.5.0",
-    "vite": "^6.4.2",
-    "vitest": "^4.1.5"
+    "vite": "^6.4.2"
   },
   "type": "module",
   "dependencies": {

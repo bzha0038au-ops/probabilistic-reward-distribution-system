@@ -19,7 +19,7 @@ export function GameSurfaceCard({
       className={cn(
         tone === "light"
           ? "retro-panel-featured rounded-[1.8rem] border-none text-[var(--retro-ink)]"
-          : "retro-panel-dark rounded-[1.9rem] border-none text-slate-100",
+          : "retro-panel-dark rounded-[1.9rem] border-none text-[var(--retro-panel-dark-text)]",
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function GameSectionBlock({
     <div
       className={cn(
         tone === "light"
-          ? "rounded-[1.45rem] border border-[rgba(15,17,31,0.12)] bg-white/70 p-4"
+          ? "rounded-[1.45rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-4 text-[var(--user-shell-main-text)]"
           : "retro-panel-dark-soft rounded-[1.5rem] border-none p-4",
         className,
       )}
@@ -74,15 +74,15 @@ export function GameMetricTile({
     <div
       className={cn(
         tone === "light"
-          ? "rounded-[1.15rem] border border-[rgba(15,17,31,0.12)] bg-white/82 p-3"
-          : "rounded-[1.15rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] p-3",
+          ? "rounded-[1.15rem] border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] p-3 text-[var(--user-shell-main-text)]"
+          : "retro-panel-dark-soft rounded-[1.15rem] border-none p-3",
         className,
       )}
     >
       <p
         className={cn(
           tone === "light"
-            ? "text-xs uppercase tracking-[0.18em] text-[rgba(15,17,31,0.56)]"
+            ? "user-shell-muted-text text-xs uppercase tracking-[0.18em]"
             : "text-xs uppercase tracking-[0.18em] text-[var(--retro-gold)]",
           labelClassName,
         )}
@@ -93,7 +93,7 @@ export function GameMetricTile({
         className={cn(
           tone === "light"
             ? "mt-2 text-lg font-semibold text-[var(--retro-ink)]"
-            : "mt-2 text-lg font-semibold text-slate-50",
+            : "mt-2 text-lg font-semibold text-[var(--retro-panel-dark-soft-text)]",
           valueClassName,
         )}
       >
@@ -122,23 +122,23 @@ export function GameStatusNotice({
         "rounded-[1.2rem] border-2 px-4 py-3 text-sm",
         surface === "light"
           ? tone === "warning"
-            ? "border-[var(--retro-gold)] bg-[#fff6d8] text-[var(--retro-ink)]"
+            ? "retro-feedback-warning"
             : tone === "danger"
-              ? "border-[var(--retro-red)] bg-[#ffebe6] text-[var(--retro-ink)]"
+              ? "retro-feedback-danger"
               : tone === "success"
-                ? "border-[var(--retro-green)] bg-[#e7fff1] text-[var(--retro-ink)]"
+                ? "retro-feedback-success"
                 : tone === "info"
-                  ? "border-[var(--retro-violet)] bg-[rgba(97,88,255,0.08)] text-[var(--retro-ink)]"
-                  : "border-[rgba(15,17,31,0.12)] bg-white/82 text-[rgba(15,17,31,0.72)]"
+                  ? "retro-feedback-info"
+                  : "retro-feedback-neutral"
           : tone === "warning"
-            ? "border-amber-300/30 bg-amber-400/10 text-amber-100"
+            ? "retro-feedback-warning"
             : tone === "danger"
-              ? "border-rose-400/30 bg-rose-400/10 text-rose-100"
+              ? "retro-feedback-danger"
               : tone === "success"
-                ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-100"
+                ? "retro-feedback-success"
                 : tone === "info"
-                  ? "border-cyan-300/20 bg-cyan-300/10 text-cyan-50"
-                  : "border-white/10 bg-white/[0.04] text-slate-300",
+                  ? "retro-feedback-info"
+                  : "retro-feedback-neutral",
         className,
       )}
     >
@@ -166,27 +166,27 @@ export function GamePill({
         "inline-flex rounded-full border-2 px-3 py-1 text-sm font-medium",
         surface === "light"
           ? tone === "success"
-            ? "border-[var(--retro-green)] bg-[rgba(34,166,109,0.14)] text-[var(--retro-green)]"
+            ? "retro-feedback-success"
             : tone === "warning"
-              ? "border-[var(--retro-gold)] bg-[#fff2bf] text-[var(--retro-ink)]"
+              ? "retro-feedback-warning"
               : tone === "danger"
-                ? "border-[var(--retro-red)] bg-[rgba(227,74,60,0.12)] text-[var(--retro-red)]"
+                ? "retro-feedback-danger"
                 : tone === "info"
-                  ? "border-[var(--retro-violet)] bg-[rgba(97,88,255,0.08)] text-[var(--retro-violet)]"
+                  ? "retro-feedback-info"
                   : tone === "accent"
                     ? "border-[var(--retro-ink)] bg-[var(--retro-gold)] text-[var(--retro-ink)]"
-                    : "border-[rgba(15,17,31,0.12)] bg-white/84 text-[var(--retro-ink)]"
+                    : "retro-feedback-neutral"
           : tone === "success"
-            ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
-            : tone === "warning"
-              ? "border-amber-300/30 bg-amber-300/12 text-amber-100"
-              : tone === "danger"
-                ? "border-rose-400/30 bg-rose-400/10 text-rose-100"
-                : tone === "info"
-                  ? "border-cyan-300/25 bg-cyan-300/10 text-cyan-100"
-                  : tone === "accent"
-                    ? "border-slate-700 bg-slate-900 text-slate-200"
-                    : "border-white/10 bg-white/[0.04] text-slate-100",
+            ? "retro-feedback-success"
+          : tone === "warning"
+            ? "retro-feedback-warning"
+          : tone === "danger"
+            ? "retro-feedback-danger"
+          : tone === "info"
+            ? "retro-feedback-info"
+          : tone === "accent"
+            ? "border-[var(--landing-nav-control-border)] bg-[var(--landing-nav-control-bg)] text-[var(--landing-nav-control-text)]"
+            : "retro-feedback-neutral",
         className,
       )}
     >
@@ -214,19 +214,19 @@ export function GameNumberChip({
         "inline-flex min-w-10 items-center justify-center rounded-full border-2 px-3 py-1 text-sm font-medium",
         surface === "light"
           ? tone === "selected"
-            ? "border-[var(--retro-gold)] bg-[#fff2bf] text-[var(--retro-ink)]"
+            ? "retro-feedback-warning"
             : tone === "success"
-              ? "border-[var(--retro-green)] bg-[rgba(34,166,109,0.14)] text-[var(--retro-green)]"
+              ? "retro-feedback-success"
               : tone === "warning"
                 ? "border-[var(--retro-orange)] bg-[var(--retro-orange)] text-[var(--retro-ivory)]"
-                : "border-[rgba(15,17,31,0.14)] bg-white/84 text-[var(--retro-ink)]"
+                : "retro-feedback-neutral"
           : tone === "selected"
-            ? "border-amber-300/40 bg-amber-300/15 text-amber-100"
+            ? "retro-feedback-warning"
             : tone === "success"
-              ? "border-emerald-300/40 bg-emerald-300/15 text-emerald-100"
+              ? "retro-feedback-success"
               : tone === "warning"
-                ? "border-amber-300 bg-amber-300 text-slate-950"
-                : "border-slate-700 bg-slate-950 text-slate-200",
+                ? "retro-feedback-warning"
+                : "retro-feedback-neutral",
         className,
       )}
     >

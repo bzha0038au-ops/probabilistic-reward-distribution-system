@@ -41,14 +41,14 @@ const realtimeApiBaseUrl =
   process.env.NEXT_PUBLIC_API_BASE_URL?.trim() || "http://localhost:4000";
 
 const statusTone = {
-  active: "border-sky-400/30 bg-sky-400/10 text-sky-100",
-  player_blackjack: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
-  dealer_blackjack: "border-rose-400/30 bg-rose-400/10 text-rose-100",
-  player_bust: "border-rose-400/30 bg-rose-400/10 text-rose-100",
-  dealer_bust: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
-  player_win: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
-  dealer_win: "border-slate-400/30 bg-slate-400/10 text-slate-100",
-  push: "border-amber-300/30 bg-amber-300/10 text-amber-100",
+  active: "retro-feedback-info",
+  player_blackjack: "retro-feedback-success",
+  dealer_blackjack: "retro-feedback-danger",
+  player_bust: "retro-feedback-danger",
+  dealer_bust: "retro-feedback-success",
+  player_win: "retro-feedback-success",
+  dealer_win: "retro-feedback-neutral",
+  push: "retro-feedback-warning",
 } as const;
 
 const copy = {
@@ -278,13 +278,14 @@ function getPlayerHandStateLabel(
 }
 
 const playerHandTone = {
-  active: "border-cyan-400/35 bg-cyan-400/10 text-cyan-100",
-  waiting: "border-slate-700 bg-slate-900/80 text-slate-300",
-  stood: "border-amber-300/30 bg-amber-300/10 text-amber-100",
-  bust: "border-rose-400/30 bg-rose-400/10 text-rose-100",
-  win: "border-emerald-400/30 bg-emerald-400/10 text-emerald-100",
-  lose: "border-slate-700 bg-slate-900/80 text-slate-300",
-  push: "border-amber-300/30 bg-amber-300/10 text-amber-100",
+  active:
+    "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)]",
+  waiting: "retro-feedback-neutral",
+  stood: "retro-feedback-warning",
+  bust: "retro-feedback-danger",
+  win: "retro-feedback-success",
+  lose: "retro-feedback-neutral",
+  push: "retro-feedback-warning",
 } as const;
 
 function getActionLabel(
@@ -304,15 +305,15 @@ function getActionLabel(
 function getActionTone(action: BlackjackAction) {
   switch (action) {
     case "stand":
-      return "border-[var(--retro-ink)] bg-[#ffd7d2] text-[var(--retro-ink)] hover:bg-[#ffc5bd]";
+      return "border-[var(--retro-feedback-danger-border)] bg-[var(--retro-feedback-danger-bg)] text-[var(--retro-feedback-danger-text)] hover:opacity-90";
     case "hit":
       return "border-[var(--retro-ink)] bg-[var(--retro-orange)] text-[var(--retro-ivory)] hover:bg-[var(--retro-orange-soft)]";
     case "split":
-      return "border-[var(--retro-ink)] bg-[#a6a1ff] text-[var(--retro-ivory)] hover:bg-[#928cff]";
+      return "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)] hover:opacity-90";
     case "double":
-      return "border-[var(--retro-ink)] bg-[rgba(255,255,255,0.92)] text-[var(--retro-orange)] hover:bg-white";
+      return "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)] hover:opacity-90";
     default:
-      return "border-[var(--retro-ink)] bg-white text-[var(--retro-ink)]";
+      return "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]";
   }
 }
 
@@ -343,14 +344,14 @@ function CardFace(props: {
       className={cn(
         "flex h-36 w-24 flex-col justify-between rounded-[1.35rem] border-2 p-3 text-left shadow-[6px_6px_0px_0px_rgba(15,17,31,0.32)]",
         hidden
-          ? "border-[#202745] bg-[linear-gradient(180deg,rgba(17,23,45,0.98),rgba(9,11,27,1))] text-slate-500"
-          : "border-[var(--retro-ink)] bg-[var(--retro-ivory)] text-slate-950",
-        !hidden && isRedSuit(props.card) ? "text-rose-600" : null,
+          ? "border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-panel-dark-soft-text)]"
+          : "border-[var(--retro-ink)] bg-[var(--retro-ivory)] text-[var(--retro-ink)]",
+        !hidden && isRedSuit(props.card) ? "text-[var(--retro-red)]" : null,
         props.className,
       )}
     >
       {hidden ? (
-        <div className="flex h-full items-center justify-center text-center text-xs font-semibold tracking-[0.24em] text-slate-500">
+        <div className="flex h-full items-center justify-center text-center text-xs font-semibold tracking-[0.24em] text-[var(--user-shell-main-muted)]">
           {props.hiddenLabel}
         </div>
       ) : (
@@ -406,7 +407,7 @@ function TableScorePill(props: {
         "inline-flex items-center gap-3 rounded-full border-2 px-6 py-2 shadow-[6px_6px_0px_0px_rgba(15,17,31,0.28)]",
         props.accent === "player"
           ? "border-[var(--retro-ink)] bg-[var(--retro-orange)] text-[var(--retro-ivory)]"
-          : "border-[var(--retro-ink)] bg-[rgba(255,255,255,0.92)] text-[var(--retro-ink)]",
+          : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)]",
       )}
     >
       <span className="text-[1.45rem] font-semibold uppercase tracking-[0.14em]">
@@ -416,8 +417,8 @@ function TableScorePill(props: {
         className={cn(
           "grid min-h-[2.75rem] min-w-[2.75rem] place-items-center rounded-full border-2 px-3 text-lg font-semibold",
           props.accent === "player"
-            ? "border-[var(--retro-ink)] bg-[rgba(255,255,255,0.92)] text-[var(--retro-orange)]"
-            : "border-[rgba(184,75,9,0.24)] bg-[#ffe6dd] text-[var(--retro-orange)]",
+            ? "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-orange)]"
+            : "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-orange)]",
         )}
       >
         {props.scoreValue}
@@ -436,7 +437,7 @@ function TableStatusRibbon(props: {
   const c = copy[props.locale];
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[1.2rem] border border-[rgba(15,17,31,0.14)] bg-white/74 px-4 py-3 text-sm text-[rgba(15,17,31,0.68)]">
+    <div className="user-shell-soft-panel user-shell-muted-text flex flex-wrap items-center justify-between gap-3 rounded-[1.2rem] px-4 py-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={cn(
@@ -447,12 +448,12 @@ function TableStatusRibbon(props: {
           {getStatusLabel(props.locale, props.game.status)}
         </span>
         {props.game.linkedGroup ? (
-          <span className="rounded-full border border-[rgba(15,17,31,0.12)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[rgba(15,17,31,0.56)]">
+          <span className="user-shell-soft-panel user-shell-muted-text rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em]">
             {c.hand} {props.game.linkedGroup.executionIndex}/{props.game.linkedGroup.executionCount}
           </span>
         ) : null}
       </div>
-      <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-[rgba(15,17,31,0.48)]">
+      <div className="user-shell-muted-text flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em]">
         <span>
           {c.tableId}: {props.game.table.tableId}
         </span>
@@ -477,12 +478,12 @@ function SplitHandSummary(props: {
         "rounded-[1.4rem] border-2 p-4 transition-colors",
         props.hand.active
           ? "border-[var(--retro-gold)] bg-[rgba(255,213,61,0.08)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.45)]"
-          : "border-[#202745] bg-[rgba(7,10,23,0.72)]",
+          : "retro-panel-dark-soft",
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-slate-100">
+          <p className={cn("text-sm font-medium", props.hand.active ? "text-[var(--retro-ink)]" : "text-[var(--retro-panel-dark-soft-text)]")}>
             {c.hand} {props.hand.index + 1}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -494,12 +495,12 @@ function SplitHandSummary(props: {
             >
               {getPlayerHandStateLabel(props.locale, props.hand.state)}
             </span>
-            <span className="rounded-full border-2 border-[#202745] bg-[rgba(9,11,27,0.58)] px-3 py-1 text-xs text-slate-200">
+            <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-xs text-[var(--retro-panel-dark-soft-text)]">
               {c.currentBet}: {formatAmount(props.hand.stakeAmount)}
             </span>
           </div>
         </div>
-        <span className="rounded-full border-2 border-[#202745] bg-[rgba(9,11,27,0.58)] px-3 py-1 text-xs font-medium text-slate-200">
+        <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-xs font-medium text-[var(--retro-panel-dark-soft-text)]">
           {c.total}: {totalValue}
         </span>
       </div>
@@ -542,8 +543,8 @@ function TableBlock(props: {
     <div className="retro-panel-dark rounded-[1.45rem] border-none p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
-          <p className="text-sm font-medium text-slate-100">{c.tableTitle}</p>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm font-medium text-[var(--retro-panel-dark-soft-text)]">{c.tableTitle}</p>
+          <p className="user-shell-muted-text text-xs">
             {c.tableId}: {props.game.table.tableId}
           </p>
         </div>
@@ -554,8 +555,8 @@ function TableBlock(props: {
               className={cn(
                 "rounded-full border px-3 py-1 text-xs",
                 seat.role === "dealer"
-                  ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-100"
-                  : "border-slate-700 text-slate-300",
+                  ? "border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)]"
+                  : "retro-panel-dark-soft text-[var(--user-shell-main-muted)]",
               )}
             >
               {getTableSeatLabel(props.locale, seat)}
@@ -818,7 +819,7 @@ export function BlackjackPanel({
                   $
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.56)]">
+                  <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.18em]">
                     {c.balance}
                   </p>
                   <p className="text-2xl font-semibold text-[var(--retro-orange)]">
@@ -829,14 +830,14 @@ export function BlackjackPanel({
 
               {overview ? (
                 <div className="retro-panel flex items-center gap-3 rounded-[1.35rem] border-none px-4 py-4">
-                  <div className="grid h-11 w-11 place-items-center rounded-full border border-[rgba(97,88,255,0.28)] bg-[rgba(97,88,255,0.14)] text-[var(--retro-violet)]">
+                  <div className="retro-feedback-info grid h-11 w-11 place-items-center rounded-full text-[var(--retro-violet)]">
                     ◌
                   </div>
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.56)]">
+                    <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.18em]">
                       {c.fairness}
                     </p>
-                    <p className="text-sm font-medium text-[rgba(15,17,31,0.7)]">
+                    <p className="user-shell-muted-text text-sm font-medium">
                       {shortenCommitHash(overview.fairness.commitHash)}
                     </p>
                   </div>
@@ -848,7 +849,7 @@ export function BlackjackPanel({
               <CardTitle className="text-[2.7rem] leading-[0.94] tracking-[-0.05em] text-[var(--retro-ink)] md:text-[4.1rem]">
                 {c.title}
               </CardTitle>
-              <CardDescription className="max-w-3xl text-base leading-7 text-[rgba(15,17,31,0.7)]">
+              <CardDescription className="user-shell-muted-text max-w-3xl text-base leading-7">
                 {c.description}
               </CardDescription>
             </div>
@@ -856,22 +857,19 @@ export function BlackjackPanel({
 
           <CardContent className="relative space-y-6 p-5 pt-0 md:p-8 md:pt-0">
             {disabledReason ? (
-              <p className="rounded-[1rem] border-2 border-[var(--retro-gold)] bg-[#fff2bf] px-3 py-2 text-sm text-[var(--retro-ink)]">
+              <p className="retro-feedback-warning rounded-[1rem] px-3 py-2 text-sm">
                 {disabledReason}
               </p>
             ) : null}
             {error ? (
-              <p className="rounded-[1rem] border-2 border-[var(--retro-red)] bg-[#ffebe6] px-3 py-2 text-sm text-[var(--retro-ink)]">
+              <p className="retro-feedback-danger rounded-[1rem] px-3 py-2 text-sm">
                 {error}
               </p>
             ) : null}
 
             {activeGames.length === 0 ? (
               <div className="space-y-5">
-                <div
-                  className="rounded-[1.85rem] border border-[rgba(15,17,31,0.14)] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.94),rgba(247,240,233,0.98))] px-5 py-8 md:px-8 md:py-10"
-                  data-testid="blackjack-table-stage"
-                >
+                <div className="user-shell-soft-panel rounded-[1.85rem] px-5 py-8 md:px-8 md:py-10" data-testid="blackjack-table-stage">
                   <div className="flex min-h-[38rem] flex-col items-center justify-between">
                     <div className="space-y-4 text-center">
                       <TableScorePill
@@ -909,7 +907,7 @@ export function BlackjackPanel({
                         </span>
                       </div>
                       {projectedStakeReturn ? (
-                        <div className="inline-flex items-center gap-2 rounded-[0.8rem] border border-[rgba(184,75,9,0.16)] bg-white/78 px-4 py-2 text-sm text-[rgba(15,17,31,0.68)]">
+                        <div className="user-shell-soft-panel user-shell-muted-text inline-flex items-center gap-2 rounded-[0.8rem] px-4 py-2 text-sm">
                           <span>{c.potentialReturn}:</span>
                           <span className="font-semibold text-[var(--retro-violet)]">
                             {formatAmount(projectedStakeReturn)}
@@ -946,11 +944,8 @@ export function BlackjackPanel({
                   </div>
                 </div>
 
-                <div
-                  className="mx-auto w-full max-w-4xl rounded-[1.8rem] border-2 border-[var(--retro-ink)] bg-[rgba(255,255,255,0.72)] p-4 shadow-[8px_8px_0px_0px_rgba(15,17,31,0.94)]"
-                  data-testid="blackjack-action-dock"
-                >
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.56)]">
+                <div className="user-shell-soft-panel mx-auto w-full max-w-4xl rounded-[1.8rem] p-4 shadow-[8px_8px_0px_0px_rgba(15,17,31,0.94)]" data-testid="blackjack-action-dock">
+                  <p className="user-shell-muted-text text-sm font-semibold uppercase tracking-[0.18em]">
                     {c.stakeDockTitle}
                   </p>
                   <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr,0.8fr]">
@@ -965,7 +960,7 @@ export function BlackjackPanel({
                         placeholder={currentConfig.minStake}
                         className="retro-field h-12"
                       />
-                      <div className="flex flex-wrap gap-2 text-xs text-[rgba(15,17,31,0.58)]">
+                      <div className="user-shell-muted-text flex flex-wrap gap-2 text-xs">
                         <span>
                           {c.minStake} {currentConfig.minStake}
                         </span>
@@ -982,7 +977,7 @@ export function BlackjackPanel({
                           </>
                         ) : null}
                       </div>
-                      <p className="text-sm text-[rgba(15,17,31,0.62)]">
+                      <p className="user-shell-muted-text text-sm">
                         {c.stageHint}
                       </p>
                     </div>
@@ -997,7 +992,7 @@ export function BlackjackPanel({
                       </Button>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm text-[rgba(15,17,31,0.54)]">{c.noActive}</p>
+                  <p className="user-shell-muted-text mt-4 text-sm">{c.noActive}</p>
                 </div>
               </div>
             ) : (
@@ -1033,10 +1028,7 @@ export function BlackjackPanel({
                     <article key={game.id} className="space-y-5">
                       <TableStatusRibbon locale={locale} game={game} />
 
-                      <div
-                        className="rounded-[1.85rem] border border-[rgba(15,17,31,0.14)] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.94),rgba(247,240,233,0.98))] px-5 py-8 md:px-8 md:py-10"
-                        data-testid="blackjack-table-stage"
-                      >
+                      <div className="user-shell-soft-panel rounded-[1.85rem] px-5 py-8 md:px-8 md:py-10" data-testid="blackjack-table-stage">
                         <div className="flex min-h-[40rem] flex-col items-center justify-between gap-6">
                           <div className="space-y-4 text-center">
                             <TableScorePill
@@ -1061,7 +1053,7 @@ export function BlackjackPanel({
                                 {formatAmount(game.totalStake)}
                               </span>
                             </div>
-                            <div className="inline-flex items-center gap-2 rounded-[0.8rem] border border-[rgba(184,75,9,0.16)] bg-white/78 px-4 py-2 text-sm text-[rgba(15,17,31,0.68)]">
+                            <div className="user-shell-soft-panel user-shell-muted-text inline-flex items-center gap-2 rounded-[0.8rem] px-4 py-2 text-sm">
                               <span>{c.potentialReturn}:</span>
                               <span className="font-semibold text-[var(--retro-violet)]">
                                 {formatAmount(projectedReturn)}
@@ -1086,7 +1078,7 @@ export function BlackjackPanel({
 
                       {splitHands.length > 0 ? (
                         <div className="space-y-3">
-                          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[rgba(15,17,31,0.56)]">
+                          <p className="user-shell-muted-text text-sm font-semibold uppercase tracking-[0.18em]">
                             {c.splitHands}
                           </p>
                           <div className="grid gap-4 lg:grid-cols-2">
@@ -1101,10 +1093,7 @@ export function BlackjackPanel({
                         </div>
                       ) : null}
 
-                      <div
-                        className="mx-auto w-full max-w-5xl rounded-[1.8rem] border-2 border-[var(--retro-ink)] bg-[rgba(255,255,255,0.72)] p-4 shadow-[8px_8px_0px_0px_rgba(15,17,31,0.94)]"
-                        data-testid="blackjack-action-dock"
-                      >
+                      <div className="user-shell-soft-panel mx-auto w-full max-w-5xl rounded-[1.8rem] p-4 shadow-[8px_8px_0px_0px_rgba(15,17,31,0.94)]" data-testid="blackjack-action-dock">
                         <div className="grid gap-3 md:grid-cols-4">
                           {actionOrder.map((action) => {
                             const enabled = game.availableActions.includes(action);
@@ -1157,10 +1146,10 @@ export function BlackjackPanel({
       <div className="grid gap-6 xl:grid-cols-[1.02fr,0.98fr]">
         <Card className="retro-panel-dark rounded-[1.8rem] border-none">
           <CardHeader>
-            <CardTitle className="text-[1.6rem] text-white">
+            <CardTitle className="text-[1.6rem] text-[var(--retro-panel-dark-soft-text)]">
               {c.tableRulesTitle}
             </CardTitle>
-            <CardDescription className="text-slate-300">
+            <CardDescription className="user-shell-muted-text">
               {c.stageTitle}
             </CardDescription>
           </CardHeader>
@@ -1178,43 +1167,43 @@ export function BlackjackPanel({
             ) : null}
 
             <div className="flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.minStake}: {currentConfig.minStake}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.maxStake}: {currentConfig.maxStake}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.natural}: {currentConfig.naturalPayoutMultiplier}x
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.dealerRule}:{" "}
                 {currentConfig.dealerHitsSoft17 ? c.hitSoft17 : c.standSoft17}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.doubleRule}:{" "}
                 {formatToggle(locale, currentConfig.doubleDownAllowed)}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.splitAcesRule}:{" "}
                 {formatToggle(locale, currentConfig.splitAcesAllowed)}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.hitSplitAcesRule}:{" "}
                 {formatToggle(locale, currentConfig.hitSplitAcesAllowed)}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.resplitRule}:{" "}
                 {formatToggle(locale, currentConfig.resplitAllowed)}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.maxSplitHands}: {currentConfig.maxSplitHands}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.tenValueSplitRule}:{" "}
                 {formatToggle(locale, currentConfig.splitTenValueCardsAllowed)}
               </span>
-              <span className="rounded-full border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 py-1 text-slate-300">
+              <span className="retro-panel-dark-soft rounded-full px-3 py-1 text-[var(--user-shell-main-muted)]">
                 {c.singleHand}
               </span>
             </div>
@@ -1224,9 +1213,9 @@ export function BlackjackPanel({
         <Card className="retro-panel-dark rounded-[1.8rem] border-none">
           <CardHeader>
             <div className="flex items-center justify-between gap-3">
-              <CardTitle className="text-[1.6rem] text-white">{c.recent}</CardTitle>
+              <CardTitle className="text-[1.6rem] text-[var(--retro-panel-dark-soft-text)]">{c.recent}</CardTitle>
               {overview?.recentGames.length ? (
-                <span className="text-xs text-slate-400">{overview.recentGames.length}</span>
+                <span className="user-shell-muted-text text-xs">{overview.recentGames.length}</span>
               ) : null}
             </div>
           </CardHeader>
@@ -1234,10 +1223,7 @@ export function BlackjackPanel({
             {overview?.recentGames.length ? (
               <div className="grid gap-3">
                 {overview.recentGames.map((game) => (
-                  <div
-                    key={game.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-[1.15rem] border-2 border-[#202745] bg-[rgba(7,10,23,0.72)] px-4 py-3"
-                  >
+                  <div key={game.id} className="retro-panel-dark-soft flex flex-wrap items-center justify-between gap-3 rounded-[1.15rem] px-4 py-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
@@ -1247,15 +1233,15 @@ export function BlackjackPanel({
                       >
                         {getStatusLabel(locale, game.status)}
                       </span>
-                      <span className="text-sm text-slate-300">
+                      <span className="user-shell-muted-text text-sm">
                         {c.stake} {formatAmount(game.totalStake)}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-slate-300">
+                    <div className="user-shell-muted-text flex flex-wrap items-center gap-4 text-sm">
                       <span>
                         {c.points} P {formatPlayerTotals(game)} / D {game.dealerTotal}
                       </span>
-                      <span className="font-medium text-emerald-200">
+                      <span className="font-medium text-[var(--retro-feedback-success-text)]">
                         {c.payout} {formatAmount(game.payoutAmount)}
                       </span>
                     </div>
@@ -1263,7 +1249,7 @@ export function BlackjackPanel({
                 ))}
               </div>
             ) : (
-              <p className="text-sm text-slate-400">{c.noRecent}</p>
+              <p className="user-shell-muted-text text-sm">{c.noRecent}</p>
             )}
           </CardContent>
         </Card>

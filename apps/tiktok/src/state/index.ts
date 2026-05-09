@@ -1,15 +1,32 @@
 export {
+  applyBossLoanAutoRepay,
+  applyBossLoanSleepSettlement,
+  applyBossLoanTake,
+  cloneBossLoan,
+} from "./boss-loan-sync";
+export {
+  appendStoryDayJournalEntry,
+  buildNpcSeatRoster,
+  createBlackjackTableState,
   createInitialAppState,
   createInitialAppStateWithLiveSeed,
   createInitialLiveDataState,
   createIntroPlayState,
   createPlayStateForStage,
   createTicketPlayState,
+  DEFAULT_SPILL_JOB_BASE_REWARD,
+  generateOffBooksJob,
   getDisplayCash,
+  getShellDisplayBalance,
   getRevealedScratchCount,
   getScratchableSlot,
+  initialDealerSeatId,
   loadProgress,
   persistProgress,
   refreshBestTake,
+  setSpillJobBaseReward,
   STARTING_CASH,
+  STARTING_WALLET_CASH,
+  YOU_SEAT_ID,
 } from "./app-state";
+export { createMarketState, generateDailyMarket, isMarketDealId, normalizeMarketState } from "./market-state";

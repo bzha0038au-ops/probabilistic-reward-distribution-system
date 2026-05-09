@@ -29,3 +29,4 @@ export * from "./modules/legal.js";
 export * from "./modules/kyc.js";
 export * from "./modules/referral.js";
 export * from './modules/security.js';
+export * from "./modules/tiktok.js";

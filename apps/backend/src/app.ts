@@ -112,8 +112,16 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   await app.register(cookie);
   await app.register(RequestContextPlugin);
+  const allowedOrigins = [
+    config.webBaseUrl,
+    config.adminBaseUrl,
+    ...config.tiktokAllowedOrigins
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  ];
   await app.register(cors, {
-    origin: [config.webBaseUrl, config.adminBaseUrl],
+    origin: allowedOrigins,
     credentials: true,
   });
 

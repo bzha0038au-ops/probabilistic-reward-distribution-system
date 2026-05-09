@@ -2,6 +2,9 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   base: "./",
+  optimizeDeps: {
+    include: ["phaser"],
+  },
   server: {
     host: "localhost",
     port: 3004,
@@ -19,5 +22,6 @@ export default defineConfig({
   },
   build: {
     target: "es2022",
+    chunkSizeWarningLimit: 2600,
   },
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import {
   startTransition,
   useCallback,
@@ -483,14 +484,22 @@ function isRedSuit(card: HoldemCardView) {
 function CardFace(props: { card: HoldemCardView }) {
   const hidden = props.card.hidden || !props.card.rank || !props.card.suit;
   const suit = props.card.suit ? suitSymbols[props.card.suit] : "•";
+  const visibleCardStyles = hidden
+    ? undefined
+    : ({
+        borderColor: "var(--game-holdem-card-face-border)",
+        background: "var(--game-holdem-card-face-bg)",
+        boxShadow: "var(--game-holdem-card-face-shadow)",
+      } satisfies CSSProperties);
 
   return (
     <div
+      style={visibleCardStyles}
       className={cn(
         "flex h-24 w-16 flex-col justify-between rounded-[1.35rem] border-2 p-3 text-left",
         hidden
-          ? "border-[#202745] bg-[linear-gradient(180deg,rgba(9,11,27,0.94),rgba(17,23,45,0.96))] text-slate-500 shadow-[4px_4px_0px_0px_rgba(3,5,14,0.58)]"
-          : "border-[rgba(15,17,31,0.94)] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(246,240,234,0.98))] text-[var(--retro-ink)] shadow-[4px_4px_0px_0px_rgba(15,17,31,0.18)]",
+          ? "border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--user-shell-main-muted)] shadow-[4px_4px_0px_0px_var(--retro-panel-dark-soft-shadow-color)]"
+          : "text-[var(--retro-ink)]",
         !hidden && isRedSuit(props.card) ? "text-rose-600" : null,
       )}
     >
@@ -514,8 +523,8 @@ function SeatBadge(props: { active: boolean; children: string }) {
       className={cn(
         "rounded-full border-2 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em]",
         props.active
-          ? "border-[rgba(255,213,61,0.42)] bg-[rgba(255,213,61,0.14)] text-[var(--retro-gold)]"
-          : "border-[#202745] bg-[rgba(255,255,255,0.04)] text-slate-300",
+          ? "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-gold)]"
+          : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)]",
       )}
     >
       {props.children}
@@ -582,14 +591,14 @@ function TableSeatNode(props: {
   return (
     <div
       className={cn(
-        "rounded-[1.5rem] border-2 px-3 py-3 shadow-[4px_4px_0px_0px_rgba(3,5,14,0.56)]",
+        "rounded-[1.5rem] border-2 px-3 py-3 shadow-[var(--game-holdem-seat-shadow)]",
         isOpen
-          ? "border-[#403125] bg-[rgba(22,18,16,0.92)] text-amber-50/70"
+          ? "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-feedback-warning-text)]"
           : props.seat?.isCurrentTurn
-            ? "border-[var(--retro-gold)] bg-[rgba(58,42,12,0.94)] text-white"
+            ? "border-[var(--retro-gold)] bg-[var(--game-holdem-seat-active-bg)] text-white"
             : props.seat?.winner
-              ? "border-emerald-400/60 bg-[rgba(11,56,39,0.94)] text-white"
-              : "border-[#403125] bg-[rgba(18,16,18,0.94)] text-white",
+              ? "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)]"
+              : "retro-panel-dark-soft text-[var(--user-shell-main-text)]",
         props.align === "right" ? "text-right" : props.align === "center" ? "text-center" : "",
       )}
     >
@@ -603,8 +612,8 @@ function TableSeatNode(props: {
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-sm font-black uppercase",
             isOpen
-              ? "border-[#6d5636] bg-[rgba(255,206,84,0.08)] text-amber-100/65"
-              : "border-[var(--retro-gold)] bg-[rgba(255,206,84,0.18)] text-[var(--retro-gold)]",
+              ? "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-feedback-warning-text)]"
+              : "border-[var(--retro-gold)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-gold)]",
           )}
         >
           {formatSeatAvatarLabel(props.seat)}
@@ -628,12 +637,12 @@ function TableSeatNode(props: {
         {roleLabels.map((roleLabel) => (
           <span
             key={`${props.seat?.seatIndex ?? "open"}-${roleLabel}`}
-            className="rounded-full border border-[rgba(255,213,61,0.34)] bg-[rgba(255,213,61,0.14)] px-2 py-1 text-[var(--retro-gold)]"
+            className="rounded-full border border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] px-2 py-1 text-[var(--retro-gold)]"
           >
             {roleLabel}
           </span>
         ))}
-        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1 text-white/70">
+        <span className="rounded-full border border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-2 py-1 text-[var(--retro-feedback-neutral-text)]">
           {stateLabel}
         </span>
       </div>
@@ -666,19 +675,19 @@ function SeatCard(props: {
   return (
     <div
       className={cn(
-        "rounded-[1.7rem] border-2 p-4 shadow-[4px_4px_0px_0px_rgba(3,5,14,0.58)] transition-colors",
+        "rounded-[1.7rem] border-2 p-4 shadow-[var(--game-holdem-seat-card-shadow)] transition-colors",
         isOpen
-          ? "border-dashed border-[#202745] bg-[rgba(255,255,255,0.03)]"
+          ? "border-dashed border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)]"
           : props.seat.winner
-            ? "border-emerald-300/55 bg-[rgba(34,197,94,0.14)]"
+            ? "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)]"
             : props.seat.isCurrentTurn
-              ? "border-[rgba(255,213,61,0.58)] bg-[rgba(255,213,61,0.14)]"
-              : "border-[#202745] bg-[rgba(255,255,255,0.04)]",
+              ? "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)]"
+              : "retro-panel-dark-soft",
       )}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-2">
-          <p className="text-sm font-semibold text-white">{title}</p>
+          <p className="text-sm font-semibold text-[var(--user-shell-main-text)]">{title}</p>
           {!isOpen ? (
             <div className="flex flex-wrap gap-2">
               {props.seat.isBot ? (
@@ -696,7 +705,7 @@ function SeatCard(props: {
         {!isOpen ? (
           <Badge
             variant="outline"
-            className="border-[#202745] bg-[rgba(255,255,255,0.04)] text-white"
+            className="border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--user-shell-main-text)]"
           >
             {stateLabel}
           </Badge>
@@ -714,41 +723,41 @@ function SeatCard(props: {
                 />
               ))
             ) : (
-              <div className="rounded-[1.2rem] border border-dashed border-[#202745] px-4 py-6 text-sm text-slate-400">
+              <div className="rounded-[1.2rem] border border-dashed border-[var(--retro-feedback-neutral-border)] px-4 py-6 text-sm text-[var(--user-shell-main-muted)]">
                 {props.c.waitingSeat}
               </div>
             )}
           </div>
 
-          <dl className="mt-4 grid gap-3 text-sm text-slate-200 sm:grid-cols-3">
+          <dl className="mt-4 grid gap-3 text-sm text-[var(--user-shell-main-text)] sm:grid-cols-3">
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.26em] text-slate-400">
+              <dt className="text-[11px] uppercase tracking-[0.26em] text-[var(--user-shell-main-muted)]">
                 {props.c.stack}
               </dt>
-              <dd className="mt-1 font-semibold text-white">
+              <dd className="mt-1 font-semibold text-[var(--user-shell-main-text)]">
                 {formatAmount(props.seat.stackAmount)}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.26em] text-slate-400">
+              <dt className="text-[11px] uppercase tracking-[0.26em] text-[var(--user-shell-main-muted)]">
                 {props.c.committed}
               </dt>
-              <dd className="mt-1 font-semibold text-white">
+              <dd className="mt-1 font-semibold text-[var(--user-shell-main-text)]">
                 {formatAmount(props.seat.committedAmount)}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-[0.26em] text-slate-400">
+              <dt className="text-[11px] uppercase tracking-[0.26em] text-[var(--user-shell-main-muted)]">
                 {props.c.totalCommitted}
               </dt>
-              <dd className="mt-1 font-semibold text-white">
+              <dd className="mt-1 font-semibold text-[var(--user-shell-main-text)]">
                 {formatAmount(props.seat.totalCommittedAmount)}
               </dd>
             </div>
           </dl>
 
           {props.seat.bestHand ? (
-            <p className="mt-3 text-sm text-emerald-100">
+            <p className="mt-3 text-sm text-[var(--retro-feedback-success-text)]">
               {props.seat.bestHand.label}
             </p>
           ) : null}
@@ -1633,7 +1642,7 @@ export function HoldemPanel() {
                       <CardTitle className="text-[2.4rem] tracking-[-0.05em] text-[var(--retro-orange)]">
                         {c.title}
                       </CardTitle>
-                      <CardDescription className="text-sm leading-7 text-[rgba(15,17,31,0.68)]">
+                      <CardDescription className="user-shell-muted-text text-sm leading-7">
                         {c.description}
                       </CardDescription>
                     </div>
@@ -1680,7 +1689,7 @@ export function HoldemPanel() {
                   <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--retro-gold)]">
                     {c.createTable}
                   </p>
-                  <p className="text-sm text-slate-300">
+                  <p className="text-sm text-[var(--user-shell-main-muted)]">
                     {createTableType === "casual"
                       ? c.casualTableHint
                       : createTableType === "tournament"
@@ -1692,7 +1701,7 @@ export function HoldemPanel() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--user-shell-main-muted)]">
                   {c.tableMode}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -1713,8 +1722,8 @@ export function HoldemPanel() {
                         className={cn(
                           "rounded-full border-2 px-3 py-2 text-sm font-semibold transition-colors",
                           active
-                            ? "border-[rgba(255,213,61,0.42)] bg-[rgba(255,213,61,0.14)] text-[var(--retro-gold)]"
-                            : "border-[#202745] bg-[rgba(255,255,255,0.04)] text-slate-300 hover:bg-[rgba(255,255,255,0.08)]",
+                            ? "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)] text-[var(--retro-gold)]"
+                            : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)] hover:opacity-90",
                         )}
                       >
                         {label}
@@ -1725,7 +1734,7 @@ export function HoldemPanel() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--user-shell-main-muted)]">
                   {c.seats}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -1740,8 +1749,8 @@ export function HoldemPanel() {
                         className={cn(
                           "rounded-full border-2 px-3 py-2 text-sm font-semibold transition-colors",
                           active
-                            ? "border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.14)] text-emerald-100"
-                            : "border-[#202745] bg-[rgba(255,255,255,0.04)] text-slate-300 hover:bg-[rgba(255,255,255,0.08)]",
+                            ? "border-[var(--retro-feedback-success-border)] bg-[var(--retro-feedback-success-bg)] text-[var(--retro-feedback-success-text)]"
+                            : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-feedback-neutral-text)] hover:opacity-90",
                         )}
                       >
                         {seatCount}
@@ -1880,7 +1889,7 @@ export function HoldemPanel() {
             </GameSectionBlock>
 
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[var(--user-shell-main-muted)]">
                 {c.lobby}
               </p>
               <Button
@@ -1912,20 +1921,20 @@ export function HoldemPanel() {
                       setSelectedTableId(table.id);
                     }}
                     className={cn(
-                      "w-full rounded-[1.6rem] border-2 p-4 text-left shadow-[4px_4px_0px_0px_rgba(3,5,14,0.58)] transition-colors",
+                      "w-full rounded-[1.6rem] border-2 p-4 text-left shadow-[var(--game-holdem-seat-card-shadow)] transition-colors",
                       table.id === selectedTableId
-                        ? "border-[rgba(255,213,61,0.42)] bg-[rgba(255,213,61,0.14)]"
-                        : "border-[#202745] bg-[rgba(255,255,255,0.04)] hover:bg-[rgba(255,255,255,0.08)]",
+                        ? "border-[var(--retro-feedback-warning-border)] bg-[var(--retro-feedback-warning-bg)]"
+                        : "border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] hover:opacity-90",
                     )}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-white">{table.name}</p>
-                        <p className="mt-1 text-sm text-slate-400">
+                        <p className="font-semibold text-[var(--user-shell-main-text)]">{table.name}</p>
+                        <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                           {c.blinds}: {formatAmount(table.smallBlind)} /{" "}
                           {formatAmount(table.bigBlind)}
                         </p>
-                        <p className="mt-1 text-sm text-slate-400">
+                        <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                           {c.tableType}: {formatTableType(c, table.tableType)}
                         </p>
                       </div>
@@ -1933,7 +1942,7 @@ export function HoldemPanel() {
                         {table.status === "active" ? c.statusActive : c.statusWaiting}
                       </GamePill>
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-3 text-sm text-slate-300">
+                    <div className="mt-3 flex flex-wrap gap-3 text-sm text-[var(--user-shell-main-muted)]">
                       <span>
                         {c.players}: {table.occupiedSeats}/{table.maxSeats}
                       </span>
@@ -1962,16 +1971,68 @@ export function HoldemPanel() {
 
         {activeTable ? (
           <>
+            {(() => {
+              const headerStyles = {
+                background: "var(--game-holdem-header-bg)",
+              } satisfies CSSProperties;
+              const headerOverlayStyles = {
+                backgroundImage: "var(--game-holdem-header-overlay)",
+              } satisfies CSSProperties;
+              const tableFrameStyles = {
+                borderColor: "var(--game-holdem-table-frame-border)",
+                background: "var(--game-holdem-table-frame-bg)",
+                boxShadow: "var(--game-holdem-table-frame-shadow)",
+              } satisfies CSSProperties;
+              const feltStyles = {
+                borderColor: "var(--game-holdem-felt-border)",
+                background: "var(--game-holdem-felt-bg)",
+                boxShadow: "var(--game-holdem-felt-shadow)",
+              } satisfies CSSProperties;
+              const feltOutlineStyles = {
+                borderColor: "var(--game-holdem-felt-outline)",
+              } satisfies CSSProperties;
+              const heroPocketStyles = {
+                backgroundColor: "var(--game-holdem-hero-pocket-bg)",
+                boxShadow: "var(--game-holdem-hero-pocket-shadow)",
+              } satisfies CSSProperties;
+              const heroPocketCopyStyles = {
+                color: "var(--game-holdem-hero-pocket-copy)",
+              } satisfies CSSProperties;
+              const chipStyles = [
+                {
+                  borderColor: "var(--game-holdem-chip-gold-border)",
+                  backgroundColor: "var(--game-holdem-chip-gold-bg)",
+                  boxShadow: "var(--game-holdem-chip-shadow)",
+                },
+                {
+                  borderColor: "var(--game-holdem-chip-white-border)",
+                  backgroundColor: "var(--game-holdem-chip-white-bg)",
+                  boxShadow: "var(--game-holdem-chip-shadow)",
+                },
+                {
+                  borderColor: "var(--game-holdem-chip-blue-border)",
+                  backgroundColor: "var(--game-holdem-chip-blue-bg)",
+                  boxShadow: "var(--game-holdem-chip-shadow)",
+                },
+                {
+                  borderColor: "var(--game-holdem-chip-red-border)",
+                  backgroundColor: "var(--game-holdem-chip-red-bg)",
+                  boxShadow: "var(--game-holdem-chip-shadow)",
+                },
+              ] satisfies CSSProperties[];
+
+              return (
+                <>
             <GameSurfaceCard className="overflow-hidden">
               <CardContent className="p-0">
-                <div className="relative overflow-hidden bg-[radial-gradient(circle_at_top,rgba(37,41,71,0.96),rgba(8,10,19,0.99))] px-4 py-5 sm:px-6">
-                  <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(circle_at_20%_20%,rgba(255,213,61,0.08),transparent_30%),radial-gradient(circle_at_80%_0%,rgba(97,88,255,0.14),transparent_32%),linear-gradient(180deg,rgba(255,255,255,0.03),transparent)]" />
+                <div className="relative overflow-hidden px-4 py-5 sm:px-6" style={headerStyles}>
+                  <div className="absolute inset-0 opacity-35" style={headerOverlayStyles} />
                   <div className="relative space-y-5">
                     <div className="flex items-center justify-between gap-3">
                       <Link
-                        href="/app"
+                        href="/"
                         aria-label={c.lobby}
-                        className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-[rgba(255,255,255,0.12)] bg-[rgba(12,14,26,0.82)] text-[var(--retro-ivory)] shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)] transition-colors hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]"
+                        className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-panel-dark-soft-bg)] text-[var(--retro-panel-dark-soft-text)] shadow-[4px_4px_0px_0px_var(--retro-panel-dark-soft-shadow-color)] transition-colors hover:border-[var(--retro-gold)] hover:text-[var(--retro-gold)]"
                       >
                         <TbArrowLeft className="size-5" />
                       </Link>
@@ -1980,17 +2041,17 @@ export function HoldemPanel() {
                           {c.title}
                         </CardTitle>
                         <CardDescription
-                          className="mt-1 truncate text-sm uppercase tracking-[0.26em] text-white/68"
+                          className="retro-panel-dark-soft-copy mt-1 truncate text-sm uppercase tracking-[0.26em]"
                           data-testid="holdem-active-table-name"
                         >
                           {activeTable.name}
                         </CardDescription>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="flex size-11 items-center justify-center rounded-full border-2 border-[rgba(255,213,61,0.35)] bg-[rgba(255,213,61,0.12)] text-[var(--retro-gold)]">
+                        <div className="retro-feedback-warning flex size-11 items-center justify-center rounded-full">
                           <TbTrophy className="size-5" />
                         </div>
-                        <div className="flex size-11 items-center justify-center rounded-full border-2 border-[rgba(255,255,255,0.12)] bg-[rgba(12,14,26,0.82)] text-emerald-200">
+                        <div className="retro-panel-dark-soft flex size-11 items-center justify-center rounded-full text-[var(--retro-green)]">
                           <TbShieldCheck className="size-5" />
                         </div>
                       </div>
@@ -2009,7 +2070,7 @@ export function HoldemPanel() {
                       </GamePill>
                     </div>
 
-                    <div className="rounded-[2rem] border-2 border-[#5a4422] bg-[linear-gradient(180deg,rgba(31,25,20,0.98),rgba(14,13,16,0.98))] p-3 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.35)] sm:p-4">
+                    <div className="rounded-[2rem] border-2 p-3 sm:p-4" style={tableFrameStyles}>
                       <div className="grid gap-3">
                         <div className="grid grid-cols-2 gap-3">
                           <TableSeatNode seat={topLeftSeat} c={c} />
@@ -2019,11 +2080,14 @@ export function HoldemPanel() {
                         <div className="grid grid-cols-[86px_minmax(0,1fr)_86px] items-center gap-3 sm:grid-cols-[120px_minmax(0,1fr)_120px]">
                           <TableSeatNode seat={leftSeat} c={c} />
 
-                          <div className="relative min-h-[29rem] overflow-hidden rounded-[3rem] border-[5px] border-[#6a4a25] bg-[radial-gradient(circle_at_top,rgba(46,90,46,0.98),rgba(17,45,25,0.98))] px-3 py-5 shadow-[inset_0_0_0_2px_rgba(248,202,87,0.08)]">
-                            <div className="absolute inset-4 rounded-[2.4rem] border border-[rgba(255,255,255,0.08)]" />
+                          <div className="relative min-h-[29rem] overflow-hidden rounded-[3rem] border-[5px] px-3 py-5" style={feltStyles}>
+                            <div className="absolute inset-4 rounded-[2.4rem] border" style={feltOutlineStyles} />
                             <div className="relative flex h-full flex-col items-center">
                               <div className="text-center">
-                                <p className="text-[0.68rem] font-black uppercase tracking-[0.28em] text-white/62">
+                                <p
+                                  className="text-[0.68rem] font-black uppercase tracking-[0.28em]"
+                                  style={{ color: "var(--game-holdem-pot-label)" }}
+                                >
                                   {c.pot}
                                 </p>
                                 <p className="mt-1 text-[2rem] font-black tracking-[-0.06em] text-[var(--retro-gold)]">
@@ -2043,10 +2107,10 @@ export function HoldemPanel() {
                               </div>
 
                               <div className="mt-5 flex items-end justify-center gap-2">
-                                <span className="size-7 rounded-full border-2 border-[#f8d97e] bg-[#f7d567] shadow-[0_4px_0_0_rgba(0,0,0,0.22)]" />
-                                <span className="size-8 rounded-full border-2 border-[#d9e7ff] bg-[#ffffff] shadow-[0_4px_0_0_rgba(0,0,0,0.22)]" />
-                                <span className="size-10 rounded-full border-2 border-[#a7cfff] bg-[#6da8ff] shadow-[0_4px_0_0_rgba(0,0,0,0.22)]" />
-                                <span className="size-9 rounded-full border-2 border-[#f7b1a4] bg-[#e15b43] shadow-[0_4px_0_0_rgba(0,0,0,0.22)]" />
+                                <span className="size-7 rounded-full border-2" style={chipStyles[0]} />
+                                <span className="size-8 rounded-full border-2" style={chipStyles[1]} />
+                                <span className="size-10 rounded-full border-2" style={chipStyles[2]} />
+                                <span className="size-9 rounded-full border-2" style={chipStyles[3]} />
                               </div>
 
                               {activeTable.pots.length > 1 ? (
@@ -2059,7 +2123,7 @@ export function HoldemPanel() {
                                 </div>
                               ) : null}
 
-                              <div className="mt-auto w-full max-w-[15rem] rounded-[1.65rem] border-2 border-[var(--retro-gold)] bg-[rgba(9,12,18,0.88)] px-4 py-4 text-center shadow-[4px_4px_0px_0px_rgba(0,0,0,0.26)]">
+                              <div className="mt-auto w-full max-w-[15rem] rounded-[1.65rem] border-2 border-[var(--retro-gold)] px-4 py-4 text-center" style={heroPocketStyles}>
                                 <div className="flex justify-center gap-2">
                                   {heroPocketCards.map((card, index) => (
                                     <CardFace
@@ -2068,7 +2132,7 @@ export function HoldemPanel() {
                                     />
                                   ))}
                                 </div>
-                                <p className="mt-3 text-[0.72rem] font-black uppercase tracking-[0.24em] text-white/58">
+                                <p className="mt-3 text-[0.72rem] font-black uppercase tracking-[0.24em]" style={heroPocketCopyStyles}>
                                   {c.hero}
                                 </p>
                                 <p className="mt-1 text-[1.85rem] font-black tracking-[-0.05em] text-white">
@@ -2084,7 +2148,7 @@ export function HoldemPanel() {
                     </div>
 
                     {!heroSeated ? (
-                      <div className="rounded-[1.8rem] border-2 border-[rgba(255,255,255,0.12)] bg-[rgba(12,14,26,0.88)] p-4">
+                      <div className="retro-panel-dark-soft rounded-[1.8rem] p-4">
                         <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
                           <Input
                             value={joinBuyIn}
@@ -2119,8 +2183,8 @@ export function HoldemPanel() {
                     {heroSeated && activeTable.availableActions ? (
                       <div className="space-y-3">
                         <div className="grid gap-3 md:grid-cols-[1.2fr,0.8fr]">
-                          <div className="rounded-[1.8rem] border-2 border-[rgba(255,255,255,0.12)] bg-[rgba(12,14,26,0.88)] p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.24)]">
-                            <p className="text-[0.68rem] font-black uppercase tracking-[0.26em] text-white/58">
+                          <div className="retro-panel-dark-soft rounded-[1.8rem] p-4">
+                            <p className="retro-panel-dark-soft-copy text-[0.68rem] font-black uppercase tracking-[0.26em]">
                               {c.betAmount}
                             </p>
                             <div className="mt-3 grid grid-cols-[auto,1fr,auto] items-center gap-3">
@@ -2128,7 +2192,7 @@ export function HoldemPanel() {
                                 type="button"
                                 variant="outline"
                                 size="icon"
-                                className="rounded-full border-[#4a4f66] bg-[rgba(255,255,255,0.04)] text-white hover:bg-[rgba(255,255,255,0.08)]"
+                                className="rounded-full border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-panel-dark-soft-text)] hover:bg-[var(--retro-feedback-neutral-bg)]"
                                 onClick={() => stepActionAmount("down")}
                               >
                                 <TbMinus className="size-4" />
@@ -2138,14 +2202,14 @@ export function HoldemPanel() {
                                 onChange={(event) => setActionAmount(event.target.value)}
                                 inputMode="decimal"
                                 aria-label={c.betAmount}
-                                className="h-12 border-0 bg-transparent px-0 text-center text-2xl font-black tracking-[-0.05em] text-white shadow-none ring-0 focus-visible:ring-0"
+                                className="h-12 border-0 bg-transparent px-0 text-center text-2xl font-black tracking-[-0.05em] text-[var(--retro-panel-dark-soft-text)] shadow-none ring-0 focus-visible:ring-0"
                                 data-testid="holdem-action-amount-input"
                               />
                               <Button
                                 type="button"
                                 variant="outline"
                                 size="icon"
-                                className="rounded-full border-[#4a4f66] bg-[rgba(255,255,255,0.04)] text-white hover:bg-[rgba(255,255,255,0.08)]"
+                                className="rounded-full border-[var(--retro-panel-dark-soft-border-color)] bg-[var(--retro-feedback-neutral-bg)] text-[var(--retro-panel-dark-soft-text)] hover:bg-[var(--retro-feedback-neutral-bg)]"
                                 onClick={() => stepActionAmount("up")}
                               >
                                 <TbPlus className="size-4" />
@@ -2153,8 +2217,8 @@ export function HoldemPanel() {
                             </div>
                           </div>
 
-                          <div className="rounded-[1.8rem] border-2 border-[rgba(255,255,255,0.12)] bg-[rgba(12,14,26,0.88)] p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.24)]">
-                            <p className="text-[0.68rem] font-black uppercase tracking-[0.26em] text-white/58">
+                          <div className="retro-panel-dark-soft rounded-[1.8rem] p-4">
+                            <p className="retro-panel-dark-soft-copy text-[0.68rem] font-black uppercase tracking-[0.26em]">
                               {c.potentialWin}
                             </p>
                             <p className="mt-4 text-right text-[2rem] font-black tracking-[-0.06em] text-[var(--retro-gold)]">
@@ -2188,10 +2252,10 @@ export function HoldemPanel() {
                                 className={cn(
                                   "h-14 w-full text-base font-black uppercase tracking-[0.08em]",
                                   action === "fold"
-                                    ? "border-[rgba(255,132,112,0.45)] bg-[rgba(109,34,28,0.95)] text-white hover:bg-[rgba(128,40,33,0.95)] hover:text-white"
+                                    ? "border-[var(--game-holdem-action-fold-border)] bg-[var(--game-holdem-action-fold-bg)] text-[var(--game-holdem-action-fold-text)] hover:bg-[var(--game-holdem-action-fold-bg-hover)] hover:text-[var(--game-holdem-action-fold-text)]"
                                     : action === "check" || action === "call"
                                       ? "bg-[var(--retro-gold)] text-[var(--retro-ink)]"
-                                      : "bg-[#79b34a] text-[#12230d] hover:bg-[#8bc55c]",
+                                      : "bg-[var(--game-holdem-action-raise-bg)] text-[var(--game-holdem-action-raise-text)] hover:bg-[var(--game-holdem-action-raise-bg-hover)]",
                                 )}
                                 onClick={() => void runAction(action)}
                               >
@@ -2317,6 +2381,9 @@ export function HoldemPanel() {
                 </div>
               </CardContent>
             </GameSurfaceCard>
+                </>
+              );
+            })()}
 
             {heroSeated &&
             activeTable.tableType === "casual" &&
@@ -2325,10 +2392,10 @@ export function HoldemPanel() {
               <GameSurfaceCard tone="light" className="overflow-hidden">
                 <CardContent className="space-y-4 p-6">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[rgba(15,17,31,0.5)]">
+                    <p className="user-shell-muted-text text-xs font-semibold uppercase tracking-[0.24em]">
                       {c.botPlayers}
                     </p>
-                    <p className="mt-2 text-sm text-[rgba(15,17,31,0.62)]">
+                    <p className="user-shell-muted-text mt-2 text-sm">
                       {c.casualBotHint}
                     </p>
                   </div>
@@ -2371,7 +2438,7 @@ export function HoldemPanel() {
             <GameSurfaceCard className="hidden overflow-hidden 2xl:block">
               <CardHeader className="pb-0">
                 <CardTitle>{c.players}</CardTitle>
-                <CardDescription className="text-slate-300">{c.hand}</CardDescription>
+                <CardDescription className="text-[var(--user-shell-main-muted)]">{c.hand}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4 p-6 pt-5">
                 <div className="grid gap-4 md:grid-cols-2">
@@ -2400,11 +2467,11 @@ export function HoldemPanel() {
 
                 <GameSectionBlock className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">
+                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--user-shell-main-muted)]">
                       {c.tableChat}
                     </p>
                     {loadingMessages ? (
-                      <span className="text-xs text-slate-500">{c.loading}</span>
+                      <span className="text-xs text-[var(--user-shell-main-muted)]">{c.loading}</span>
                     ) : null}
                   </div>
 
@@ -2413,17 +2480,17 @@ export function HoldemPanel() {
                       tableMessages.map((entry) => (
                         <div
                           key={`chat-${entry.id}`}
-                          className="rounded-[1.25rem] border-2 border-[#202745] bg-[rgba(255,255,255,0.04)] px-4 py-3"
+                          className="retro-panel-dark-soft rounded-[1.25rem] border-none px-4 py-3"
                         >
                           <div className="flex items-center justify-between gap-3">
-                            <p className="text-sm font-semibold text-white">
+                            <p className="text-sm font-semibold text-[var(--user-shell-main-text)]">
                               {entry.displayName} · #{entry.seatIndex + 1}
                             </p>
-                            <p className="text-[11px] uppercase tracking-[0.24em] text-slate-500">
+                            <p className="text-[11px] uppercase tracking-[0.24em] text-[var(--user-shell-main-muted)]">
                               {new Date(entry.createdAt).toLocaleTimeString()}
                             </p>
                           </div>
-                          <p className="mt-2 text-sm text-slate-200">
+                          <p className="mt-2 text-sm text-[var(--user-shell-main-text)]">
                             {entry.kind === "chat" ? entry.text : entry.emoji}
                           </p>
                         </div>
@@ -2439,7 +2506,7 @@ export function HoldemPanel() {
                         key={emoji}
                         variant="outline"
                         size="sm"
-                        className="rounded-full border-[#202745] bg-[rgba(255,255,255,0.04)] px-3 text-lg text-white hover:bg-[rgba(255,255,255,0.08)]"
+                        className="rounded-full border-[var(--retro-feedback-neutral-border)] bg-[var(--retro-feedback-neutral-bg)] px-3 text-lg text-[var(--user-shell-main-text)] hover:opacity-90"
                         disabled={!canSendTableMessages || sendingMessage}
                         onClick={() => void sendTableMessage({ kind: "emoji", emoji })}
                       >
@@ -2449,11 +2516,11 @@ export function HoldemPanel() {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <p className="text-xs uppercase tracking-[0.24em] text-slate-500">
+                    <p className="text-xs uppercase tracking-[0.24em] text-[var(--user-shell-main-muted)]">
                       {c.tableChatReactions}
                     </p>
                     {!canSendTableMessages ? (
-                      <p className="text-xs text-slate-500">{c.tableChatSeatOnly}</p>
+                      <p className="text-xs text-[var(--user-shell-main-muted)]">{c.tableChatSeatOnly}</p>
                     ) : null}
                   </div>
 
@@ -2490,7 +2557,7 @@ export function HoldemPanel() {
             <GameSurfaceCard className="overflow-hidden">
               <CardHeader>
                 <CardTitle>{c.recentHands}</CardTitle>
-                <CardDescription className="text-slate-300">
+                <CardDescription className="text-[var(--user-shell-main-muted)]">
                   {c.replayTimeline}
                 </CardDescription>
               </CardHeader>
@@ -2500,8 +2567,8 @@ export function HoldemPanel() {
                     <GameSectionBlock key={`hand-${hand.handNumber}`} className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-white">Hand #{hand.handNumber}</p>
-                          <p className="mt-1 text-sm text-slate-300">
+                          <p className="font-semibold text-[var(--user-shell-main-text)]">Hand #{hand.handNumber}</p>
+                          <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                             {c.winners}: {hand.winnerLabels.join(", ") || "—"}
                           </p>
                         </div>
@@ -2512,7 +2579,7 @@ export function HoldemPanel() {
                               asChild
                               variant="outline"
                               size="sm"
-                              className="rounded-full border-cyan-400/20 bg-cyan-400/10 text-cyan-100 hover:bg-cyan-400/20"
+                              className="rounded-full border-[var(--retro-feedback-info-border)] bg-[var(--retro-feedback-info-bg)] text-[var(--retro-feedback-info-text)] hover:opacity-90"
                             >
                               <Link
                                 href={`/app/holdem/hands/${encodeURIComponent(hand.roundId)}`}
@@ -2544,7 +2611,7 @@ export function HoldemPanel() {
                         ))}
                       </div>
 
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-[var(--user-shell-main-muted)]">
                         {c.replayRake}: {formatAmount(hand.rakeAmount)}
                       </p>
                     </GameSectionBlock>
@@ -2569,7 +2636,7 @@ export function HoldemPanel() {
           </>
         ) : (
           <GameSurfaceCard tone="light">
-            <CardContent className="px-6 py-16 text-center text-[rgba(15,17,31,0.62)]">
+            <CardContent className="user-shell-muted-text px-6 py-16 text-center">
               {c.emptySelection}
             </CardContent>
           </GameSurfaceCard>

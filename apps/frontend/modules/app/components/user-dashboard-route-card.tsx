@@ -99,7 +99,7 @@ export function GameplayRouteCard({
       </div>
 
       {lockedNote ? (
-        <p className="mt-4 rounded-[1rem] border border-[var(--retro-gold)] bg-[#fff6d8] px-3 py-2 text-sm text-[var(--retro-ink)]">
+        <p className="retro-feedback-warning mt-4 rounded-[1rem] px-3 py-2 text-sm">
           {lockedNote}
         </p>
       ) : null}

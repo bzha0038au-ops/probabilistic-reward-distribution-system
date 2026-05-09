@@ -4,7 +4,7 @@ export type RequestContext = {
   requestId?: string;
   traceId?: string;
   userId?: number;
-  role?: 'user' | 'admin';
+  role?: 'user' | 'admin' | 'tiktok';
   locale?: 'en' | 'zh-CN';
 };
 

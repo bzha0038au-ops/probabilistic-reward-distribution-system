@@ -1,6 +1,6 @@
 {
   "dev": {
-    "clientKey": "replace-with-your-tiktok-client-key",
+    "clientKey": "mgoru63wwjvofzkv",
     "name": "Reward TikTok Starter",
     "host": "localhost",
     "port": 3004
@@ -15,6 +15,6 @@
     "htmlEntry": "index.html"
   },
   "domain": {
-    "trustedDomains": ["https://example.com"]
+    "trustedDomains": ["https://game.itwascache.com"]
   }
 }

@@ -204,6 +204,9 @@ const parseNumericBalance = (value: string | number | null | undefined) => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
+const darkMetricTileClass =
+  "border-[var(--landing-nav-control-border)] bg-[var(--landing-nav-control-bg)]";
+
 export function PaymentsOperationsPage() {
   const locale = useLocale();
   const c = userDashboardCopy[locale];
@@ -621,7 +624,6 @@ export function PaymentsOperationsPage() {
       <div data-testid="payments-hero">
         <GameSurfaceCard tone="light" className="overflow-hidden">
           <CardContent className="retro-ivory-surface relative overflow-hidden px-6 py-7 md:px-8 md:py-8">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top_right,rgba(97,88,255,0.18),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(255,213,61,0.16),transparent_38%)]" />
             <div className="relative grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_320px]">
               <div className="space-y-6">
                 <div className="space-y-4">
@@ -629,10 +631,10 @@ export function PaymentsOperationsPage() {
                     {p.eyebrow}
                   </Badge>
                   <div className="space-y-3">
-                    <h2 className="text-[2rem] font-semibold tracking-[-0.03em] text-[var(--retro-ink)] md:text-[2.6rem]">
+                    <h2 className="text-[2rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)] md:text-[2.6rem]">
                       {p.title}
                     </h2>
-                    <p className="max-w-3xl text-base leading-7 text-[rgba(15,17,31,0.72)]">
+                    <p className="max-w-3xl text-base leading-7 text-[var(--user-shell-main-muted)]">
                       {p.description}
                     </p>
                   </div>
@@ -666,18 +668,18 @@ export function PaymentsOperationsPage() {
                     surface="light"
                     tone={phoneVerified ? "success" : "warning"}
                   >
-                    <p className="font-semibold text-[var(--retro-ink)]">
+                    <p className="font-semibold text-[var(--user-shell-main-text)]">
                       {phoneVerified ? p.laneReady : p.lanePending}
                     </p>
-                    <p className="mt-1 text-[rgba(15,17,31,0.68)]">
+                    <p className="mt-1 text-[var(--user-shell-main-muted)]">
                       {phoneVerified ? p.verificationReady : p.verificationBlocked}
                     </p>
                   </GameStatusNotice>
                   <GameStatusNotice surface="light" tone="info">
-                    <p className="font-semibold text-[var(--retro-ink)]">
+                    <p className="font-semibold text-[var(--user-shell-main-text)]">
                       {p.paymentPulse}
                     </p>
-                    <p className="mt-1 text-[rgba(15,17,31,0.68)]">
+                    <p className="mt-1 text-[var(--user-shell-main-muted)]">
                       {p.paymentSafety}
                     </p>
                   </GameStatusNotice>
@@ -689,10 +691,10 @@ export function PaymentsOperationsPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                     {p.liquidityLane}
                   </p>
-                  <h3 className="text-[1.6rem] font-semibold tracking-[-0.03em] text-white">
+                  <h3 className="text-[1.6rem] font-semibold tracking-[-0.03em] text-[var(--retro-panel-dark-soft-text)]">
                     {p.payoutDeck}
                   </h3>
-                  <p className="text-sm leading-6 text-slate-300">
+                  <p className="retro-panel-dark-soft-copy text-sm leading-6">
                     {p.payoutDeckDescription}
                   </p>
                 </div>
@@ -701,17 +703,17 @@ export function PaymentsOperationsPage() {
                   <GameMetricTile
                     label={c.walletTitle}
                     value={formatAmount(wallet?.balance.totalBalance ?? "0")}
-                    className="border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.06)]"
+                    className={darkMetricTileClass}
                   />
                   <GameMetricTile
                     label={p.currentReviewState}
                     value={activeReviewCount}
-                    className="border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.06)]"
+                    className={darkMetricTileClass}
                   />
                   <GameMetricTile
                     label={p.lockedShare}
                     value={`${lockedSharePercent}%`}
-                    className="border-[rgba(255,255,255,0.14)] bg-[rgba(255,255,255,0.06)]"
+                    className={darkMetricTileClass}
                   />
                 </div>
 
@@ -744,10 +746,10 @@ export function PaymentsOperationsPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-orange)]">
                     {p.inflowDesk}
                   </p>
-                  <h3 className="text-[1.6rem] font-semibold tracking-[-0.03em] text-[var(--retro-ink)]">
+                  <h3 className="text-[1.6rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                     {p.liquidityLane}
                   </h3>
-                  <p className="max-w-2xl text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                  <p className="max-w-2xl text-sm leading-6 text-[var(--user-shell-main-muted)]">
                     {p.inflowDescription}
                   </p>
                 </div>
@@ -765,10 +767,10 @@ export function PaymentsOperationsPage() {
               <div className="grid gap-4">
                 <GameSectionBlock tone="light" className="space-y-4">
                   <div className="space-y-1">
-                    <h4 className="text-lg font-semibold text-[var(--retro-ink)]">
+                    <h4 className="text-lg font-semibold text-[var(--user-shell-main-text)]">
                       {p.topUpFormTitle}
                     </h4>
-                    <p className="text-sm text-[rgba(15,17,31,0.62)]">
+                    <p className="text-sm text-[var(--user-shell-main-muted)]">
                       {c.topUpSectionLabel}
                     </p>
                   </div>
@@ -811,10 +813,10 @@ export function PaymentsOperationsPage() {
 
                 <GameSectionBlock tone="light" className="space-y-4">
                   <div className="space-y-1">
-                    <h4 className="text-lg font-semibold text-[var(--retro-ink)]">
+                    <h4 className="text-lg font-semibold text-[var(--user-shell-main-text)]">
                       {p.cryptoDepositFormTitle}
                     </h4>
-                    <p className="text-sm text-[rgba(15,17,31,0.62)]">
+                    <p className="text-sm text-[var(--user-shell-main-muted)]">
                       {p.paymentReview}
                     </p>
                   </div>
@@ -909,10 +911,10 @@ export function PaymentsOperationsPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                   {p.depositTimeline}
                 </p>
-                <h3 className="text-[1.45rem] font-semibold tracking-[-0.03em] text-slate-50">
+                <h3 className="text-[1.45rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                   {c.recentTopUps}
                 </h3>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-[var(--user-shell-main-muted)]">
                   {p.depositTimelineDescription}
                 </p>
               </div>
@@ -930,10 +932,10 @@ export function PaymentsOperationsPage() {
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <p className="font-medium text-slate-50">
+                            <p className="font-medium text-[var(--user-shell-main-text)]">
                               {formatAmount(entry.amount)}
                             </p>
-                            <p className="mt-1 text-sm text-slate-300">
+                            <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                               {entry.referenceId ?? cryptoChannelLabel({
                                 id: 0,
                                 providerId: null,
@@ -955,7 +957,7 @@ export function PaymentsOperationsPage() {
                             {formatStatus(visibleStatus)}
                           </span>
                         </div>
-                        <div className="grid gap-2 text-sm text-slate-300">
+                        <div className="grid gap-2 text-sm text-[var(--user-shell-main-muted)]">
                           <p>
                             {p.createdAt}: {formatDateTime(entry.createdAt)}
                           </p>
@@ -979,10 +981,12 @@ export function PaymentsOperationsPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-gold)]">
                   {p.payoutDesk}
                 </p>
-                <h3 className="text-[1.5rem] font-semibold tracking-[-0.03em] text-slate-50">
+                <h3 className="text-[1.5rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                   {p.bankCardsTitle}
                 </h3>
-                <p className="text-sm text-slate-300">{p.payoutDescription}</p>
+                <p className="text-sm text-[var(--user-shell-main-muted)]">
+                  {p.payoutDescription}
+                </p>
               </div>
 
               <div className="space-y-3">
@@ -997,10 +1001,10 @@ export function PaymentsOperationsPage() {
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="font-medium text-slate-50">
+                          <p className="font-medium text-[var(--user-shell-main-text)]">
                             {bankCardLabel(card)}
                           </p>
-                          <p className="mt-1 text-sm text-slate-300">
+                          <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                             {card.cardholderName}
                           </p>
                         </div>
@@ -1034,7 +1038,7 @@ export function PaymentsOperationsPage() {
 
               <GameSectionBlock className="space-y-4">
                 <div className="space-y-1">
-                  <h4 className="text-lg font-semibold text-slate-50">
+                  <h4 className="text-lg font-semibold text-[var(--user-shell-main-text)]">
                     {p.bankFormTitle}
                   </h4>
                 </div>
@@ -1043,7 +1047,10 @@ export function PaymentsOperationsPage() {
                   onSubmit={handleCreateBankCard}
                 >
                   <div className="space-y-2">
-                    <Label htmlFor="payments-cardholder" className="text-slate-200">
+                    <Label
+                      htmlFor="payments-cardholder"
+                      className="text-[var(--user-shell-main-muted)]"
+                    >
                       {c.cardholderName}
                     </Label>
                     <Input
@@ -1054,7 +1061,10 @@ export function PaymentsOperationsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="payments-bank-name" className="text-slate-200">
+                    <Label
+                      htmlFor="payments-bank-name"
+                      className="text-[var(--user-shell-main-muted)]"
+                    >
                       {c.bankName}
                     </Label>
                     <Input
@@ -1065,7 +1075,10 @@ export function PaymentsOperationsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="payments-card-brand" className="text-slate-200">
+                    <Label
+                      htmlFor="payments-card-brand"
+                      className="text-[var(--user-shell-main-muted)]"
+                    >
                       {c.cardBrand}
                     </Label>
                     <Input
@@ -1076,7 +1089,10 @@ export function PaymentsOperationsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="payments-card-last4" className="text-slate-200">
+                    <Label
+                      htmlFor="payments-card-last4"
+                      className="text-[var(--user-shell-main-muted)]"
+                    >
                       {c.last4}
                     </Label>
                     <Input
@@ -1101,10 +1117,10 @@ export function PaymentsOperationsPage() {
 
               <GameSectionBlock className="space-y-4" data-testid="payments-withdraw-form">
                 <div className="space-y-1">
-                  <h4 className="text-lg font-semibold text-slate-50">
+                  <h4 className="text-lg font-semibold text-[var(--user-shell-main-text)]">
                     {p.withdrawalFormTitle}
                   </h4>
-                  <p className="text-sm text-slate-300">
+                  <p className="text-sm text-[var(--user-shell-main-muted)]">
                     {c.withdrawalSectionLabel}
                   </p>
                 </div>
@@ -1113,7 +1129,10 @@ export function PaymentsOperationsPage() {
                   onSubmit={handleCreateWithdrawal}
                 >
                   <div className="space-y-2">
-                    <Label htmlFor="payments-withdraw-amount" className="text-slate-200">
+                    <Label
+                      htmlFor="payments-withdraw-amount"
+                      className="text-[var(--user-shell-main-muted)]"
+                    >
                       {c.withdrawalAmount}
                     </Label>
                     <Input
@@ -1126,7 +1145,10 @@ export function PaymentsOperationsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="payments-withdraw-card" className="text-slate-200">
+                    <Label
+                      htmlFor="payments-withdraw-card"
+                      className="text-[var(--user-shell-main-muted)]"
+                    >
                       {c.payoutCard}
                     </Label>
                     <select
@@ -1166,10 +1188,10 @@ export function PaymentsOperationsPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-orange)]">
                   {p.cryptoDesk}
                 </p>
-                <h3 className="text-[1.45rem] font-semibold tracking-[-0.03em] text-[var(--retro-ink)]">
+                <h3 className="text-[1.45rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                   {p.cryptoAddressesTitle}
                 </h3>
-                <p className="text-sm leading-6 text-[rgba(15,17,31,0.68)]">
+                <p className="text-sm leading-6 text-[var(--user-shell-main-muted)]">
                   {p.cryptoDeskDescription}
                 </p>
               </div>
@@ -1188,10 +1210,10 @@ export function PaymentsOperationsPage() {
                     >
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="font-medium text-[var(--retro-ink)]">
+                          <p className="font-medium text-[var(--user-shell-main-text)]">
                             {cryptoAddressViewLabel(address)}
                           </p>
-                          <p className="mt-1 text-sm text-[rgba(15,17,31,0.62)]">
+                          <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                             {address.chain} · {address.network} · {address.token}
                           </p>
                         </div>
@@ -1233,7 +1255,7 @@ export function PaymentsOperationsPage() {
 
               <div className="grid gap-4 xl:grid-cols-2">
                 <GameSectionBlock tone="light" className="space-y-4">
-                  <h4 className="text-lg font-semibold text-[var(--retro-ink)]">
+                  <h4 className="text-lg font-semibold text-[var(--user-shell-main-text)]">
                     {p.cryptoAddressFormTitle}
                   </h4>
                   <form className="grid gap-4" onSubmit={handleCreateCryptoAddress}>
@@ -1295,7 +1317,7 @@ export function PaymentsOperationsPage() {
                 </GameSectionBlock>
 
                 <GameSectionBlock tone="light" className="space-y-4">
-                  <h4 className="text-lg font-semibold text-[var(--retro-ink)]">
+                  <h4 className="text-lg font-semibold text-[var(--user-shell-main-text)]">
                     {p.cryptoWithdrawalFormTitle}
                   </h4>
                   <form
@@ -1365,10 +1387,10 @@ export function PaymentsOperationsPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--retro-orange)]">
                   {p.withdrawalTimeline}
                 </p>
-                <h3 className="text-[1.45rem] font-semibold tracking-[-0.03em] text-[var(--retro-ink)]">
+                <h3 className="text-[1.45rem] font-semibold tracking-[-0.03em] text-[var(--user-shell-main-text)]">
                   {c.recentWithdrawals}
                 </h3>
-                <p className="text-sm text-[rgba(15,17,31,0.68)]">
+                <p className="text-sm text-[var(--user-shell-main-muted)]">
                   {p.withdrawalTimelineDescription}
                 </p>
               </div>
@@ -1394,10 +1416,10 @@ export function PaymentsOperationsPage() {
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <p className="font-medium text-[var(--retro-ink)]">
+                            <p className="font-medium text-[var(--user-shell-main-text)]">
                               {formatAmount(entry.amount)}
                             </p>
-                            <p className="mt-1 text-sm text-[rgba(15,17,31,0.62)]">
+                            <p className="mt-1 text-sm text-[var(--user-shell-main-muted)]">
                               {entry.channelType === "crypto"
                                 ? `${entry.assetCode ?? "TOKEN"} · ${entry.network ?? c.unknown}`
                                 : c.payoutCard}
@@ -1412,7 +1434,7 @@ export function PaymentsOperationsPage() {
                             </span>
                           </div>
                         </div>
-                        <div className="grid gap-2 text-sm text-[rgba(15,17,31,0.68)]">
+                        <div className="grid gap-2 text-sm text-[var(--user-shell-main-muted)]">
                           <p>
                             {p.createdAt}: {formatDateTime(entry.createdAt)}
                           </p>
