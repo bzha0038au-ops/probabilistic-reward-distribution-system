@@ -101,6 +101,6 @@
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.2",
     "typescript": "^5.3.3",
-    "ws": "^8.19.0"
+    "ws": "^8.20.1"
   }
 }
