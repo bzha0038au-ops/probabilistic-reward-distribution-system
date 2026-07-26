@@ -10,7 +10,7 @@
     "check": "eslint --ext .js,.jsx,.ts,.tsx --no-error-on-unmatched-pattern app components lib pages src"
   },
   "dependencies": {
-    "@auth/core": "0.41.2",
+    "@auth/core": "0.41.3",
     "@radix-ui/react-label": "^2.0.2",
     "@radix-ui/react-slot": "^1.0.2",
     "@reward/shared-types": "workspace:*",
