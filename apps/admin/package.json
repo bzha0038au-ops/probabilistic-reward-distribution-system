@@ -30,7 +30,7 @@
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-svelte": "^2.45.1",
     "picomatch": "^4.0.4",
-    "postcss": "^8.5.12",
+    "postcss": "^8.5.18",
     "prettier": "^3.1.0",
     "prettier-plugin-svelte": "^3.2.6",
     "svelte": "^5.0.0",
